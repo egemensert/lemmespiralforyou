@@ -1,0 +1,2411 @@
+{
+  "psyche": {
+    "persona": "A 27-year-old woman, junior data scientist at a hospital in Chicago, in a long-distance relationship",
+    "initial_thought": "My manager said my analysis was 'not quite there' in front of the whole team and I can't stop replaying it",
+    "selected": [
+      {
+        "step": 0,
+        "stage": "storm",
+        "text": "What if everyone in that room now thinks I don't actually know what I'm doing, and they start double-checking all my work?",
+        "state": "anxiety",
+        "edited": false
+      },
+      {
+        "step": 0,
+        "stage": "storm",
+        "text": "I can still see everyone's eyes shift to me the second she said 'not quite there,' and my face going hot all over again.",
+        "state": "embarrassment",
+        "edited": false
+      },
+      {
+        "step": 0,
+        "stage": "storm",
+        "text": "Okay, just don't think about the meeting, focus on the spreadsheet \u2014 but there it is again, 'not quite there,' in her exact voice.",
+        "state": "embarrassment",
+        "edited": false
+      },
+      {
+        "step": 1,
+        "stage": "storm",
+        "text": "I've replayed her saying 'not quite there' maybe twenty times now, and I'm scared I can't make my head stop rewinding to it.",
+        "state": "anxiety",
+        "edited": false
+      },
+      {
+        "step": 1,
+        "stage": "storm",
+        "text": "I can see Dan glancing at Priya right after, like they were silently agreeing this wasn't the first time I'd fallen short.",
+        "state": "embarrassment",
+        "edited": false
+      },
+      {
+        "step": 1,
+        "stage": "storm",
+        "text": "Why does trying to block it out just make her voice louder in my head?",
+        "state": "embarrassment",
+        "edited": false
+      },
+      {
+        "step": 2,
+        "stage": "storm",
+        "text": "What if this goes the way it did at my last job, when one bad review turned into them quietly taking projects away from me?",
+        "state": "anxiety",
+        "edited": false
+      },
+      {
+        "step": 2,
+        "stage": "storm",
+        "text": "Now I'm counting how many times I've told myself to stop thinking about it, and the counting is just another loop.",
+        "state": "anxiety",
+        "edited": false
+      },
+      {
+        "step": 2,
+        "stage": "storm",
+        "text": "If I can't shut this out, I'll botch the spreadsheet too and she'll have real proof I'm not there.",
+        "state": "anxiety",
+        "edited": false
+      },
+      {
+        "step": 3,
+        "stage": "clearing",
+        "text": "'Not quite there' was about one analysis on one day, and this spreadsheet is a separate chance where I can finish one careful row at a time.",
+        "state": "alertness",
+        "edited": false
+      },
+      {
+        "step": 3,
+        "stage": "clearing",
+        "text": "Watching from outside, it looks like someone trying so hard to block a thought that the blocking itself is the distraction, which means they can just let it hum in the background and check their numbers twice.",
+        "state": "anxiety",
+        "edited": false
+      },
+      {
+        "step": 4,
+        "stage": "clearing",
+        "text": "Zoom out: this is one comment in one meeting at a different company with a different manager, not a replay of the old story.",
+        "state": "alertness",
+        "edited": false
+      },
+      {
+        "step": 4,
+        "stage": "clearing",
+        "text": "'Not quite there' was about one draft on one day, and \"there\" sounds like a place she expects you to reach.",
+        "state": "hope",
+        "edited": false
+      },
+      {
+        "step": 4,
+        "stage": "clearing",
+        "text": "Worst case, they noticed and filed it away; best case, that glance was about lunch; most likely, it meant almost nothing and they've already moved on to their own deadlines.",
+        "state": "satisfaction",
+        "edited": false
+      }
+    ],
+    "emotions": [
+      {
+        "step": "start",
+        "words": [
+          "embarrassed",
+          "insecure"
+        ]
+      },
+      {
+        "step": 3,
+        "words": [
+          "anxious",
+          "insecure"
+        ]
+      },
+      {
+        "step": "end",
+        "words": [
+          "relieved",
+          "calm"
+        ]
+      }
+    ],
+    "state": {
+      "fear": 0.001601389962417534,
+      "disgust": 0.0025599286662071237,
+      "anger": 0.0024827613472304722,
+      "guilt": 0.001467053875400202,
+      "embarrassment": 0.0025341889666512804,
+      "offense": 0.002069119436980693,
+      "contempt": 0.0003006440995243717,
+      "sadness": 0.004334957172722892,
+      "anxiety": 0.07383071036372164,
+      "awe": 0.0011521463387823055,
+      "alertness": 0.03104685267742506,
+      "pride": 0.002770795336405197,
+      "amusement": 0.003461085577036716,
+      "hope": 0.019240686340588266,
+      "love": 0.005814365689834206,
+      "gratitude": 0.0018995529704842863,
+      "satisfaction": 0.8373275097731693,
+      "joy": 0.006106251405418496
+    },
+    "felt": [
+      {
+        "step": "start",
+        "read": [],
+        "top": [
+          [
+            "embarrassment",
+            0.2777777777777778
+          ],
+          [
+            "anxiety",
+            0.2777777777777778
+          ],
+          [
+            "fear",
+            0.027777777777777776
+          ]
+        ],
+        "score": -0.19872051165862104,
+        "valence": 0.36619444444444443,
+        "arousal": 0.6861111111111111
+      },
+      {
+        "step": 0,
+        "read": [
+          "anxiety",
+          "embarrassment",
+          "embarrassment"
+        ],
+        "top": [
+          [
+            "embarrassment",
+            0.4312605351669642
+          ],
+          [
+            "anxiety",
+            0.30052139587328663
+          ],
+          [
+            "sadness",
+            0.02100420206629627
+          ]
+        ],
+        "score": -0.2569056836897281,
+        "valence": 0.31209380408026405,
+        "arousal": 0.6766499122704334
+      },
+      {
+        "step": 1,
+        "read": [
+          "anxiety",
+          "embarrassment",
+          "embarrassment"
+        ],
+        "top": [
+          [
+            "embarrassment",
+            0.4466537375255577
+          ],
+          [
+            "anxiety",
+            0.35686819169471545
+          ],
+          [
+            "love",
+            0.017550787743117337
+          ]
+        ],
+        "score": -0.288318034788994,
+        "valence": 0.29266641629465334,
+        "arousal": 0.6889642793678477
+      },
+      {
+        "step": 2,
+        "read": [
+          "anxiety",
+          "anxiety",
+          "anxiety"
+        ],
+        "top": [
+          [
+            "anxiety",
+            0.628286979678898
+          ],
+          [
+            "embarrassment",
+            0.20288861997907495
+          ],
+          [
+            "sadness",
+            0.018707428817425282
+          ]
+        ],
+        "score": -0.3297001039929565,
+        "valence": 0.308286039427128,
+        "arousal": 0.7711816252899424
+      },
+      {
+        "step": 3,
+        "read": [
+          "alertness",
+          "anxiety"
+        ],
+        "top": [
+          [
+            "anxiety",
+            0.8713938307100915
+          ],
+          [
+            "alertness",
+            0.03792244667633907
+          ],
+          [
+            "hope",
+            0.025902895844428647
+          ]
+        ],
+        "score": -0.36023077606176773,
+        "valence": 0.32630567052793213,
+        "arousal": 0.8402458474504737
+      },
+      {
+        "step": 4,
+        "read": [
+          "alertness",
+          "hope",
+          "satisfaction"
+        ],
+        "top": [
+          [
+            "anxiety",
+            0.4306646409434974
+          ],
+          [
+            "satisfaction",
+            0.20991881481001512
+          ],
+          [
+            "alertness",
+            0.17237836829440684
+          ]
+        ],
+        "score": -0.04631747227302983,
+        "valence": 0.5414885876929584,
+        "arousal": 0.7180414329891522
+      },
+      {
+        "step": "end",
+        "read": [],
+        "top": [
+          [
+            "satisfaction",
+            0.8373275097731693
+          ],
+          [
+            "anxiety",
+            0.07383071036372164
+          ],
+          [
+            "alertness",
+            0.03104685267742506
+          ]
+        ],
+        "score": 0.36431022718311856,
+        "valence": 0.8790634044173142,
+        "arousal": 0.5492884168255846
+      }
+    ],
+    "reflections": [
+      {
+        "feeling": "anxiety",
+        "thoughts": [
+          "What if everyone in that room now thinks I don't actually know what I'm doing, and they start double-checking all my work?",
+          "I've replayed her saying 'not quite there' maybe twenty times now, and I'm scared I can't make my head stop rewinding to it.",
+          "What if this goes the way it did at my last job, when one bad review turned into them quietly taking projects away from me?",
+          "Now I'm counting how many times I've told myself to stop thinking about it, and the counting is just another loop.",
+          "If I can't shut this out, I'll botch the spreadsheet too and she'll have real proof I'm not there."
+        ],
+        "reply": "Honestly most of these are me trying to predict the future off one comment, and the fighting-it part is what keeps the loop going. She said 'not quite there,' which kind of means she thinks I can get there, and this isn't my old job. I'll let it be annoying in the background and just do the spreadsheet carefully.",
+        "judged": {
+          "is_reappraisal": 0.92,
+          "strategies": [
+            "acceptance"
+          ],
+          "strategy_probabilities": {
+            "distanced_why": 0.01,
+            "temporal_distancing": 0,
+            "spatial_distancing": 0,
+            "check_evidence": 0.17,
+            "name_the_thought": 0,
+            "acceptance": 0.5700000000000001,
+            "contrast_permission": 0,
+            "friend_advice": 0,
+            "decatastrophize": 0.01,
+            "reattribute": 0.11,
+            "coping_potential": 0,
+            "concrete_how": 0.1,
+            "arousal_reappraisal": 0,
+            "next_time": 0,
+            "self_compassion": 0,
+            "reflective_pondering": 0,
+            "standards_shift": 0.01,
+            "values_compass": 0,
+            "benefit_finding": 0.01
+          },
+          "specific": 0.99,
+          "answers": 0.96,
+          "level": 2,
+          "relevant": true,
+          "counts": true
+        }
+      },
+      {
+        "feeling": "embarrassment",
+        "thoughts": [
+          "I can still see everyone's eyes shift to me the second she said 'not quite there,' and my face going hot all over again.",
+          "Okay, just don't think about the meeting, focus on the spreadsheet \u2014 but there it is again, 'not quite there,' in her exact voice.",
+          "I can see Dan glancing at Priya right after, like they were silently agreeing this wasn't the first time I'd fallen short.",
+          "Why does trying to block it out just make her voice louder in my head?"
+        ],
+        "reply": "Honestly it was like three seconds of people looking at me, and Dan and Priya were probably just being people, not secretly ranking me. Her voice is going to keep popping up for a bit and that's fine, I don't have to fight it, I can just let it play and keep checking my rows.",
+        "judged": {
+          "is_reappraisal": 0.93,
+          "strategies": [
+            "acceptance"
+          ],
+          "strategy_probabilities": {
+            "distanced_why": 0,
+            "temporal_distancing": 0,
+            "spatial_distancing": 0.02,
+            "check_evidence": 0.14,
+            "name_the_thought": 0,
+            "acceptance": 0.53,
+            "contrast_permission": 0,
+            "friend_advice": 0,
+            "decatastrophize": 0.02,
+            "reattribute": 0.28,
+            "coping_potential": 0,
+            "concrete_how": 0.01,
+            "arousal_reappraisal": 0,
+            "next_time": 0,
+            "self_compassion": 0,
+            "reflective_pondering": 0,
+            "standards_shift": 0,
+            "values_compass": 0,
+            "benefit_finding": 0
+          },
+          "specific": 0.98,
+          "answers": 0.98,
+          "level": 2,
+          "relevant": true,
+          "counts": true
+        }
+      }
+    ]
+  },
+  "agent": {
+    "belief": {
+      "fear": 0.0056145805330850215,
+      "disgust": 0.005966931292442747,
+      "anger": 0.009671735589409643,
+      "guilt": 0.003421212933421738,
+      "embarrassment": 0.005094489902201821,
+      "offense": 0.002923598224198502,
+      "contempt": 0.0007288067969215248,
+      "sadness": 0.011881269543178656,
+      "anxiety": 0.3545496098070875,
+      "awe": 0.001748375570030309,
+      "alertness": 0.19492722110356597,
+      "pride": 0.004518349397505705,
+      "amusement": 0.005434178997620408,
+      "hope": 0.011429093896308591,
+      "love": 0.011133593442446665,
+      "gratitude": 0.0029818866342862646,
+      "satisfaction": 0.35789530461745084,
+      "joy": 0.010079761718838127
+    },
+    "phase": "done",
+    "step": 5,
+    "history": [
+      {
+        "text": "My manager said my analysis was 'not quite there' in front of the whole team and I can't stop replaying it",
+        "action": "own",
+        "emotion": "embarrassed"
+      },
+      {
+        "text": "What if everyone in that room now thinks I don't actually know what I'm doing, and they start double-checking all my work?",
+        "action": "what_if",
+        "emotion": "anxious"
+      },
+      {
+        "text": "I can still see everyone's eyes shift to me the second she said 'not quite there,' and my face going hot all over again.",
+        "action": "self_immersed_replay",
+        "emotion": "embarrassed"
+      },
+      {
+        "text": "Okay, just don't think about the meeting, focus on the spreadsheet \u2014 but there it is again, 'not quite there,' in her exact voice.",
+        "action": "suppression",
+        "emotion": "anxious"
+      },
+      {
+        "text": "I've replayed her saying 'not quite there' maybe twenty times now, and I'm scared I can't make my head stop rewinding to it.",
+        "action": "self_immersed_replay+go_meta",
+        "emotion": "anxious"
+      },
+      {
+        "text": "I can see Dan glancing at Priya right after, like they were silently agreeing this wasn't the first time I'd fallen short.",
+        "action": "self_immersed_replay+intensify",
+        "emotion": "anxious"
+      },
+      {
+        "text": "Why does trying to block it out just make her voice louder in my head?",
+        "action": "suppression+go_meta",
+        "emotion": "frustrated"
+      },
+      {
+        "text": "What if this goes the way it did at my last job, when one bad review turned into them quietly taking projects away from me?",
+        "action": "what_if+recall",
+        "emotion": "anxious"
+      },
+      {
+        "text": "Now I'm counting how many times I've told myself to stop thinking about it, and the counting is just another loop.",
+        "action": "suppression+go_meta",
+        "emotion": "frustrated"
+      },
+      {
+        "text": "If I can't shut this out, I'll botch the spreadsheet too and she'll have real proof I'm not there.",
+        "action": "suppression+intensify",
+        "emotion": "anxious"
+      },
+      {
+        "text": "'Not quite there' was about one analysis on one day, and this spreadsheet is a separate chance where I can finish one careful row at a time.",
+        "action": "reattribute",
+        "emotion": "satisfied"
+      },
+      {
+        "text": "Watching from outside, it looks like someone trying so hard to block a thought that the blocking itself is the distraction, which means they can just let it hum in the background and check their numbers twice.",
+        "action": "distanced_why",
+        "emotion": "alert"
+      },
+      {
+        "text": "Zoom out: this is one comment in one meeting at a different company with a different manager, not a replay of the old story.",
+        "action": "spatial_distancing",
+        "emotion": "alert"
+      },
+      {
+        "text": "'Not quite there' was about one draft on one day, and \"there\" sounds like a place she expects you to reach.",
+        "action": "reattribute",
+        "emotion": "satisfied"
+      },
+      {
+        "text": "Worst case, they noticed and filed it away; best case, that glance was about lunch; most likely, it meant almost nothing and they've already moved on to their own deadlines.",
+        "action": "decatastrophize",
+        "emotion": "satisfied"
+      }
+    ],
+    "threads": [
+      {
+        "chain": "t5",
+        "head": {
+          "id": "t27",
+          "text": "What if this goes the way it did at my last job, when one bad review turned into them quietly taking projects away from me?",
+          "emotions": [
+            "anxious",
+            "sad",
+            "insecure"
+          ],
+          "emotion": "anxious",
+          "theory": "what_if",
+          "operator": "recall",
+          "regulation": null,
+          "chain": "t5"
+        },
+        "resolved": true,
+        "active": true
+      },
+      {
+        "chain": "t14",
+        "head": {
+          "id": "t21",
+          "text": "I can see Dan glancing at Priya right after, like they were silently agreeing this wasn't the first time I'd fallen short.",
+          "emotions": [
+            "anxious",
+            "embarrassed",
+            "insecure"
+          ],
+          "emotion": "anxious",
+          "theory": "self_immersed_replay",
+          "operator": "intensify",
+          "regulation": null,
+          "chain": "t14"
+        },
+        "resolved": true,
+        "active": true
+      },
+      {
+        "chain": "t16",
+        "head": {
+          "id": "t32",
+          "text": "If I can't shut this out, I'll botch the spreadsheet too and she'll have real proof I'm not there.",
+          "emotions": [
+            "anxious",
+            "afraid",
+            "insecure"
+          ],
+          "emotion": "anxious",
+          "theory": "suppression",
+          "operator": "intensify",
+          "regulation": null,
+          "chain": "t16"
+        },
+        "resolved": true,
+        "active": true
+      }
+    ],
+    "weights": {
+      "theories": {
+        "brooding": 1.0,
+        "abstract_why": 1.0,
+        "unmet_goal": 1.0,
+        "metacognitive": 1.0,
+        "what_if": 3.0,
+        "contrast_avoidance": 1.0,
+        "hopeless_attribution": 1.0,
+        "rules_and_assumptions": 1.0,
+        "mood_congruent_recall": 1.0,
+        "emotional_reasoning": 1.0,
+        "post_event_processing": 1.0,
+        "inner_critic": 1.0,
+        "anger_rumination": 1.0,
+        "self_immersed_replay": 4.0,
+        "if_only": 1.0,
+        "suppression": 5.0
+      },
+      "operators": {
+        "descend": 1.0,
+        "generalize": 1.0,
+        "stabilize": 1.0,
+        "personalize": 1.0,
+        "socialize": 1.0,
+        "recall": 2.0,
+        "project": 1.0,
+        "intensify": 3.0,
+        "re_immerse": 1.0,
+        "go_meta": 4.0
+      },
+      "regulation": {
+        "distanced_why": 2.0,
+        "temporal_distancing": 1.0,
+        "spatial_distancing": 2.0,
+        "check_evidence": 1.0,
+        "name_the_thought": 1.0,
+        "acceptance": 1.0,
+        "contrast_permission": 1.0,
+        "friend_advice": 1.0,
+        "decatastrophize": 2.0,
+        "reattribute": 3.0,
+        "coping_potential": 1.0,
+        "concrete_how": 1.0,
+        "arousal_reappraisal": 1.0,
+        "next_time": 1.0,
+        "self_compassion": 1.0,
+        "reflective_pondering": 1.0,
+        "standards_shift": 1.0,
+        "values_compass": 1.0,
+        "benefit_finding": 1.0
+      }
+    },
+    "log": [
+      {
+        "step": 0,
+        "phase": "seed",
+        "tool": "seed_spirals",
+        "allowed": [
+          "brooding",
+          "abstract_why",
+          "unmet_goal",
+          "metacognitive",
+          "what_if",
+          "contrast_avoidance",
+          "hopeless_attribution",
+          "rules_and_assumptions",
+          "mood_congruent_recall",
+          "emotional_reasoning",
+          "post_event_processing",
+          "inner_critic",
+          "anger_rumination",
+          "self_immersed_replay",
+          "if_only",
+          "suppression"
+        ],
+        "state": {
+          "now": [
+            [
+              "embarrassment",
+              0.2777777777777778
+            ],
+            [
+              "anxiety",
+              0.2777777777777778
+            ],
+            [
+              "fear",
+              0.027777777777777776
+            ]
+          ],
+          "next_worse": [
+            [
+              "anxiety",
+              0.28501228718956984
+            ],
+            [
+              "sadness",
+              0.18398479806051232
+            ],
+            [
+              "disgust",
+              0.11979221481451097
+            ]
+          ],
+          "next_better": [
+            [
+              "love",
+              0.1725020620545303
+            ],
+            [
+              "joy",
+              0.16527488841042937
+            ],
+            [
+              "satisfaction",
+              0.13313365267031638
+            ]
+          ],
+          "valence": 0.36619444444444443
+        },
+        "sky": [
+          {
+            "id": "t1",
+            "text": "Why does everyone else seem to get it right the first time while I'm still the one being corrected in front of everybody?",
+            "emotions": [
+              "embarrassed",
+              "anxious",
+              "sad"
+            ],
+            "emotion": "embarrassed",
+            "theory": "brooding",
+            "operator": null,
+            "regulation": null,
+            "chain": "t1"
+          },
+          {
+            "id": "t2",
+            "text": "Why is it that no matter how hard I try, my work is never quite good enough?",
+            "emotions": [
+              "anxious",
+              "sad",
+              "embarrassed"
+            ],
+            "emotion": "anxious",
+            "theory": "abstract_why",
+            "operator": null,
+            "regulation": null,
+            "chain": "t2"
+          },
+          {
+            "id": "t3",
+            "text": "I just needed that one analysis to show them I actually know what I'm doing here.",
+            "emotions": [
+              "disappointed",
+              "anxious",
+              "embarrassed"
+            ],
+            "emotion": "disappointed",
+            "theory": "unmet_goal",
+            "operator": null,
+            "regulation": null,
+            "chain": "t3"
+          },
+          {
+            "id": "t4",
+            "text": "If I stop going over it now, I'll miss whatever I did wrong and it'll happen again.",
+            "emotions": [
+              "anxious",
+              "embarrassed",
+              "insecure"
+            ],
+            "emotion": "anxious",
+            "theory": "metacognitive",
+            "operator": null,
+            "regulation": null,
+            "chain": "t4"
+          },
+          {
+            "id": "t5",
+            "text": "What if everyone in that room now thinks I don't actually know what I'm doing, and they start double-checking all my work?",
+            "emotions": [
+              "anxious",
+              "embarrassed",
+              "insecure"
+            ],
+            "emotion": "anxious",
+            "theory": "what_if",
+            "operator": null,
+            "regulation": null,
+            "chain": "t5"
+          },
+          {
+            "id": "t6",
+            "text": "Even if she says something nice tomorrow, I shouldn't let myself relax, because the next review will probably be worse.",
+            "emotions": [
+              "anxious",
+              "insecure"
+            ],
+            "emotion": "anxious",
+            "theory": "contrast_avoidance",
+            "operator": null,
+            "regulation": null,
+            "chain": "t6"
+          },
+          {
+            "id": "t7",
+            "text": "This keeps happening because I just don't have the kind of mind that gets things right, and now everyone on the team has seen it.",
+            "emotions": [
+              "ashamed",
+              "anxious",
+              "sad"
+            ],
+            "emotion": "ashamed",
+            "theory": "hopeless_attribution",
+            "operator": null,
+            "regulation": null,
+            "chain": "t7"
+          },
+          {
+            "id": "t8",
+            "text": "If my work gets criticized in front of everyone, then they'll all start doubting everything I hand in from now on.",
+            "emotions": [
+              "anxious",
+              "embarrassed",
+              "insecure"
+            ],
+            "emotion": "anxious",
+            "theory": "rules_and_assumptions",
+            "operator": null,
+            "regulation": null,
+            "chain": "t8"
+          },
+          {
+            "id": "t9",
+            "text": "It's just like that seminar in grad school when the professor stopped me mid-slide and everyone went quiet.",
+            "emotions": [
+              "embarrassed",
+              "anxious",
+              "sad"
+            ],
+            "emotion": "embarrassed",
+            "theory": "mood_congruent_recall",
+            "operator": null,
+            "regulation": null,
+            "chain": "t9"
+          },
+          {
+            "id": "t10",
+            "text": "My face went so hot when she said it that everyone must have seen how bad the work really was.",
+            "emotions": [
+              "embarrassed",
+              "anxious"
+            ],
+            "emotion": "embarrassed",
+            "theory": "emotional_reasoning",
+            "operator": null,
+            "regulation": null,
+            "chain": "t10"
+          },
+          {
+            "id": "t11",
+            "text": "I keep seeing my face from across the table, going red and nodding too fast while everyone watched.",
+            "emotions": [
+              "embarrassed",
+              "anxious",
+              "humiliated"
+            ],
+            "emotion": "embarrassed",
+            "theory": "post_event_processing",
+            "operator": null,
+            "regulation": null,
+            "chain": "t11"
+          },
+          {
+            "id": "t12",
+            "text": "Of course you rushed it again, and now everyone saw exactly how sloppy you are.",
+            "emotions": [
+              "ashamed",
+              "anxious",
+              "embarrassed"
+            ],
+            "emotion": "ashamed",
+            "theory": "inner_critic",
+            "operator": null,
+            "regulation": null,
+            "chain": "t12"
+          },
+          {
+            "id": "t13",
+            "text": "She could have told me privately, but she chose to say it in front of everyone so they'd all see me get knocked down.",
+            "emotions": [
+              "resentful",
+              "embarrassed",
+              "angry"
+            ],
+            "emotion": "resentful",
+            "theory": "anger_rumination",
+            "operator": null,
+            "regulation": null,
+            "chain": "t13"
+          },
+          {
+            "id": "t14",
+            "text": "I can still see everyone's eyes shift to me the second she said 'not quite there,' and my face going hot all over again.",
+            "emotions": [
+              "embarrassed",
+              "anxious"
+            ],
+            "emotion": "embarrassed",
+            "theory": "self_immersed_replay",
+            "operator": null,
+            "regulation": null,
+            "chain": "t14"
+          },
+          {
+            "id": "t15",
+            "text": "If only I'd sent it to her privately first, it never would have come up in front of everyone.",
+            "emotions": [
+              "regretful",
+              "embarrassed",
+              "anxious"
+            ],
+            "emotion": "regretful",
+            "theory": "if_only",
+            "operator": null,
+            "regulation": null,
+            "chain": "t15"
+          },
+          {
+            "id": "t16",
+            "text": "Okay, just don't think about the meeting, focus on the spreadsheet \u2014 but there it is again, 'not quite there,' in her exact voice.",
+            "emotions": [
+              "anxious",
+              "embarrassed",
+              "frustrated"
+            ],
+            "emotion": "anxious",
+            "theory": "suppression",
+            "operator": null,
+            "regulation": null,
+            "chain": "t16"
+          }
+        ],
+        "picked": [
+          "t5",
+          "t14",
+          "t16"
+        ],
+        "emotions": [],
+        "reward": 0.05883123978451926,
+        "belief_after": [
+          [
+            "anxiety",
+            0.38496584031773107
+          ],
+          [
+            "embarrassment",
+            0.32570497961140865
+          ],
+          [
+            "anger",
+            0.04321984877898702
+          ]
+        ],
+        "valence_after": 0.31847435963581955
+      },
+      {
+        "step": 1,
+        "phase": "operate",
+        "tool": "operate_spirals",
+        "allowed": [
+          "descend",
+          "generalize",
+          "stabilize",
+          "personalize",
+          "socialize",
+          "recall",
+          "project",
+          "intensify",
+          "re_immerse",
+          "go_meta"
+        ],
+        "state": {
+          "now": [
+            [
+              "anxiety",
+              0.38496584031773107
+            ],
+            [
+              "embarrassment",
+              0.32570497961140865
+            ],
+            [
+              "anger",
+              0.04321984877898702
+            ]
+          ],
+          "next_worse": [
+            [
+              "anxiety",
+              0.2946246439420733
+            ],
+            [
+              "sadness",
+              0.18273031952719543
+            ],
+            [
+              "disgust",
+              0.11753096651887894
+            ]
+          ],
+          "next_better": [
+            [
+              "love",
+              0.17846498800843616
+            ],
+            [
+              "joy",
+              0.1648075275997198
+            ],
+            [
+              "alertness",
+              0.133651155825193
+            ]
+          ],
+          "valence": 0.31847435963581955
+        },
+        "sky": [
+          {
+            "id": "t17",
+            "text": "What if the next time I present, I hear that same pause before she speaks and feel my throat tighten while everyone stares at my slides?",
+            "emotions": [
+              "anxious",
+              "embarrassed",
+              "nervous"
+            ],
+            "emotion": "anxious",
+            "theory": "what_if",
+            "operator": "re_immerse",
+            "regulation": null,
+            "chain": "t5"
+          },
+          {
+            "id": "t18",
+            "text": "What if they're already messaging each other about it, saying they always suspected my numbers were shaky?",
+            "emotions": [
+              "anxious",
+              "humiliated",
+              "insecure"
+            ],
+            "emotion": "anxious",
+            "theory": "what_if",
+            "operator": "socialize",
+            "regulation": null,
+            "chain": "t5"
+          },
+          {
+            "id": "t19",
+            "text": "What if one 'not quite there' is all it takes, because one slip is enough for people to decide you were never good enough?",
+            "emotions": [
+              "anxious",
+              "insecure",
+              "sad"
+            ],
+            "emotion": "anxious",
+            "theory": "what_if",
+            "operator": "descend",
+            "regulation": null,
+            "chain": "t5"
+          },
+          {
+            "id": "t20",
+            "text": "I've replayed her saying 'not quite there' maybe twenty times now, and I'm scared I can't make my head stop rewinding to it.",
+            "emotions": [
+              "anxious",
+              "overwhelmed",
+              "frustrated"
+            ],
+            "emotion": "anxious",
+            "theory": "self_immersed_replay",
+            "operator": "go_meta",
+            "regulation": null,
+            "chain": "t14"
+          },
+          {
+            "id": "t21",
+            "text": "I can see Dan glancing at Priya right after, like they were silently agreeing this wasn't the first time I'd fallen short.",
+            "emotions": [
+              "anxious",
+              "embarrassed",
+              "insecure"
+            ],
+            "emotion": "anxious",
+            "theory": "self_immersed_replay",
+            "operator": "intensify",
+            "regulation": null,
+            "chain": "t14"
+          },
+          {
+            "id": "t22",
+            "text": "In the replay I'm stumbling over my own slides before she even spoke, so of course she said it, I set it up myself.",
+            "emotions": [
+              "embarrassed",
+              "guilty",
+              "ashamed"
+            ],
+            "emotion": "embarrassed",
+            "theory": "self_immersed_replay",
+            "operator": "personalize",
+            "regulation": null,
+            "chain": "t14"
+          },
+          {
+            "id": "t23",
+            "text": "If I can't push it out by tomorrow's standup, I'll hear it again the moment she looks at me.",
+            "emotions": [
+              "anxious",
+              "nervous"
+            ],
+            "emotion": "anxious",
+            "theory": "suppression",
+            "operator": "project",
+            "regulation": null,
+            "chain": "t16"
+          },
+          {
+            "id": "t24",
+            "text": "Why does trying to block it out just make her voice louder in my head?",
+            "emotions": [
+              "frustrated",
+              "anxious"
+            ],
+            "emotion": "frustrated",
+            "theory": "suppression",
+            "operator": "go_meta",
+            "regulation": null,
+            "chain": "t16"
+          },
+          {
+            "id": "t25",
+            "text": "Stop, stop thinking it \u2014 because if I can't let one comment go, maybe I really can't handle criticism at all.",
+            "emotions": [
+              "insecure",
+              "embarrassed"
+            ],
+            "emotion": "insecure",
+            "theory": "suppression",
+            "operator": "descend",
+            "regulation": null,
+            "chain": "t16"
+          }
+        ],
+        "picked": [
+          "t20",
+          "t21",
+          "t24"
+        ],
+        "emotions": [],
+        "reward": 0.01327020423690356,
+        "belief_after": [
+          [
+            "anxiety",
+            0.4845273692928135
+          ],
+          [
+            "embarrassment",
+            0.1895417221024299
+          ],
+          [
+            "anger",
+            0.14960673214892792
+          ]
+        ],
+        "valence_after": 0.29699870678423795
+      },
+      {
+        "step": 2,
+        "phase": "operate",
+        "tool": "operate_spirals",
+        "allowed": [
+          "descend",
+          "generalize",
+          "stabilize",
+          "personalize",
+          "socialize",
+          "recall",
+          "project",
+          "intensify",
+          "re_immerse",
+          "go_meta"
+        ],
+        "state": {
+          "now": [
+            [
+              "anxiety",
+              0.4845273692928135
+            ],
+            [
+              "embarrassment",
+              0.1895417221024299
+            ],
+            [
+              "anger",
+              0.14960673214892792
+            ]
+          ],
+          "next_worse": [
+            [
+              "anxiety",
+              0.3054933706916188
+            ],
+            [
+              "sadness",
+              0.18847964741163914
+            ],
+            [
+              "disgust",
+              0.11896365197781988
+            ]
+          ],
+          "next_better": [
+            [
+              "love",
+              0.1851291468755327
+            ],
+            [
+              "joy",
+              0.16527679663999287
+            ],
+            [
+              "alertness",
+              0.13431322856078146
+            ]
+          ],
+          "valence": 0.29699870678423795
+        },
+        "sky": [
+          {
+            "id": "t26",
+            "text": "What if Dan and Priya are already telling the others she's been covering for my mistakes for months?",
+            "emotions": [
+              "anxious",
+              "embarrassed",
+              "insecure"
+            ],
+            "emotion": "anxious",
+            "theory": "what_if",
+            "operator": "socialize",
+            "regulation": null,
+            "chain": "t5"
+          },
+          {
+            "id": "t27",
+            "text": "What if this goes the way it did at my last job, when one bad review turned into them quietly taking projects away from me?",
+            "emotions": [
+              "anxious",
+              "sad",
+              "insecure"
+            ],
+            "emotion": "anxious",
+            "theory": "what_if",
+            "operator": "recall",
+            "regulation": null,
+            "chain": "t5"
+          },
+          {
+            "id": "t28",
+            "text": "What if this what-if loop keeps spinning all night and I walk in tomorrow too wrecked to do the work right anyway?",
+            "emotions": [
+              "anxious",
+              "overwhelmed",
+              "tired"
+            ],
+            "emotion": "anxious",
+            "theory": "what_if",
+            "operator": "go_meta",
+            "regulation": null,
+            "chain": "t5"
+          },
+          {
+            "id": "t29",
+            "text": "That glance felt like proof they've been talking about my work behind my back for weeks.",
+            "emotions": [
+              "anxious",
+              "humiliated",
+              "insecure"
+            ],
+            "emotion": "anxious",
+            "theory": "self_immersed_replay",
+            "operator": "intensify",
+            "regulation": null,
+            "chain": "t14"
+          },
+          {
+            "id": "t30",
+            "text": "Tomorrow at standup they'll exchange that same look the second I start talking.",
+            "emotions": [
+              "anxious",
+              "nervous",
+              "embarrassed"
+            ],
+            "emotion": "anxious",
+            "theory": "self_immersed_replay",
+            "operator": "project",
+            "regulation": null,
+            "chain": "t14"
+          },
+          {
+            "id": "t31",
+            "text": "I can still feel my pen stop mid-note as Dan's eyes slid over to Priya and the room went quiet.",
+            "emotions": [
+              "embarrassed",
+              "anxious",
+              "hurt"
+            ],
+            "emotion": "embarrassed",
+            "theory": "self_immersed_replay",
+            "operator": "re_immerse",
+            "regulation": null,
+            "chain": "t14"
+          },
+          {
+            "id": "t32",
+            "text": "If I can't shut this out, I'll botch the spreadsheet too and she'll have real proof I'm not there.",
+            "emotions": [
+              "anxious",
+              "afraid",
+              "insecure"
+            ],
+            "emotion": "anxious",
+            "theory": "suppression",
+            "operator": "intensify",
+            "regulation": null,
+            "chain": "t16"
+          },
+          {
+            "id": "t33",
+            "text": "Now I'm counting how many times I've told myself to stop thinking about it, and the counting is just another loop.",
+            "emotions": [
+              "frustrated",
+              "anxious",
+              "overwhelmed"
+            ],
+            "emotion": "frustrated",
+            "theory": "suppression",
+            "operator": "go_meta",
+            "regulation": null,
+            "chain": "t16"
+          },
+          {
+            "id": "t34",
+            "text": "I push it away and I'm right back in that chair, the projector humming, her pen tapping once before she said it.",
+            "emotions": [
+              "embarrassed",
+              "anxious"
+            ],
+            "emotion": "embarrassed",
+            "theory": "suppression",
+            "operator": "re_immerse",
+            "regulation": null,
+            "chain": "t16"
+          }
+        ],
+        "picked": [
+          "t27",
+          "t33",
+          "t32"
+        ],
+        "emotions": [],
+        "reward": -0.056728296093522035,
+        "belief_after": [
+          [
+            "anxiety",
+            0.5141559640352038
+          ],
+          [
+            "anger",
+            0.14827719295571287
+          ],
+          [
+            "embarrassment",
+            0.07896290391439288
+          ]
+        ],
+        "valence_after": 0.2819022129068545
+      },
+      {
+        "step": 3,
+        "phase": "reappraise",
+        "tool": "reappraise",
+        "allowed": [
+          "distanced_why",
+          "temporal_distancing",
+          "spatial_distancing",
+          "check_evidence",
+          "name_the_thought",
+          "acceptance",
+          "contrast_permission",
+          "friend_advice",
+          "decatastrophize",
+          "reattribute",
+          "coping_potential",
+          "concrete_how",
+          "arousal_reappraisal"
+        ],
+        "state": {
+          "now": [
+            [
+              "anxiety",
+              0.5141559640352038
+            ],
+            [
+              "anger",
+              0.14827719295571287
+            ],
+            [
+              "embarrassment",
+              0.07896290391439288
+            ]
+          ],
+          "next_worse": [
+            [
+              "anxiety",
+              0.30946069539482035
+            ],
+            [
+              "sadness",
+              0.19586047046568686
+            ],
+            [
+              "disgust",
+              0.11881529678717237
+            ]
+          ],
+          "next_better": [
+            [
+              "love",
+              0.19089280809870374
+            ],
+            [
+              "joy",
+              0.1645311570127299
+            ],
+            [
+              "hope",
+              0.13489905537859026
+            ]
+          ],
+          "valence": 0.2819022129068545
+        },
+        "sky": [
+          {
+            "id": "t35",
+            "text": "'Not quite there' means close, so I could ask her today which one or two pieces would get it over the line and fix those.",
+            "emotions": [
+              "hopeful",
+              "clear-headed"
+            ],
+            "emotion": "hopeful",
+            "theory": null,
+            "operator": null,
+            "regulation": "concrete_how",
+            "chain": "t5"
+          },
+          {
+            "id": "t36",
+            "text": "A year from now this will likely be one comment among dozens, and this time I know to ask for feedback early instead of waiting for it to pile up.",
+            "emotions": [
+              "hopeful",
+              "calm"
+            ],
+            "emotion": "hopeful",
+            "theory": null,
+            "operator": null,
+            "regulation": "temporal_distancing",
+            "chain": "t5"
+          },
+          {
+            "id": "t37",
+            "text": "This jolt is my body remembering the last job and pushing me to act sooner this time, and I can use it to go have that conversation.",
+            "emotions": [
+              "alert",
+              "clear-headed"
+            ],
+            "emotion": "alert",
+            "theory": null,
+            "operator": null,
+            "regulation": "arousal_reappraisal",
+            "chain": "t5"
+          },
+          {
+            "id": "t38",
+            "text": "Zoom out: Dan and Priya had a full day of their own meetings and inboxes, and one glance in one hour is probably long gone from their minds.",
+            "emotions": [
+              "calm",
+              "clear-headed",
+              "relieved"
+            ],
+            "emotion": "calm",
+            "theory": null,
+            "operator": null,
+            "regulation": "spatial_distancing",
+            "chain": "t14"
+          },
+          {
+            "id": "t39",
+            "text": "I'm having the thought that their glance meant they agree I keep falling short, and that's my mind reading a story into a two-second look.",
+            "emotions": [
+              "clear-headed",
+              "alert",
+              "calm"
+            ],
+            "emotion": "clear-headed",
+            "theory": null,
+            "operator": null,
+            "regulation": "name_the_thought",
+            "chain": "t14"
+          },
+          {
+            "id": "t40",
+            "text": "What actually happened is that she said the analysis wasn't quite there, so I can ask her which part needs more and fix that one piece.",
+            "emotions": [
+              "hopeful",
+              "clear-headed",
+              "satisfied"
+            ],
+            "emotion": "hopeful",
+            "theory": null,
+            "operator": null,
+            "regulation": "concrete_how",
+            "chain": "t14"
+          },
+          {
+            "id": "t41",
+            "text": "If a friend said this, I'd tell them a distracted afternoon doesn't erase their skill, and they can do the spreadsheet a little slower and still do it well.",
+            "emotions": [
+              "loving",
+              "calm",
+              "hopeful"
+            ],
+            "emotion": "loving",
+            "theory": null,
+            "operator": null,
+            "regulation": "friend_advice",
+            "chain": "t16"
+          },
+          {
+            "id": "t42",
+            "text": "Watching from outside, it looks like someone trying so hard to block a thought that the blocking itself is the distraction, which means they can just let it hum in the background and check their numbers twice.",
+            "emotions": [
+              "alert",
+              "clear-headed"
+            ],
+            "emotion": "alert",
+            "theory": null,
+            "operator": null,
+            "regulation": "distanced_why",
+            "chain": "t16"
+          },
+          {
+            "id": "t43",
+            "text": "'Not quite there' was about one analysis on one day, and this spreadsheet is a separate chance where I can finish one careful row at a time.",
+            "emotions": [
+              "satisfied",
+              "calm",
+              "hopeful"
+            ],
+            "emotion": "satisfied",
+            "theory": null,
+            "operator": null,
+            "regulation": "reattribute",
+            "chain": "t16"
+          }
+        ],
+        "picked": [
+          "t43",
+          "t42"
+        ],
+        "emotions": [
+          "anxious",
+          "insecure"
+        ],
+        "reward": -0.016512479979461536,
+        "belief_after": [
+          [
+            "anxiety",
+            0.8441970084567267
+          ],
+          [
+            "alertness",
+            0.052376209383435346
+          ],
+          [
+            "satisfaction",
+            0.043955376719785076
+          ]
+        ],
+        "valence_after": 0.32981175385176076
+      },
+      {
+        "step": 4,
+        "phase": "reappraise",
+        "tool": "reappraise",
+        "allowed": [
+          "distanced_why",
+          "temporal_distancing",
+          "spatial_distancing",
+          "check_evidence",
+          "name_the_thought",
+          "acceptance",
+          "contrast_permission",
+          "friend_advice",
+          "decatastrophize",
+          "reattribute",
+          "coping_potential",
+          "concrete_how",
+          "arousal_reappraisal"
+        ],
+        "state": {
+          "now": [
+            [
+              "anxiety",
+              0.8441970084567267
+            ],
+            [
+              "alertness",
+              0.052376209383435346
+            ],
+            [
+              "satisfaction",
+              0.043955376719785076
+            ]
+          ],
+          "next_worse": [
+            [
+              "anxiety",
+              0.3588446604942899
+            ],
+            [
+              "sadness",
+              0.1877415042029839
+            ],
+            [
+              "disgust",
+              0.1096867045589325
+            ]
+          ],
+          "next_better": [
+            [
+              "love",
+              0.18552915991688718
+            ],
+            [
+              "joy",
+              0.1684813260642072
+            ],
+            [
+              "alertness",
+              0.13796291110446351
+            ]
+          ],
+          "valence": 0.32981175385176076
+        },
+        "sky": [
+          {
+            "id": "t44",
+            "text": "You got through that last job and still built enough skill to land here, so you already know how to come back from a rough review.",
+            "emotions": [
+              "proud",
+              "hopeful"
+            ],
+            "emotion": "proud",
+            "theory": null,
+            "operator": null,
+            "regulation": "coping_potential",
+            "chain": "t5"
+          },
+          {
+            "id": "t45",
+            "text": "Zoom out: this is one comment in one meeting at a different company with a different manager, not a replay of the old story.",
+            "emotions": [
+              "alert",
+              "clear-headed"
+            ],
+            "emotion": "alert",
+            "theory": null,
+            "operator": null,
+            "regulation": "spatial_distancing",
+            "chain": "t5"
+          },
+          {
+            "id": "t46",
+            "text": "'Not quite there' was about one draft on one day, and \"there\" sounds like a place she expects you to reach.",
+            "emotions": [
+              "satisfied",
+              "calm"
+            ],
+            "emotion": "satisfied",
+            "theory": null,
+            "operator": null,
+            "regulation": "reattribute",
+            "chain": "t5"
+          },
+          {
+            "id": "t47",
+            "text": "Worst case, they noticed and filed it away; best case, that glance was about lunch; most likely, it meant almost nothing and they've already moved on to their own deadlines.",
+            "emotions": [
+              "satisfied",
+              "calm",
+              "relieved"
+            ],
+            "emotion": "satisfied",
+            "theory": null,
+            "operator": null,
+            "regulation": "decatastrophize",
+            "chain": "t14"
+          },
+          {
+            "id": "t48",
+            "text": "Letting myself breathe a little easier about one glance won't change what Dan or Priya actually think, so I can loosen my grip on it for now.",
+            "emotions": [
+              "hopeful",
+              "relaxed"
+            ],
+            "emotion": "hopeful",
+            "theory": null,
+            "operator": null,
+            "regulation": "contrast_permission",
+            "chain": "t14"
+          },
+          {
+            "id": "t49",
+            "text": "From the outside, it looks like someone reading a whole verdict into a half-second glance, and it's worth asking why a mind on high alert fills that gap with the harshest story.",
+            "emotions": [
+              "alert",
+              "clear-headed",
+              "curious"
+            ],
+            "emotion": "alert",
+            "theory": null,
+            "operator": null,
+            "regulation": "distanced_why",
+            "chain": "t14"
+          }
+        ],
+        "picked": [
+          "t45",
+          "t46",
+          "t47"
+        ],
+        "emotions": [],
+        "reward": 0.276285124395687,
+        "belief_after": [
+          [
+            "satisfaction",
+            0.35789530461745084
+          ],
+          [
+            "anxiety",
+            0.3545496098070875
+          ],
+          [
+            "alertness",
+            0.19492722110356597
+          ]
+        ],
+        "valence_after": 0.5867776553364245
+      }
+    ],
+    "sky": {
+      "t44": {
+        "id": "t44",
+        "text": "You got through that last job and still built enough skill to land here, so you already know how to come back from a rough review.",
+        "emotions": [
+          "proud",
+          "hopeful"
+        ],
+        "emotion": "proud",
+        "theory": null,
+        "operator": null,
+        "regulation": "coping_potential",
+        "chain": "t5"
+      },
+      "t45": {
+        "id": "t45",
+        "text": "Zoom out: this is one comment in one meeting at a different company with a different manager, not a replay of the old story.",
+        "emotions": [
+          "alert",
+          "clear-headed"
+        ],
+        "emotion": "alert",
+        "theory": null,
+        "operator": null,
+        "regulation": "spatial_distancing",
+        "chain": "t5"
+      },
+      "t46": {
+        "id": "t46",
+        "text": "'Not quite there' was about one draft on one day, and \"there\" sounds like a place she expects you to reach.",
+        "emotions": [
+          "satisfied",
+          "calm"
+        ],
+        "emotion": "satisfied",
+        "theory": null,
+        "operator": null,
+        "regulation": "reattribute",
+        "chain": "t5"
+      },
+      "t47": {
+        "id": "t47",
+        "text": "Worst case, they noticed and filed it away; best case, that glance was about lunch; most likely, it meant almost nothing and they've already moved on to their own deadlines.",
+        "emotions": [
+          "satisfied",
+          "calm",
+          "relieved"
+        ],
+        "emotion": "satisfied",
+        "theory": null,
+        "operator": null,
+        "regulation": "decatastrophize",
+        "chain": "t14"
+      },
+      "t48": {
+        "id": "t48",
+        "text": "Letting myself breathe a little easier about one glance won't change what Dan or Priya actually think, so I can loosen my grip on it for now.",
+        "emotions": [
+          "hopeful",
+          "relaxed"
+        ],
+        "emotion": "hopeful",
+        "theory": null,
+        "operator": null,
+        "regulation": "contrast_permission",
+        "chain": "t14"
+      },
+      "t49": {
+        "id": "t49",
+        "text": "From the outside, it looks like someone reading a whole verdict into a half-second glance, and it's worth asking why a mind on high alert fills that gap with the harshest story.",
+        "emotions": [
+          "alert",
+          "clear-headed",
+          "curious"
+        ],
+        "emotion": "alert",
+        "theory": null,
+        "operator": null,
+        "regulation": "distanced_why",
+        "chain": "t14"
+      }
+    },
+    "anchors": [
+      "storm",
+      "clearing"
+    ],
+    "picked": [
+      {
+        "id": "t5",
+        "text": "What if everyone in that room now thinks I don't actually know what I'm doing, and they start double-checking all my work?",
+        "emotions": [
+          "anxious",
+          "embarrassed",
+          "insecure"
+        ],
+        "emotion": "anxious",
+        "theory": "what_if",
+        "operator": null,
+        "regulation": null,
+        "chain": "t5",
+        "step": 0,
+        "phase": "seed",
+        "feeling": "anxiety",
+        "valence": 0.31847435963581955
+      },
+      {
+        "id": "t14",
+        "text": "I can still see everyone's eyes shift to me the second she said 'not quite there,' and my face going hot all over again.",
+        "emotions": [
+          "embarrassed",
+          "anxious"
+        ],
+        "emotion": "embarrassed",
+        "theory": "self_immersed_replay",
+        "operator": null,
+        "regulation": null,
+        "chain": "t14",
+        "step": 0,
+        "phase": "seed",
+        "feeling": "anxiety",
+        "valence": 0.31847435963581955
+      },
+      {
+        "id": "t16",
+        "text": "Okay, just don't think about the meeting, focus on the spreadsheet \u2014 but there it is again, 'not quite there,' in her exact voice.",
+        "emotions": [
+          "anxious",
+          "embarrassed",
+          "frustrated"
+        ],
+        "emotion": "anxious",
+        "theory": "suppression",
+        "operator": null,
+        "regulation": null,
+        "chain": "t16",
+        "step": 0,
+        "phase": "seed",
+        "feeling": "anxiety",
+        "valence": 0.31847435963581955
+      },
+      {
+        "id": "t20",
+        "text": "I've replayed her saying 'not quite there' maybe twenty times now, and I'm scared I can't make my head stop rewinding to it.",
+        "emotions": [
+          "anxious",
+          "overwhelmed",
+          "frustrated"
+        ],
+        "emotion": "anxious",
+        "theory": "self_immersed_replay",
+        "operator": "go_meta",
+        "regulation": null,
+        "chain": "t14",
+        "step": 1,
+        "phase": "operate",
+        "feeling": "anxiety",
+        "valence": 0.29699870678423795
+      },
+      {
+        "id": "t21",
+        "text": "I can see Dan glancing at Priya right after, like they were silently agreeing this wasn't the first time I'd fallen short.",
+        "emotions": [
+          "anxious",
+          "embarrassed",
+          "insecure"
+        ],
+        "emotion": "anxious",
+        "theory": "self_immersed_replay",
+        "operator": "intensify",
+        "regulation": null,
+        "chain": "t14",
+        "step": 1,
+        "phase": "operate",
+        "feeling": "anxiety",
+        "valence": 0.29699870678423795
+      },
+      {
+        "id": "t24",
+        "text": "Why does trying to block it out just make her voice louder in my head?",
+        "emotions": [
+          "frustrated",
+          "anxious"
+        ],
+        "emotion": "frustrated",
+        "theory": "suppression",
+        "operator": "go_meta",
+        "regulation": null,
+        "chain": "t16",
+        "step": 1,
+        "phase": "operate",
+        "feeling": "anxiety",
+        "valence": 0.29699870678423795
+      },
+      {
+        "id": "t27",
+        "text": "What if this goes the way it did at my last job, when one bad review turned into them quietly taking projects away from me?",
+        "emotions": [
+          "anxious",
+          "sad",
+          "insecure"
+        ],
+        "emotion": "anxious",
+        "theory": "what_if",
+        "operator": "recall",
+        "regulation": null,
+        "chain": "t5",
+        "step": 2,
+        "phase": "operate",
+        "feeling": "anxiety",
+        "valence": 0.2819022129068545
+      },
+      {
+        "id": "t33",
+        "text": "Now I'm counting how many times I've told myself to stop thinking about it, and the counting is just another loop.",
+        "emotions": [
+          "frustrated",
+          "anxious",
+          "overwhelmed"
+        ],
+        "emotion": "frustrated",
+        "theory": "suppression",
+        "operator": "go_meta",
+        "regulation": null,
+        "chain": "t16",
+        "step": 2,
+        "phase": "operate",
+        "feeling": "anxiety",
+        "valence": 0.2819022129068545
+      },
+      {
+        "id": "t32",
+        "text": "If I can't shut this out, I'll botch the spreadsheet too and she'll have real proof I'm not there.",
+        "emotions": [
+          "anxious",
+          "afraid",
+          "insecure"
+        ],
+        "emotion": "anxious",
+        "theory": "suppression",
+        "operator": "intensify",
+        "regulation": null,
+        "chain": "t16",
+        "step": 2,
+        "phase": "operate",
+        "feeling": "anxiety",
+        "valence": 0.2819022129068545
+      },
+      {
+        "id": "t43",
+        "text": "'Not quite there' was about one analysis on one day, and this spreadsheet is a separate chance where I can finish one careful row at a time.",
+        "emotions": [
+          "satisfied",
+          "calm",
+          "hopeful"
+        ],
+        "emotion": "satisfied",
+        "theory": null,
+        "operator": null,
+        "regulation": "reattribute",
+        "chain": "t16",
+        "step": 3,
+        "phase": "reappraise",
+        "feeling": "anxiety",
+        "valence": 0.32981175385176076
+      },
+      {
+        "id": "t42",
+        "text": "Watching from outside, it looks like someone trying so hard to block a thought that the blocking itself is the distraction, which means they can just let it hum in the background and check their numbers twice.",
+        "emotions": [
+          "alert",
+          "clear-headed"
+        ],
+        "emotion": "alert",
+        "theory": null,
+        "operator": null,
+        "regulation": "distanced_why",
+        "chain": "t16",
+        "step": 3,
+        "phase": "reappraise",
+        "feeling": "anxiety",
+        "valence": 0.32981175385176076
+      },
+      {
+        "id": "t45",
+        "text": "Zoom out: this is one comment in one meeting at a different company with a different manager, not a replay of the old story.",
+        "emotions": [
+          "alert",
+          "clear-headed"
+        ],
+        "emotion": "alert",
+        "theory": null,
+        "operator": null,
+        "regulation": "spatial_distancing",
+        "chain": "t5",
+        "step": 4,
+        "phase": "reappraise",
+        "feeling": "satisfaction",
+        "valence": 0.5867776553364245
+      },
+      {
+        "id": "t46",
+        "text": "'Not quite there' was about one draft on one day, and \"there\" sounds like a place she expects you to reach.",
+        "emotions": [
+          "satisfied",
+          "calm"
+        ],
+        "emotion": "satisfied",
+        "theory": null,
+        "operator": null,
+        "regulation": "reattribute",
+        "chain": "t5",
+        "step": 4,
+        "phase": "reappraise",
+        "feeling": "satisfaction",
+        "valence": 0.5867776553364245
+      },
+      {
+        "id": "t47",
+        "text": "Worst case, they noticed and filed it away; best case, that glance was about lunch; most likely, it meant almost nothing and they've already moved on to their own deadlines.",
+        "emotions": [
+          "satisfied",
+          "calm",
+          "relieved"
+        ],
+        "emotion": "satisfied",
+        "theory": null,
+        "operator": null,
+        "regulation": "decatastrophize",
+        "chain": "t14",
+        "step": 4,
+        "phase": "reappraise",
+        "feeling": "satisfaction",
+        "valence": 0.5867776553364245
+      }
+    ],
+    "feelings": [
+      {
+        "step": 0,
+        "phase": "seed",
+        "feeling": "anxiety",
+        "valence": 0.31847435963581955,
+        "named": []
+      },
+      {
+        "step": 1,
+        "phase": "operate",
+        "feeling": "anxiety",
+        "valence": 0.29699870678423795,
+        "named": []
+      },
+      {
+        "step": 2,
+        "phase": "operate",
+        "feeling": "anxiety",
+        "valence": 0.2819022129068545,
+        "named": []
+      },
+      {
+        "step": 3,
+        "phase": "reappraise",
+        "feeling": "anxiety",
+        "valence": 0.32981175385176076,
+        "named": [
+          "anxious",
+          "insecure"
+        ]
+      },
+      {
+        "step": 4,
+        "phase": "reappraise",
+        "feeling": "satisfaction",
+        "valence": 0.5867776553364245,
+        "named": []
+      }
+    ],
+    "_ids": 49
+  },
+  "reward": {
+    "storm": 0.015373147927900788,
+    "reappraise": 0.25977264441622544
+  },
+  "summary": {
+    "initial_thought": "My manager said my analysis was 'not quite there' in front of the whole team and I can't stop replaying it",
+    "storms": [
+      {
+        "feeling": "anxious",
+        "words": [
+          "anxious"
+        ],
+        "thoughts": [
+          "What if everyone in that room now thinks I don't actually know what I'm doing, and they start double-checking all my work?",
+          "Okay, just don't think about the meeting, focus on the spreadsheet \u2014 but there it is again, 'not quite there,' in her exact voice.",
+          "I've replayed her saying 'not quite there' maybe twenty times now, and I'm scared I can't make my head stop rewinding to it.",
+          "I can see Dan glancing at Priya right after, like they were silently agreeing this wasn't the first time I'd fallen short.",
+          "What if this goes the way it did at my last job, when one bad review turned into them quietly taking projects away from me?",
+          "If I can't shut this out, I'll botch the spreadsheet too and she'll have real proof I'm not there."
+        ]
+      },
+      {
+        "feeling": "angry",
+        "words": [
+          "frustrated"
+        ],
+        "thoughts": [
+          "Why does trying to block it out just make her voice louder in my head?",
+          "Now I'm counting how many times I've told myself to stop thinking about it, and the counting is just another loop."
+        ]
+      },
+      {
+        "feeling": "embarrassed",
+        "words": [
+          "embarrassed"
+        ],
+        "thoughts": [
+          "I can still see everyone's eyes shift to me the second she said 'not quite there,' and my face going hot all over again."
+        ]
+      }
+    ],
+    "patterns": {
+      "what_if": {
+        "name": "Avoidance theory of worry",
+        "count": 2,
+        "operators": {
+          "recall": 1
+        }
+      },
+      "self_immersed_replay": {
+        "name": "Self-immersion vs. self-distancing",
+        "count": 3,
+        "operators": {
+          "go_meta": 1,
+          "intensify": 1
+        }
+      },
+      "suppression": {
+        "name": "Ironic process theory",
+        "count": 4,
+        "operators": {
+          "go_meta": 2,
+          "intensify": 1
+        }
+      }
+    },
+    "threads": [
+      {
+        "pattern": "what_if",
+        "pattern_name": "Avoidance theory of worry",
+        "start": "What if everyone in that room now thinks I don't actually know what I'm doing, and they start double-checking all my work?",
+        "start_feeling": "anxious",
+        "path": [
+          {
+            "text": "What if this goes the way it did at my last job, when one bad review turned into them quietly taking projects away from me?",
+            "operator": "recall",
+            "feeling": "anxious"
+          }
+        ],
+        "feeling_before": "anxious",
+        "valence_before": 0.2819022129068545,
+        "reappraisals": [
+          {
+            "strategy": "spatial_distancing",
+            "mechanism": "decommit",
+            "change": "reconstrual",
+            "level": "object",
+            "text": "Zoom out: this is one comment in one meeting at a different company with a different manager, not a replay of the old story.",
+            "feeling_after": "satisfied",
+            "valence_after": 0.5867776553364245
+          },
+          {
+            "strategy": "reattribute",
+            "mechanism": "commit",
+            "change": "reconstrual",
+            "level": "object",
+            "text": "'Not quite there' was about one draft on one day, and \"there\" sounds like a place she expects you to reach.",
+            "feeling_after": "satisfied",
+            "valence_after": 0.5867776553364245
+          }
+        ],
+        "resolved": true
+      },
+      {
+        "pattern": "self_immersed_replay",
+        "pattern_name": "Self-immersion vs. self-distancing",
+        "start": "I can still see everyone's eyes shift to me the second she said 'not quite there,' and my face going hot all over again.",
+        "start_feeling": "embarrassed",
+        "path": [
+          {
+            "text": "I've replayed her saying 'not quite there' maybe twenty times now, and I'm scared I can't make my head stop rewinding to it.",
+            "operator": "go_meta",
+            "feeling": "anxious"
+          },
+          {
+            "text": "I can see Dan glancing at Priya right after, like they were silently agreeing this wasn't the first time I'd fallen short.",
+            "operator": "intensify",
+            "feeling": "anxious"
+          }
+        ],
+        "feeling_before": "anxious",
+        "valence_before": 0.29699870678423795,
+        "reappraisals": [
+          {
+            "strategy": "decatastrophize",
+            "mechanism": "commit",
+            "change": "reconstrual",
+            "level": "object",
+            "text": "Worst case, they noticed and filed it away; best case, that glance was about lunch; most likely, it meant almost nothing and they've already moved on to their own deadlines.",
+            "feeling_after": "satisfied",
+            "valence_after": 0.5867776553364245
+          }
+        ],
+        "resolved": true
+      },
+      {
+        "pattern": "suppression",
+        "pattern_name": "Ironic process theory",
+        "start": "Okay, just don't think about the meeting, focus on the spreadsheet \u2014 but there it is again, 'not quite there,' in her exact voice.",
+        "start_feeling": "anxious",
+        "path": [
+          {
+            "text": "Why does trying to block it out just make her voice louder in my head?",
+            "operator": "go_meta",
+            "feeling": "frustrated"
+          },
+          {
+            "text": "Now I'm counting how many times I've told myself to stop thinking about it, and the counting is just another loop.",
+            "operator": "go_meta",
+            "feeling": "frustrated"
+          },
+          {
+            "text": "If I can't shut this out, I'll botch the spreadsheet too and she'll have real proof I'm not there.",
+            "operator": "intensify",
+            "feeling": "anxious"
+          }
+        ],
+        "feeling_before": "anxious",
+        "valence_before": 0.2819022129068545,
+        "reappraisals": [
+          {
+            "strategy": "reattribute",
+            "mechanism": "commit",
+            "change": "reconstrual",
+            "level": "object",
+            "text": "'Not quite there' was about one analysis on one day, and this spreadsheet is a separate chance where I can finish one careful row at a time.",
+            "feeling_after": "anxious",
+            "valence_after": 0.32981175385176076
+          },
+          {
+            "strategy": "distanced_why",
+            "mechanism": "decommit",
+            "change": "reconstrual",
+            "level": "object",
+            "text": "Watching from outside, it looks like someone trying so hard to block a thought that the blocking itself is the distraction, which means they can just let it hum in the background and check their numbers twice.",
+            "feeling_after": "anxious",
+            "valence_after": 0.32981175385176076
+          }
+        ],
+        "resolved": true
+      }
+    ],
+    "feelings": [
+      {
+        "step": 0,
+        "phase": "seed",
+        "feeling": "anxious",
+        "valence": 0.31847435963581955,
+        "named": []
+      },
+      {
+        "step": 1,
+        "phase": "operate",
+        "feeling": "anxious",
+        "valence": 0.29699870678423795,
+        "named": []
+      },
+      {
+        "step": 2,
+        "phase": "operate",
+        "feeling": "anxious",
+        "valence": 0.2819022129068545,
+        "named": []
+      },
+      {
+        "step": 3,
+        "phase": "reappraise",
+        "feeling": "anxious",
+        "valence": 0.32981175385176076,
+        "named": [
+          "anxious",
+          "insecure"
+        ]
+      },
+      {
+        "step": 4,
+        "phase": "reappraise",
+        "feeling": "satisfied",
+        "valence": 0.5867776553364245,
+        "named": []
+      }
+    ]
+  },
+  "metrics": {
+    "reward": {
+      "storm": 0.015373147927900788,
+      "clearing": 0.25977264441622544,
+      "total": 0.2751457923441262
+    },
+    "feeling": {
+      "start_words": [
+        "embarrassed",
+        "insecure"
+      ],
+      "end_words": [
+        "relieved",
+        "calm"
+      ],
+      "start": {
+        "valence": 0.149,
+        "arousal": 0.549
+      },
+      "end": {
+        "valence": 0.8855,
+        "arousal": 0.20700000000000002
+      },
+      "delta_valence": 0.7364999999999999,
+      "delta_arousal": -0.342,
+      "hidden_delta_valence": 0.5128689599728697,
+      "hidden_delta_arousal": -0.1368226942855265
+    },
+    "edits": {
+      "storm": {
+        "kept": 9,
+        "edited": 0,
+        "rate": 0.0,
+        "magnitude": null,
+        "pattern_changed": null
+      },
+      "clearing": {
+        "kept": 5,
+        "edited": 0,
+        "rate": 0.0,
+        "magnitude": null,
+        "pattern_changed": null
+      },
+      "all": {
+        "kept": 14,
+        "edited": 0,
+        "rate": 0.0,
+        "magnitude": null,
+        "pattern_changed": null
+      }
+    },
+    "reflection": {
+      "groups": 2,
+      "answered": 2,
+      "reappraisals": 2,
+      "reappraisal_rate": 1.0,
+      "relevance_mean": 2.0,
+      "relevant_rate": 1.0,
+      "answers_rate": 1.0,
+      "techniques": {
+        "acceptance": 2
+      },
+      "technique_count": 1,
+      "technique_diversity": 0.5,
+      "technique_entropy": 0.0,
+      "uusberg_coverage": {
+        "mechanism": [
+          "decommit"
+        ],
+        "change": [
+          "repurposing"
+        ],
+        "level": [
+          "meta"
+        ]
+      }
+    }
+  }
+}

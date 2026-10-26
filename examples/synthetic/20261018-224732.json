@@ -1,0 +1,2030 @@
+{
+  "psyche": {
+    "persona": "A 41-year-old man, high school chemistry teacher in Columbus, Ohio, married with two kids",
+    "initial_thought": "A parent emailed the principal complaining about my grading and now I keep imagining the meeting",
+    "selected": [
+      {
+        "step": 0,
+        "stage": "storm",
+        "text": "If I stop rehearsing what I'll say, I'll get blindsided in that meeting, so I have to keep running through it until it feels safe.",
+        "state": "anxiety",
+        "edited": false
+      },
+      {
+        "step": 0,
+        "stage": "storm",
+        "text": "She didn't even talk to me first, she went straight over my head to make me look incompetent.",
+        "state": "offense",
+        "edited": false
+      },
+      {
+        "step": 0,
+        "stage": "storm",
+        "text": "What if the principal takes their side and other parents start emailing too?",
+        "state": "anxiety",
+        "edited": false
+      },
+      {
+        "step": 1,
+        "stage": "storm",
+        "text": "If I can't shut this rehearsing off tonight, I'll walk into that meeting exhausted and fumble the exact lines I practiced.",
+        "state": "anxiety",
+        "edited": false
+      },
+      {
+        "step": 1,
+        "stage": "storm",
+        "text": "The principal probably read her email and is already wondering why a parent felt she couldn't come to me directly.",
+        "state": "anxiety",
+        "edited": false
+      },
+      {
+        "step": 1,
+        "stage": "storm",
+        "text": "People like her think a teacher's judgment counts for nothing the moment their kid gets a grade they don't like.",
+        "state": "contempt",
+        "edited": false
+      },
+      {
+        "step": 2,
+        "stage": "clearing",
+        "text": "You don't need perfect lines; you know why you gave that grade, and you've explained your judgment on tired days before.",
+        "state": "satisfaction",
+        "edited": false
+      },
+      {
+        "step": 2,
+        "stage": "clearing",
+        "text": "Worst case I adjust a grade and field a few emails; most likely, the principal hears me explain my rubric and this stays one parent's frustration.",
+        "state": "satisfaction",
+        "edited": false
+      },
+      {
+        "step": 3,
+        "stage": "clearing",
+        "text": "This is one parent, upset about one grade for her own kid, not a verdict from all parents on your judgment.",
+        "state": "satisfaction",
+        "edited": false
+      },
+      {
+        "step": 3,
+        "stage": "clearing",
+        "text": "She questioned one grade, so pull up that rubric and the student's work tonight and let them speak for your judgment.",
+        "state": "alertness",
+        "edited": false
+      }
+    ],
+    "emotions": [
+      {
+        "step": "start",
+        "words": [
+          "anxious",
+          "irritated"
+        ]
+      },
+      {
+        "step": 2,
+        "words": [
+          "anxious",
+          "frustrated"
+        ]
+      },
+      {
+        "step": "end",
+        "words": [
+          "clear-headed",
+          "relieved"
+        ]
+      }
+    ],
+    "state": {
+      "fear": 0.0015306121138497892,
+      "disgust": 0.002809163837484397,
+      "anger": 0.0289169344166131,
+      "guilt": 0.0014465208980756431,
+      "embarrassment": 0.0012023401989534556,
+      "offense": 0.0018701457944689203,
+      "contempt": 0.0007076420407716635,
+      "sadness": 0.004461074135342757,
+      "anxiety": 0.03573562082817884,
+      "awe": 0.0012189940508953404,
+      "alertness": 0.44198903026996283,
+      "pride": 0.003039685236217341,
+      "amusement": 0.003229242420199741,
+      "hope": 0.0084879745761274,
+      "love": 0.0056674627012971825,
+      "gratitude": 0.0019493775553351298,
+      "satisfaction": 0.44902420851564334,
+      "joy": 0.006197303743916445
+    },
+    "felt": [
+      {
+        "step": "start",
+        "read": [],
+        "top": [
+          [
+            "anger",
+            0.2777777777777778
+          ],
+          [
+            "anxiety",
+            0.2777777777777778
+          ],
+          [
+            "fear",
+            0.027777777777777776
+          ]
+        ],
+        "score": -0.24375427684905296,
+        "valence": 0.3506944444444444,
+        "arousal": 0.7536111111111111
+      },
+      {
+        "step": 0,
+        "read": [
+          "anxiety",
+          "offense",
+          "anxiety"
+        ],
+        "top": [
+          [
+            "anxiety",
+            0.46242696513190285
+          ],
+          [
+            "anger",
+            0.17157351171652907
+          ],
+          [
+            "offense",
+            0.11897886776212935
+          ]
+        ],
+        "score": -0.30827059941973656,
+        "valence": 0.3178905753737838,
+        "arousal": 0.7828773192062368
+      },
+      {
+        "step": 1,
+        "read": [
+          "anxiety",
+          "anxiety",
+          "contempt"
+        ],
+        "top": [
+          [
+            "anxiety",
+            0.4635794116834735
+          ],
+          [
+            "anger",
+            0.13255328107804817
+          ],
+          [
+            "offense",
+            0.10762378047082902
+          ]
+        ],
+        "score": -0.3013592959436136,
+        "valence": 0.31860533800984375,
+        "arousal": 0.76180034991204
+      },
+      {
+        "step": 2,
+        "read": [
+          "satisfaction",
+          "satisfaction"
+        ],
+        "top": [
+          [
+            "anxiety",
+            0.44299264985658315
+          ],
+          [
+            "anger",
+            0.4117144745750956
+          ],
+          [
+            "satisfaction",
+            0.07528497730278952
+          ]
+        ],
+        "score": -0.3599618119193169,
+        "valence": 0.28598098527022303,
+        "arousal": 0.8104269547142737
+      },
+      {
+        "step": 3,
+        "read": [
+          "satisfaction",
+          "alertness"
+        ],
+        "top": [
+          [
+            "satisfaction",
+            0.2826068940911038
+          ],
+          [
+            "alertness",
+            0.2405270087480313
+          ],
+          [
+            "anxiety",
+            0.19734353601926027
+          ]
+        ],
+        "score": -0.024434173314898968,
+        "valence": 0.5322895911876256,
+        "arousal": 0.7139779330809315
+      },
+      {
+        "step": "end",
+        "read": [],
+        "top": [
+          [
+            "satisfaction",
+            0.4492563242831897
+          ],
+          [
+            "alertness",
+            0.44221750931644305
+          ],
+          [
+            "anxiety",
+            0.0357540937766301
+          ]
+        ],
+        "score": 0.18452485925726178,
+        "valence": 0.6857526197408085,
+        "arousal": 0.6725155066352995
+      }
+    ],
+    "reflections": [
+      {
+        "feeling": "anxiety",
+        "thoughts": [
+          "If I stop rehearsing what I'll say, I'll get blindsided in that meeting, so I have to keep running through it until it feels safe.",
+          "What if the principal takes their side and other parents start emailing too?",
+          "If I can't shut this rehearsing off tonight, I'll walk into that meeting exhausted and fumble the exact lines I practiced.",
+          "The principal probably read her email and is already wondering why a parent felt she couldn't come to me directly."
+        ],
+        "reply": "I don't need a script, I need the rubric and the kid's work, and I already know why I gave that grade. Rehearsing all night isn't making me safer, it's just making me tired, and the principal has probably seen a hundred emails like this one.",
+        "judged": {
+          "is_reappraisal": 0.43,
+          "strategies_whole": [
+            "concrete_how",
+            "check_evidence"
+          ],
+          "strategy_probabilities": {
+            "distanced_why": 0,
+            "temporal_distancing": 0,
+            "spatial_distancing": 0.07,
+            "check_evidence": 0.31,
+            "name_the_thought": 0,
+            "acceptance": 0.01,
+            "contrast_permission": 0,
+            "friend_advice": 0,
+            "decatastrophize": 0.08,
+            "reattribute": 0.01,
+            "coping_potential": 0.03,
+            "concrete_how": 0.37,
+            "arousal_reappraisal": 0,
+            "next_time": 0,
+            "self_compassion": 0,
+            "reflective_pondering": 0.1,
+            "standards_shift": 0.02,
+            "values_compass": 0,
+            "benefit_finding": 0
+          },
+          "specific": 0.98,
+          "answers": 0.97,
+          "level": 2,
+          "relevant": true,
+          "pieces": [
+            {
+              "text": "I don't need a script, I need the rubric and the kid's work, and I already know why I gave that grade.",
+              "is_reappraisal": 0.48,
+              "strategy": "check_evidence",
+              "p": 0.46
+            },
+            {
+              "text": "Rehearsing all night isn't making me safer, it's just making me tired, and the principal has probably seen a hundred emails like this one.",
+              "is_reappraisal": 0.5,
+              "strategy": "check_evidence",
+              "p": 0.67
+            }
+          ],
+          "strategies": [
+            "check_evidence"
+          ],
+          "answers_each": [
+            0.97,
+            0.71,
+            0.96,
+            0.79
+          ],
+          "coverage": 1.0,
+          "counts": false
+        }
+      },
+      {
+        "feeling": "offense",
+        "thoughts": [
+          "She didn't even talk to me first, she went straight over my head to make me look incompetent."
+        ],
+        "reply": "Maybe she didn't go to the principal to make me look bad, maybe she just didn't know who to ask or felt awkward coming to me. Still bugs me she skipped me, but it's probably more about her kid's grade than about me.",
+        "judged": {
+          "is_reappraisal": 0.93,
+          "strategies_whole": [
+            "reattribute"
+          ],
+          "strategy_probabilities": {
+            "distanced_why": 0.01,
+            "temporal_distancing": 0,
+            "spatial_distancing": 0,
+            "check_evidence": 0.03,
+            "name_the_thought": 0,
+            "acceptance": 0,
+            "contrast_permission": 0,
+            "friend_advice": 0,
+            "decatastrophize": 0,
+            "reattribute": 0.96,
+            "coping_potential": 0,
+            "concrete_how": 0,
+            "arousal_reappraisal": 0,
+            "next_time": 0,
+            "self_compassion": 0,
+            "reflective_pondering": 0,
+            "standards_shift": 0,
+            "values_compass": 0,
+            "benefit_finding": 0
+          },
+          "specific": 0.99,
+          "answers": 0.98,
+          "level": 2,
+          "relevant": true,
+          "pieces": [
+            {
+              "text": "Maybe she didn't go to the principal to make me look bad, maybe she just didn't know who to ask or felt awkward coming to me.",
+              "is_reappraisal": 0.94,
+              "strategy": "reattribute",
+              "p": 0.88
+            },
+            {
+              "text": "Still bugs me she skipped me, but it's probably more about her kid's grade than about me.",
+              "is_reappraisal": 0.87,
+              "strategy": "reattribute",
+              "p": 1
+            }
+          ],
+          "strategies": [
+            "reattribute"
+          ],
+          "answers_each": [
+            0.98
+          ],
+          "coverage": 1.0,
+          "counts": true
+        }
+      },
+      {
+        "feeling": "contempt",
+        "thoughts": [
+          "People like her think a teacher's judgment counts for nothing the moment their kid gets a grade they don't like."
+        ],
+        "reply": "Honestly she's probably just a worried mom who didn't know how to bring it up with me, and going to the principal felt easier. Doesn't mean she thinks I'm worthless, she just wants her kid to do okay, same as I would.",
+        "judged": {
+          "is_reappraisal": 0.96,
+          "strategies_whole": [
+            "reattribute"
+          ],
+          "strategy_probabilities": {
+            "distanced_why": 0.04,
+            "temporal_distancing": 0,
+            "spatial_distancing": 0,
+            "check_evidence": 0.01,
+            "name_the_thought": 0,
+            "acceptance": 0,
+            "contrast_permission": 0,
+            "friend_advice": 0,
+            "decatastrophize": 0,
+            "reattribute": 0.94,
+            "coping_potential": 0,
+            "concrete_how": 0,
+            "arousal_reappraisal": 0,
+            "next_time": 0,
+            "self_compassion": 0.01,
+            "reflective_pondering": 0,
+            "standards_shift": 0,
+            "values_compass": 0,
+            "benefit_finding": 0
+          },
+          "specific": 0.98,
+          "answers": 0.95,
+          "level": 2,
+          "relevant": true,
+          "pieces": [
+            {
+              "text": "Honestly she's probably just a worried mom who didn't know how to bring it up with me, and going to the principal felt easier.",
+              "is_reappraisal": 0.93,
+              "strategy": "reattribute",
+              "p": 0.89
+            },
+            {
+              "text": "Doesn't mean she thinks I'm worthless, she just wants her kid to do okay, same as I would.",
+              "is_reappraisal": 0.95,
+              "strategy": "reattribute",
+              "p": 0.92
+            }
+          ],
+          "strategies": [
+            "reattribute"
+          ],
+          "answers_each": [
+            0.95
+          ],
+          "coverage": 1.0,
+          "counts": true
+        }
+      }
+    ]
+  },
+  "agent": {
+    "belief": {
+      "fear": 0.0069617179045184125,
+      "disgust": 0.007093657702602344,
+      "anger": 0.17386796391900486,
+      "guilt": 0.003582860619908405,
+      "embarrassment": 0.0036978853229563116,
+      "offense": 0.006857905870405755,
+      "contempt": 0.0018188908770275236,
+      "sadness": 0.011032970938434632,
+      "anxiety": 0.18654225694575205,
+      "awe": 0.0018547175831051836,
+      "alertness": 0.1077208007593894,
+      "pride": 0.016638269997682396,
+      "amusement": 0.005339094666839378,
+      "hope": 0.16580660343246695,
+      "love": 0.010837799375590325,
+      "gratitude": 0.003056817231698535,
+      "satisfaction": 0.2776437259135276,
+      "joy": 0.009646060939089913
+    },
+    "phase": "done",
+    "step": 4,
+    "history": [
+      {
+        "text": "A parent emailed the principal complaining about my grading and now I keep imagining the meeting",
+        "action": "own",
+        "emotion": "anxious"
+      },
+      {
+        "text": "If I stop rehearsing what I'll say, I'll get blindsided in that meeting, so I have to keep running through it until it feels safe.",
+        "action": "metacognitive",
+        "emotion": "anxious"
+      },
+      {
+        "text": "She didn't even talk to me first, she went straight over my head to make me look incompetent.",
+        "action": "anger_rumination",
+        "emotion": "angry"
+      },
+      {
+        "text": "What if the principal takes their side and other parents start emailing too?",
+        "action": "what_if",
+        "emotion": "anxious"
+      },
+      {
+        "text": "If I can't shut this rehearsing off tonight, I'll walk into that meeting exhausted and fumble the exact lines I practiced.",
+        "action": "metacognitive+project",
+        "emotion": "anxious"
+      },
+      {
+        "text": "The principal probably read her email and is already wondering why a parent felt she couldn't come to me directly.",
+        "action": "anger_rumination+socialize",
+        "emotion": "angry"
+      },
+      {
+        "text": "People like her think a teacher's judgment counts for nothing the moment their kid gets a grade they don't like.",
+        "action": "anger_rumination+descend",
+        "emotion": "resentful"
+      },
+      {
+        "text": "You don't need perfect lines; you know why you gave that grade, and you've explained your judgment on tired days before.",
+        "action": "coping_potential",
+        "emotion": "proud"
+      },
+      {
+        "text": "Worst case I adjust a grade and field a few emails; most likely, the principal hears me explain my rubric and this stays one parent's frustration.",
+        "action": "decatastrophize",
+        "emotion": "satisfied"
+      },
+      {
+        "text": "This is one parent, upset about one grade for her own kid, not a verdict from all parents on your judgment.",
+        "action": "reattribute",
+        "emotion": "satisfied"
+      },
+      {
+        "text": "She questioned one grade, so pull up that rubric and the student's work tonight and let them speak for your judgment.",
+        "action": "concrete_how",
+        "emotion": "hopeful"
+      }
+    ],
+    "threads": [
+      {
+        "chain": "t4",
+        "head": {
+          "id": "t18",
+          "text": "If I can't shut this rehearsing off tonight, I'll walk into that meeting exhausted and fumble the exact lines I practiced.",
+          "emotions": [
+            "anxious",
+            "afraid"
+          ],
+          "emotion": "anxious",
+          "theory": "metacognitive",
+          "operator": "project",
+          "regulation": null,
+          "chain": "t4"
+        },
+        "resolved": true,
+        "active": true
+      },
+      {
+        "chain": "t13",
+        "head": {
+          "id": "t21",
+          "text": "People like her think a teacher's judgment counts for nothing the moment their kid gets a grade they don't like.",
+          "emotions": [
+            "resentful",
+            "angry",
+            "bitter"
+          ],
+          "emotion": "resentful",
+          "theory": "anger_rumination",
+          "operator": "descend",
+          "regulation": null,
+          "chain": "t13"
+        },
+        "resolved": true,
+        "active": true
+      },
+      {
+        "chain": "t5",
+        "head": {
+          "id": "t5",
+          "text": "What if the principal takes their side and other parents start emailing too?",
+          "emotions": [
+            "anxious",
+            "afraid"
+          ],
+          "emotion": "anxious",
+          "theory": "what_if",
+          "operator": null,
+          "regulation": null,
+          "chain": "t5"
+        },
+        "resolved": true,
+        "active": true
+      }
+    ],
+    "weights": {
+      "theories": {
+        "brooding": 1.0,
+        "abstract_why": 1.0,
+        "unmet_goal": 1.0,
+        "metacognitive": 3.0,
+        "what_if": 2.0,
+        "contrast_avoidance": 1.0,
+        "hopeless_attribution": 1.0,
+        "rules_and_assumptions": 1.0,
+        "mood_congruent_recall": 1.0,
+        "emotional_reasoning": 1.0,
+        "post_event_processing": 1.0,
+        "inner_critic": 1.0,
+        "anger_rumination": 4.0,
+        "self_immersed_replay": 1.0,
+        "if_only": 1.0,
+        "suppression": 1.0
+      },
+      "operators": {
+        "descend": 2.0,
+        "generalize": 1.0,
+        "stabilize": 1.0,
+        "personalize": 1.0,
+        "socialize": 2.0,
+        "recall": 1.0,
+        "project": 2.0,
+        "intensify": 1.0,
+        "re_immerse": 1.0,
+        "go_meta": 1.0
+      },
+      "regulation": {
+        "distanced_why": 1.0,
+        "temporal_distancing": 1.0,
+        "spatial_distancing": 1.0,
+        "check_evidence": 1.0,
+        "name_the_thought": 1.0,
+        "acceptance": 1.0,
+        "contrast_permission": 1.0,
+        "friend_advice": 1.0,
+        "decatastrophize": 2.0,
+        "reattribute": 2.0,
+        "coping_potential": 2.0,
+        "concrete_how": 2.0,
+        "arousal_reappraisal": 1.0,
+        "next_time": 1.0,
+        "self_compassion": 1.0,
+        "reflective_pondering": 1.0,
+        "standards_shift": 1.0,
+        "values_compass": 1.0,
+        "benefit_finding": 1.0
+      }
+    },
+    "log": [
+      {
+        "step": 0,
+        "phase": "seed",
+        "tool": "seed_spirals",
+        "allowed": [
+          "brooding",
+          "abstract_why",
+          "unmet_goal",
+          "metacognitive",
+          "what_if",
+          "contrast_avoidance",
+          "hopeless_attribution",
+          "rules_and_assumptions",
+          "mood_congruent_recall",
+          "emotional_reasoning",
+          "post_event_processing",
+          "inner_critic",
+          "anger_rumination",
+          "self_immersed_replay",
+          "if_only",
+          "suppression"
+        ],
+        "state": {
+          "now": [
+            [
+              "anger",
+              0.2777777777777778
+            ],
+            [
+              "anxiety",
+              0.2777777777777778
+            ],
+            [
+              "fear",
+              0.027777777777777776
+            ]
+          ],
+          "next_worse": [
+            [
+              "anxiety",
+              0.28431841913525785
+            ],
+            [
+              "sadness",
+              0.19712669256327958
+            ],
+            [
+              "disgust",
+              0.12730959635429007
+            ]
+          ],
+          "next_better": [
+            [
+              "love",
+              0.17844194122168253
+            ],
+            [
+              "joy",
+              0.16595534729208813
+            ],
+            [
+              "satisfaction",
+              0.13188661896329712
+            ]
+          ],
+          "valence": 0.3506944444444444
+        },
+        "sky": [
+          {
+            "id": "t1",
+            "text": "Why do other teachers never seem to get these complaints, and I'm the one sitting here dreading a meeting?",
+            "emotions": [
+              "anxious",
+              "insecure",
+              "frustrated"
+            ],
+            "emotion": "anxious",
+            "theory": "brooding",
+            "operator": null,
+            "regulation": null,
+            "chain": "t1"
+          },
+          {
+            "id": "t2",
+            "text": "Why is it that no matter how carefully I do my job, someone always finds a reason to go over my head?",
+            "emotions": [
+              "anxious",
+              "frustrated",
+              "sad"
+            ],
+            "emotion": "anxious",
+            "theory": "abstract_why",
+            "operator": null,
+            "regulation": null,
+            "chain": "t2"
+          },
+          {
+            "id": "t3",
+            "text": "All I wanted was for them to trust that I grade fairly and actually know what I'm doing.",
+            "emotions": [
+              "hurt",
+              "anxious",
+              "disappointed"
+            ],
+            "emotion": "hurt",
+            "theory": "unmet_goal",
+            "operator": null,
+            "regulation": null,
+            "chain": "t3"
+          },
+          {
+            "id": "t4",
+            "text": "If I stop rehearsing what I'll say, I'll get blindsided in that meeting, so I have to keep running through it until it feels safe.",
+            "emotions": [
+              "anxious",
+              "nervous",
+              "overwhelmed"
+            ],
+            "emotion": "anxious",
+            "theory": "metacognitive",
+            "operator": null,
+            "regulation": null,
+            "chain": "t4"
+          },
+          {
+            "id": "t5",
+            "text": "What if the principal takes their side and other parents start emailing too?",
+            "emotions": [
+              "anxious",
+              "afraid"
+            ],
+            "emotion": "anxious",
+            "theory": "what_if",
+            "operator": null,
+            "regulation": null,
+            "chain": "t5"
+          },
+          {
+            "id": "t6",
+            "text": "Even if the principal sides with me, I shouldn't relax, because the next complaint will land harder if I've let my guard down.",
+            "emotions": [
+              "anxious",
+              "alert"
+            ],
+            "emotion": "anxious",
+            "theory": "contrast_avoidance",
+            "operator": null,
+            "regulation": null,
+            "chain": "t6"
+          },
+          {
+            "id": "t7",
+            "text": "This keeps happening because I just don't have what it takes to be a real teacher, and everyone can see it.",
+            "emotions": [
+              "ashamed",
+              "anxious",
+              "hopeless"
+            ],
+            "emotion": "ashamed",
+            "theory": "hopeless_attribution",
+            "operator": null,
+            "regulation": null,
+            "chain": "t7"
+          },
+          {
+            "id": "t8",
+            "text": "If a parent goes over my head to the principal, it means I should have made my grading airtight so nobody could question it.",
+            "emotions": [
+              "anxious",
+              "insecure",
+              "frustrated"
+            ],
+            "emotion": "anxious",
+            "theory": "rules_and_assumptions",
+            "operator": null,
+            "regulation": null,
+            "chain": "t8"
+          },
+          {
+            "id": "t9",
+            "text": "It's just like that conference two years ago when the Hendersons went over my head and I sat there stammering while the principal nodded along with them.",
+            "emotions": [
+              "anxious",
+              "humiliated",
+              "sad"
+            ],
+            "emotion": "anxious",
+            "theory": "mood_congruent_recall",
+            "operator": null,
+            "regulation": null,
+            "chain": "t9"
+          },
+          {
+            "id": "t10",
+            "text": "My stomach drops every time I think about that meeting, so I must actually be in serious trouble.",
+            "emotions": [
+              "anxious",
+              "afraid"
+            ],
+            "emotion": "anxious",
+            "theory": "emotional_reasoning",
+            "operator": null,
+            "regulation": null,
+            "chain": "t10"
+          },
+          {
+            "id": "t11",
+            "text": "I keep seeing myself across the principal's desk, flushed and stammering, looking exactly like the kind of teacher who'd get complained about.",
+            "emotions": [
+              "anxious",
+              "embarrassed",
+              "insecure"
+            ],
+            "emotion": "anxious",
+            "theory": "post_event_processing",
+            "operator": null,
+            "regulation": null,
+            "chain": "t11"
+          },
+          {
+            "id": "t12",
+            "text": "Of course they complained, I rushed through those papers like a lazy idiot and now everyone's going to see it.",
+            "emotions": [
+              "ashamed",
+              "anxious",
+              "disgusted"
+            ],
+            "emotion": "ashamed",
+            "theory": "inner_critic",
+            "operator": null,
+            "regulation": null,
+            "chain": "t12"
+          },
+          {
+            "id": "t13",
+            "text": "She didn't even talk to me first, she went straight over my head to make me look incompetent.",
+            "emotions": [
+              "angry",
+              "resentful",
+              "anxious"
+            ],
+            "emotion": "angry",
+            "theory": "anger_rumination",
+            "operator": null,
+            "regulation": null,
+            "chain": "t13"
+          },
+          {
+            "id": "t14",
+            "text": "I can already hear my own voice cracking as I try to explain that B-minus across the principal's desk.",
+            "emotions": [
+              "anxious",
+              "embarrassed",
+              "nervous"
+            ],
+            "emotion": "anxious",
+            "theory": "self_immersed_replay",
+            "operator": null,
+            "regulation": null,
+            "chain": "t14"
+          },
+          {
+            "id": "t15",
+            "text": "If only I had just given that kid the B instead of the C, none of this would be happening.",
+            "emotions": [
+              "regretful",
+              "anxious",
+              "frustrated"
+            ],
+            "emotion": "regretful",
+            "theory": "if_only",
+            "operator": null,
+            "regulation": null,
+            "chain": "t15"
+          },
+          {
+            "id": "t16",
+            "text": "Stop picturing the principal's face, just grade the next paper and don't think about that email.",
+            "emotions": [
+              "anxious",
+              "frustrated"
+            ],
+            "emotion": "anxious",
+            "theory": "suppression",
+            "operator": null,
+            "regulation": null,
+            "chain": "t16"
+          }
+        ],
+        "picked": [
+          "t4",
+          "t13",
+          "t5"
+        ],
+        "emotions": [],
+        "reward": 0.01817076502309778,
+        "belief_after": [
+          [
+            "anxiety",
+            0.4185380762430139
+          ],
+          [
+            "anger",
+            0.1999068450498624
+          ],
+          [
+            "fear",
+            0.0810523595854358
+          ]
+        ],
+        "valence_after": 0.3000789087071171
+      },
+      {
+        "step": 1,
+        "phase": "operate",
+        "tool": "operate_spirals",
+        "allowed": [
+          "descend",
+          "generalize",
+          "stabilize",
+          "personalize",
+          "socialize",
+          "recall",
+          "project",
+          "intensify",
+          "re_immerse",
+          "go_meta"
+        ],
+        "state": {
+          "now": [
+            [
+              "anxiety",
+              0.4185380762430139
+            ],
+            [
+              "anger",
+              0.1999068450498624
+            ],
+            [
+              "fear",
+              0.0810523595854358
+            ]
+          ],
+          "next_worse": [
+            [
+              "anxiety",
+              0.29819071288583343
+            ],
+            [
+              "sadness",
+              0.19276453485519618
+            ],
+            [
+              "disgust",
+              0.12264398801374769
+            ]
+          ],
+          "next_better": [
+            [
+              "love",
+              0.18636406044785012
+            ],
+            [
+              "joy",
+              0.16454162836555938
+            ],
+            [
+              "hope",
+              0.13423504287520732
+            ]
+          ],
+          "valence": 0.3000789087071171
+        },
+        "sky": [
+          {
+            "id": "t17",
+            "text": "I can't stop rehearsing anything anymore, every conversation with a parent or colleague turns into this same loop I can't switch off.",
+            "emotions": [
+              "overwhelmed",
+              "anxious",
+              "tired"
+            ],
+            "emotion": "overwhelmed",
+            "theory": "metacognitive",
+            "operator": "generalize",
+            "regulation": null,
+            "chain": "t4"
+          },
+          {
+            "id": "t18",
+            "text": "If I can't shut this rehearsing off tonight, I'll walk into that meeting exhausted and fumble the exact lines I practiced.",
+            "emotions": [
+              "anxious",
+              "afraid"
+            ],
+            "emotion": "anxious",
+            "theory": "metacognitive",
+            "operator": "project",
+            "regulation": null,
+            "chain": "t4"
+          },
+          {
+            "id": "t19",
+            "text": "The principal will probably see how over-prepared and rattled I am and figure I'm hiding something.",
+            "emotions": [
+              "insecure",
+              "nervous",
+              "embarrassed"
+            ],
+            "emotion": "insecure",
+            "theory": "metacognitive",
+            "operator": "socialize",
+            "regulation": null,
+            "chain": "t4"
+          },
+          {
+            "id": "t20",
+            "text": "The principal probably read her email and is already wondering why a parent felt she couldn't come to me directly.",
+            "emotions": [
+              "angry",
+              "anxious",
+              "humiliated"
+            ],
+            "emotion": "angry",
+            "theory": "anger_rumination",
+            "operator": "socialize",
+            "regulation": null,
+            "chain": "t13"
+          },
+          {
+            "id": "t21",
+            "text": "People like her think a teacher's judgment counts for nothing the moment their kid gets a grade they don't like.",
+            "emotions": [
+              "resentful",
+              "angry",
+              "bitter"
+            ],
+            "emotion": "resentful",
+            "theory": "anger_rumination",
+            "operator": "descend",
+            "regulation": null,
+            "chain": "t13"
+          },
+          {
+            "id": "t22",
+            "text": "It's always like this, parents, admin, everyone goes around me instead of to me, every single year.",
+            "emotions": [
+              "bitter",
+              "frustrated",
+              "resentful"
+            ],
+            "emotion": "bitter",
+            "theory": "anger_rumination",
+            "operator": "generalize",
+            "regulation": null,
+            "chain": "t13"
+          },
+          {
+            "id": "t23",
+            "text": "What if this follows me to every class I teach and every grade I give gets questioned from now on?",
+            "emotions": [
+              "anxious",
+              "overwhelmed",
+              "hopeless"
+            ],
+            "emotion": "anxious",
+            "theory": "what_if",
+            "operator": "generalize",
+            "regulation": null,
+            "chain": "t5"
+          },
+          {
+            "id": "t24",
+            "text": "What if all this rehearsing is just making me more wound up, and I walk in there too frazzled to think straight?",
+            "emotions": [
+              "anxious",
+              "insecure",
+              "tired"
+            ],
+            "emotion": "anxious",
+            "theory": "what_if",
+            "operator": "go_meta",
+            "regulation": null,
+            "chain": "t5"
+          },
+          {
+            "id": "t25",
+            "text": "What if the other teachers have already heard and are quietly wondering whether she has a point about me?",
+            "emotions": [
+              "anxious",
+              "embarrassed",
+              "insecure"
+            ],
+            "emotion": "anxious",
+            "theory": "what_if",
+            "operator": "socialize",
+            "regulation": null,
+            "chain": "t5"
+          }
+        ],
+        "picked": [
+          "t18",
+          "t20",
+          "t21"
+        ],
+        "emotions": [],
+        "reward": 0.009823722011038427,
+        "belief_after": [
+          [
+            "anxiety",
+            0.33742566678566416
+          ],
+          [
+            "anger",
+            0.22429213699347256
+          ],
+          [
+            "offense",
+            0.11423147955506953
+          ]
+        ],
+        "valence_after": 0.26170919748350774
+      },
+      {
+        "step": 2,
+        "phase": "reappraise",
+        "tool": "reappraise",
+        "allowed": [
+          "distanced_why",
+          "temporal_distancing",
+          "spatial_distancing",
+          "check_evidence",
+          "name_the_thought",
+          "acceptance",
+          "contrast_permission",
+          "friend_advice",
+          "decatastrophize",
+          "reattribute",
+          "coping_potential",
+          "concrete_how",
+          "arousal_reappraisal"
+        ],
+        "state": {
+          "now": [
+            [
+              "anxiety",
+              0.33742566678566416
+            ],
+            [
+              "anger",
+              0.22429213699347256
+            ],
+            [
+              "offense",
+              0.11423147955506953
+            ]
+          ],
+          "next_worse": [
+            [
+              "anxiety",
+              0.28232485319801237
+            ],
+            [
+              "sadness",
+              0.19081241998224632
+            ],
+            [
+              "disgust",
+              0.12489742921246763
+            ]
+          ],
+          "next_better": [
+            [
+              "love",
+              0.18849047899863083
+            ],
+            [
+              "joy",
+              0.16258162849360075
+            ],
+            [
+              "hope",
+              0.13474985331247788
+            ]
+          ],
+          "valence": 0.26170919748350774
+        },
+        "sky": [
+          {
+            "id": "t26",
+            "text": "I'm having the thought that one restless night will erase everything I know about my own grading.",
+            "emotions": [
+              "alert",
+              "clear-headed"
+            ],
+            "emotion": "alert",
+            "theory": null,
+            "operator": null,
+            "regulation": "name_the_thought",
+            "chain": "t4"
+          },
+          {
+            "id": "t27",
+            "text": "You can let the rehearsing hum in the background and still make dinner, still wind down, still rest a little.",
+            "emotions": [
+              "satisfied",
+              "calm"
+            ],
+            "emotion": "satisfied",
+            "theory": null,
+            "operator": null,
+            "regulation": "acceptance",
+            "chain": "t4"
+          },
+          {
+            "id": "t28",
+            "text": "You don't need perfect lines; you know why you gave that grade, and you've explained your judgment on tired days before.",
+            "emotions": [
+              "proud",
+              "hopeful"
+            ],
+            "emotion": "proud",
+            "theory": null,
+            "operator": null,
+            "regulation": "coping_potential",
+            "chain": "t4"
+          },
+          {
+            "id": "t29",
+            "text": "Most likely this is one parent upset about one grade, and the principal has seen plenty of these and knows my judgment holds up.",
+            "emotions": [
+              "satisfied",
+              "clear-headed",
+              "calm"
+            ],
+            "emotion": "satisfied",
+            "theory": null,
+            "operator": null,
+            "regulation": "decatastrophize",
+            "chain": "t13"
+          },
+          {
+            "id": "t30",
+            "text": "A year from now this will probably be one forgettable email among many, and I'll still be the teacher whose grades meant something.",
+            "emotions": [
+              "hopeful",
+              "relaxed",
+              "content"
+            ],
+            "emotion": "hopeful",
+            "theory": null,
+            "operator": null,
+            "regulation": "temporal_distancing",
+            "chain": "t13"
+          },
+          {
+            "id": "t31",
+            "text": "This heat in my chest is my body standing up for my professional judgment, and that energy can help me speak clearly and steadily.",
+            "emotions": [
+              "alert",
+              "clear-headed",
+              "proud"
+            ],
+            "emotion": "alert",
+            "theory": null,
+            "operator": null,
+            "regulation": "arousal_reappraisal",
+            "chain": "t13"
+          },
+          {
+            "id": "t32",
+            "text": "If a colleague told me this, I'd ask what the principal actually knows about my grading so far, and notice most complaints like this end in one conversation, not a wave.",
+            "emotions": [
+              "alert",
+              "clear-headed",
+              "calm"
+            ],
+            "emotion": "alert",
+            "theory": null,
+            "operator": null,
+            "regulation": "distanced_why",
+            "chain": "t5"
+          },
+          {
+            "id": "t33",
+            "text": "Worst case I adjust a grade and field a few emails; most likely, the principal hears me explain my rubric and this stays one parent's frustration.",
+            "emotions": [
+              "satisfied",
+              "relieved",
+              "calm"
+            ],
+            "emotion": "satisfied",
+            "theory": null,
+            "operator": null,
+            "regulation": "decatastrophize",
+            "chain": "t5"
+          },
+          {
+            "id": "t34",
+            "text": "Letting myself breathe easier tonight won't make the meeting go any worse, and it might help me walk in steadier.",
+            "emotions": [
+              "hopeful",
+              "relaxed",
+              "calm"
+            ],
+            "emotion": "hopeful",
+            "theory": null,
+            "operator": null,
+            "regulation": "contrast_permission",
+            "chain": "t5"
+          }
+        ],
+        "picked": [
+          "t28",
+          "t33"
+        ],
+        "emotions": [
+          "anxious",
+          "frustrated"
+        ],
+        "reward": -0.056937655140737564,
+        "belief_after": [
+          [
+            "anxiety",
+            0.429846505502878
+          ],
+          [
+            "anger",
+            0.41909789840198597
+          ],
+          [
+            "satisfaction",
+            0.05238499905710482
+          ]
+        ],
+        "valence_after": 0.28667535081279333
+      },
+      {
+        "step": 3,
+        "phase": "reappraise",
+        "tool": "reappraise",
+        "allowed": [
+          "distanced_why",
+          "temporal_distancing",
+          "spatial_distancing",
+          "check_evidence",
+          "name_the_thought",
+          "acceptance",
+          "contrast_permission",
+          "friend_advice",
+          "decatastrophize",
+          "reattribute",
+          "coping_potential",
+          "concrete_how",
+          "arousal_reappraisal"
+        ],
+        "state": {
+          "now": [
+            [
+              "anxiety",
+              0.429846505502878
+            ],
+            [
+              "anger",
+              0.41909789840198597
+            ],
+            [
+              "satisfaction",
+              0.05238499905710482
+            ]
+          ],
+          "next_worse": [
+            [
+              "anxiety",
+              0.2977964291497244
+            ],
+            [
+              "sadness",
+              0.19791105772307035
+            ],
+            [
+              "anger",
+              0.12701722875175375
+            ]
+          ],
+          "next_better": [
+            [
+              "love",
+              0.18677100884137596
+            ],
+            [
+              "joy",
+              0.16627473288707123
+            ],
+            [
+              "hope",
+              0.1337965532899462
+            ]
+          ],
+          "valence": 0.28667535081279333
+        },
+        "sky": [
+          {
+            "id": "t35",
+            "text": "This is one parent, upset about one grade for her own kid, not a verdict from all parents on your judgment.",
+            "emotions": [
+              "satisfied",
+              "calm"
+            ],
+            "emotion": "satisfied",
+            "theory": null,
+            "operator": null,
+            "regulation": "reattribute",
+            "chain": "t13"
+          },
+          {
+            "id": "t36",
+            "text": "You've stood behind your grading through plenty of unhappy reactions before, and your judgment held up then too.",
+            "emotions": [
+              "proud",
+              "clear-headed"
+            ],
+            "emotion": "proud",
+            "theory": null,
+            "operator": null,
+            "regulation": "coping_potential",
+            "chain": "t13"
+          },
+          {
+            "id": "t37",
+            "text": "She questioned one grade, so pull up that rubric and the student's work tonight and let them speak for your judgment.",
+            "emotions": [
+              "hopeful",
+              "clear-headed"
+            ],
+            "emotion": "hopeful",
+            "theory": null,
+            "operator": null,
+            "regulation": "concrete_how",
+            "chain": "t13"
+          }
+        ],
+        "picked": [
+          "t35",
+          "t37"
+        ],
+        "emotions": [],
+        "reward": 0.29453311673407373,
+        "belief_after": [
+          [
+            "satisfaction",
+            0.2776437259135276
+          ],
+          [
+            "anxiety",
+            0.18654225694575205
+          ],
+          [
+            "anger",
+            0.17386796391900486
+          ]
+        ],
+        "valence_after": 0.5979717926601938
+      }
+    ],
+    "sky": {
+      "t35": {
+        "id": "t35",
+        "text": "This is one parent, upset about one grade for her own kid, not a verdict from all parents on your judgment.",
+        "emotions": [
+          "satisfied",
+          "calm"
+        ],
+        "emotion": "satisfied",
+        "theory": null,
+        "operator": null,
+        "regulation": "reattribute",
+        "chain": "t13"
+      },
+      "t36": {
+        "id": "t36",
+        "text": "You've stood behind your grading through plenty of unhappy reactions before, and your judgment held up then too.",
+        "emotions": [
+          "proud",
+          "clear-headed"
+        ],
+        "emotion": "proud",
+        "theory": null,
+        "operator": null,
+        "regulation": "coping_potential",
+        "chain": "t13"
+      },
+      "t37": {
+        "id": "t37",
+        "text": "She questioned one grade, so pull up that rubric and the student's work tonight and let them speak for your judgment.",
+        "emotions": [
+          "hopeful",
+          "clear-headed"
+        ],
+        "emotion": "hopeful",
+        "theory": null,
+        "operator": null,
+        "regulation": "concrete_how",
+        "chain": "t13"
+      }
+    },
+    "anchors": [
+      "storm",
+      "clearing"
+    ],
+    "picked": [
+      {
+        "id": "t4",
+        "text": "If I stop rehearsing what I'll say, I'll get blindsided in that meeting, so I have to keep running through it until it feels safe.",
+        "emotions": [
+          "anxious",
+          "nervous",
+          "overwhelmed"
+        ],
+        "emotion": "anxious",
+        "theory": "metacognitive",
+        "operator": null,
+        "regulation": null,
+        "chain": "t4",
+        "step": 0,
+        "phase": "seed",
+        "feeling": "anxiety",
+        "valence": 0.3000789087071171
+      },
+      {
+        "id": "t13",
+        "text": "She didn't even talk to me first, she went straight over my head to make me look incompetent.",
+        "emotions": [
+          "angry",
+          "resentful",
+          "anxious"
+        ],
+        "emotion": "angry",
+        "theory": "anger_rumination",
+        "operator": null,
+        "regulation": null,
+        "chain": "t13",
+        "step": 0,
+        "phase": "seed",
+        "feeling": "anxiety",
+        "valence": 0.3000789087071171
+      },
+      {
+        "id": "t5",
+        "text": "What if the principal takes their side and other parents start emailing too?",
+        "emotions": [
+          "anxious",
+          "afraid"
+        ],
+        "emotion": "anxious",
+        "theory": "what_if",
+        "operator": null,
+        "regulation": null,
+        "chain": "t5",
+        "step": 0,
+        "phase": "seed",
+        "feeling": "anxiety",
+        "valence": 0.3000789087071171
+      },
+      {
+        "id": "t18",
+        "text": "If I can't shut this rehearsing off tonight, I'll walk into that meeting exhausted and fumble the exact lines I practiced.",
+        "emotions": [
+          "anxious",
+          "afraid"
+        ],
+        "emotion": "anxious",
+        "theory": "metacognitive",
+        "operator": "project",
+        "regulation": null,
+        "chain": "t4",
+        "step": 1,
+        "phase": "operate",
+        "feeling": "anxiety",
+        "valence": 0.26170919748350774
+      },
+      {
+        "id": "t20",
+        "text": "The principal probably read her email and is already wondering why a parent felt she couldn't come to me directly.",
+        "emotions": [
+          "angry",
+          "anxious",
+          "humiliated"
+        ],
+        "emotion": "angry",
+        "theory": "anger_rumination",
+        "operator": "socialize",
+        "regulation": null,
+        "chain": "t13",
+        "step": 1,
+        "phase": "operate",
+        "feeling": "anxiety",
+        "valence": 0.26170919748350774
+      },
+      {
+        "id": "t21",
+        "text": "People like her think a teacher's judgment counts for nothing the moment their kid gets a grade they don't like.",
+        "emotions": [
+          "resentful",
+          "angry",
+          "bitter"
+        ],
+        "emotion": "resentful",
+        "theory": "anger_rumination",
+        "operator": "descend",
+        "regulation": null,
+        "chain": "t13",
+        "step": 1,
+        "phase": "operate",
+        "feeling": "anxiety",
+        "valence": 0.26170919748350774
+      },
+      {
+        "id": "t28",
+        "text": "You don't need perfect lines; you know why you gave that grade, and you've explained your judgment on tired days before.",
+        "emotions": [
+          "proud",
+          "hopeful"
+        ],
+        "emotion": "proud",
+        "theory": null,
+        "operator": null,
+        "regulation": "coping_potential",
+        "chain": "t4",
+        "step": 2,
+        "phase": "reappraise",
+        "feeling": "anxiety",
+        "valence": 0.28667535081279333
+      },
+      {
+        "id": "t33",
+        "text": "Worst case I adjust a grade and field a few emails; most likely, the principal hears me explain my rubric and this stays one parent's frustration.",
+        "emotions": [
+          "satisfied",
+          "relieved",
+          "calm"
+        ],
+        "emotion": "satisfied",
+        "theory": null,
+        "operator": null,
+        "regulation": "decatastrophize",
+        "chain": "t5",
+        "step": 2,
+        "phase": "reappraise",
+        "feeling": "anxiety",
+        "valence": 0.28667535081279333
+      },
+      {
+        "id": "t35",
+        "text": "This is one parent, upset about one grade for her own kid, not a verdict from all parents on your judgment.",
+        "emotions": [
+          "satisfied",
+          "calm"
+        ],
+        "emotion": "satisfied",
+        "theory": null,
+        "operator": null,
+        "regulation": "reattribute",
+        "chain": "t13",
+        "step": 3,
+        "phase": "reappraise",
+        "feeling": "satisfaction",
+        "valence": 0.5979717926601938
+      },
+      {
+        "id": "t37",
+        "text": "She questioned one grade, so pull up that rubric and the student's work tonight and let them speak for your judgment.",
+        "emotions": [
+          "hopeful",
+          "clear-headed"
+        ],
+        "emotion": "hopeful",
+        "theory": null,
+        "operator": null,
+        "regulation": "concrete_how",
+        "chain": "t13",
+        "step": 3,
+        "phase": "reappraise",
+        "feeling": "satisfaction",
+        "valence": 0.5979717926601938
+      }
+    ],
+    "feelings": [
+      {
+        "step": 0,
+        "phase": "seed",
+        "feeling": "anxiety",
+        "valence": 0.3000789087071171,
+        "named": []
+      },
+      {
+        "step": 1,
+        "phase": "operate",
+        "feeling": "anxiety",
+        "valence": 0.26170919748350774,
+        "named": []
+      },
+      {
+        "step": 2,
+        "phase": "reappraise",
+        "feeling": "anxiety",
+        "valence": 0.28667535081279333,
+        "named": [
+          "anxious",
+          "frustrated"
+        ]
+      },
+      {
+        "step": 3,
+        "phase": "reappraise",
+        "feeling": "satisfaction",
+        "valence": 0.5979717926601938,
+        "named": []
+      }
+    ],
+    "_ids": 37
+  },
+  "reward": {
+    "storm": 0.027994487034136206,
+    "reappraise": 0.23759546159333617
+  },
+  "summary": {
+    "initial_thought": "A parent emailed the principal complaining about my grading and now I keep imagining the meeting",
+    "storms": [
+      {
+        "feeling": "anxious",
+        "words": [
+          "anxious"
+        ],
+        "thoughts": [
+          "If I stop rehearsing what I'll say, I'll get blindsided in that meeting, so I have to keep running through it until it feels safe.",
+          "What if the principal takes their side and other parents start emailing too?",
+          "If I can't shut this rehearsing off tonight, I'll walk into that meeting exhausted and fumble the exact lines I practiced."
+        ]
+      },
+      {
+        "feeling": "angry",
+        "words": [
+          "angry"
+        ],
+        "thoughts": [
+          "She didn't even talk to me first, she went straight over my head to make me look incompetent.",
+          "The principal probably read her email and is already wondering why a parent felt she couldn't come to me directly."
+        ]
+      },
+      {
+        "feeling": "offended",
+        "words": [
+          "resentful"
+        ],
+        "thoughts": [
+          "People like her think a teacher's judgment counts for nothing the moment their kid gets a grade they don't like."
+        ]
+      }
+    ],
+    "patterns": {
+      "metacognitive": {
+        "name": "Metacognitive model (cognitive-attentional syndrome)",
+        "count": 2,
+        "operators": {
+          "project": 1
+        }
+      },
+      "anger_rumination": {
+        "name": "Anger rumination",
+        "count": 3,
+        "operators": {
+          "socialize": 1,
+          "descend": 1
+        }
+      },
+      "what_if": {
+        "name": "Avoidance theory of worry",
+        "count": 1,
+        "operators": {}
+      }
+    },
+    "threads": [
+      {
+        "pattern": "metacognitive",
+        "pattern_name": "Metacognitive model (cognitive-attentional syndrome)",
+        "start": "If I stop rehearsing what I'll say, I'll get blindsided in that meeting, so I have to keep running through it until it feels safe.",
+        "start_feeling": "anxious",
+        "path": [
+          {
+            "text": "If I can't shut this rehearsing off tonight, I'll walk into that meeting exhausted and fumble the exact lines I practiced.",
+            "operator": "project",
+            "feeling": "anxious"
+          }
+        ],
+        "feeling_before": "anxious",
+        "valence_before": 0.26170919748350774,
+        "reappraisals": [
+          {
+            "strategy": "coping_potential",
+            "mechanism": "commit",
+            "change": "reconstrual",
+            "level": "object",
+            "text": "You don't need perfect lines; you know why you gave that grade, and you've explained your judgment on tired days before.",
+            "feeling_after": "anxious",
+            "valence_after": 0.28667535081279333
+          }
+        ],
+        "resolved": true
+      },
+      {
+        "pattern": "anger_rumination",
+        "pattern_name": "Anger rumination",
+        "start": "She didn't even talk to me first, she went straight over my head to make me look incompetent.",
+        "start_feeling": "angry",
+        "path": [
+          {
+            "text": "The principal probably read her email and is already wondering why a parent felt she couldn't come to me directly.",
+            "operator": "socialize",
+            "feeling": "angry"
+          },
+          {
+            "text": "People like her think a teacher's judgment counts for nothing the moment their kid gets a grade they don't like.",
+            "operator": "descend",
+            "feeling": "resentful"
+          }
+        ],
+        "feeling_before": "anxious",
+        "valence_before": 0.26170919748350774,
+        "reappraisals": [
+          {
+            "strategy": "reattribute",
+            "mechanism": "commit",
+            "change": "reconstrual",
+            "level": "object",
+            "text": "This is one parent, upset about one grade for her own kid, not a verdict from all parents on your judgment.",
+            "feeling_after": "satisfied",
+            "valence_after": 0.5979717926601938
+          },
+          {
+            "strategy": "concrete_how",
+            "mechanism": "commit",
+            "change": "reconstrual",
+            "level": "object",
+            "text": "She questioned one grade, so pull up that rubric and the student's work tonight and let them speak for your judgment.",
+            "feeling_after": "satisfied",
+            "valence_after": 0.5979717926601938
+          }
+        ],
+        "resolved": true
+      },
+      {
+        "pattern": "what_if",
+        "pattern_name": "Avoidance theory of worry",
+        "start": "What if the principal takes their side and other parents start emailing too?",
+        "start_feeling": "anxious",
+        "path": [],
+        "feeling_before": "anxious",
+        "valence_before": 0.3000789087071171,
+        "reappraisals": [
+          {
+            "strategy": "decatastrophize",
+            "mechanism": "commit",
+            "change": "reconstrual",
+            "level": "object",
+            "text": "Worst case I adjust a grade and field a few emails; most likely, the principal hears me explain my rubric and this stays one parent's frustration.",
+            "feeling_after": "anxious",
+            "valence_after": 0.28667535081279333
+          }
+        ],
+        "resolved": true
+      }
+    ],
+    "feelings": [
+      {
+        "step": 0,
+        "phase": "seed",
+        "feeling": "anxious",
+        "valence": 0.3000789087071171,
+        "named": []
+      },
+      {
+        "step": 1,
+        "phase": "operate",
+        "feeling": "anxious",
+        "valence": 0.26170919748350774,
+        "named": []
+      },
+      {
+        "step": 2,
+        "phase": "reappraise",
+        "feeling": "anxious",
+        "valence": 0.28667535081279333,
+        "named": [
+          "anxious",
+          "frustrated"
+        ]
+      },
+      {
+        "step": 3,
+        "phase": "reappraise",
+        "feeling": "satisfied",
+        "valence": 0.5979717926601938,
+        "named": []
+      }
+    ]
+  },
+  "metrics": {
+    "reward": {
+      "storm": 0.027994487034136206,
+      "clearing": 0.23759546159333617,
+      "total": 0.26558994862747237
+    },
+    "feeling": {
+      "start_words": [
+        "anxious",
+        "irritated"
+      ],
+      "end_words": [
+        "clear-headed",
+        "relieved"
+      ],
+      "start": {
+        "valence": 0.2455,
+        "arousal": 0.8454999999999999
+      },
+      "end": {
+        "valence": 0.6875,
+        "arousal": 0.567
+      },
+      "delta_valence": 0.442,
+      "delta_arousal": -0.27849999999999997,
+      "hidden_delta_valence": 0.33505817529636406,
+      "hidden_delta_arousal": -0.08109560447581166
+    },
+    "edits": {
+      "storm": {
+        "kept": 6,
+        "edited": 0,
+        "rate": 0.0,
+        "magnitude": null,
+        "pattern_changed": null
+      },
+      "clearing": {
+        "kept": 4,
+        "edited": 0,
+        "rate": 0.0,
+        "magnitude": null,
+        "pattern_changed": null
+      },
+      "all": {
+        "kept": 10,
+        "edited": 0,
+        "rate": 0.0,
+        "magnitude": null,
+        "pattern_changed": null
+      }
+    },
+    "reflection": {
+      "groups": 3,
+      "answered": 3,
+      "reappraisals": 2,
+      "reappraisal_rate": 0.6666666666666666,
+      "relevance_mean": 2.0,
+      "relevant_rate": 1.0,
+      "answers_rate": 1.0,
+      "coverage_mean": 1.0,
+      "techniques": {
+        "reattribute": 2
+      },
+      "technique_count_whole": 1,
+      "technique_count": 1,
+      "technique_diversity": 0.5,
+      "technique_entropy": 0.0,
+      "uusberg_coverage": {
+        "mechanism": [
+          "commit"
+        ],
+        "change": [
+          "reconstrual"
+        ],
+        "level": [
+          "object"
+        ]
+      }
+    }
+  }
+}

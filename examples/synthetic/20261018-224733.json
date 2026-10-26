@@ -1,0 +1,2661 @@
+{
+  "psyche": {
+    "persona": "A 22-year-old nonbinary barista and part-time art student in Portland, living with two roommates",
+    "initial_thought": "My friends made weekend plans in the group chat and nobody asked if I wanted to come",
+    "selected": [
+      {
+        "step": 0,
+        "stage": "storm",
+        "text": "I just wanted one of them to think of me and say, hey, you coming?",
+        "state": "sadness",
+        "edited": false
+      },
+      {
+        "step": 0,
+        "stage": "storm",
+        "text": "Why am I always the one people just forget to include?",
+        "state": "sadness",
+        "edited": false
+      },
+      {
+        "step": 0,
+        "stage": "storm",
+        "text": "I keep scrolling back up and seeing their messages pile up, everyone saying 'yes!' while my name just isn't there.",
+        "state": "sadness",
+        "edited": false
+      },
+      {
+        "step": 1,
+        "stage": "storm",
+        "text": "It's like the birthday dinner last year, when I only found out from the photos afterward that they'd all gone.",
+        "state": "sadness",
+        "edited": false
+      },
+      {
+        "step": 1,
+        "stage": "storm",
+        "text": "Why does it seem like I only get included if I push my way in, like nobody just naturally thinks of me?",
+        "state": "sadness",
+        "edited": false
+      },
+      {
+        "step": 1,
+        "stage": "storm",
+        "text": "Now they're posting the reservation time and I'm just watching it happen, and it's starting to feel like this might be how every weekend goes from now on.",
+        "state": "sadness",
+        "edited": false
+      },
+      {
+        "step": 2,
+        "stage": "storm",
+        "text": "Even back at the beach trip, I only went because I asked to come, not because anyone invited me.",
+        "state": "sadness",
+        "edited": false
+      },
+      {
+        "step": 2,
+        "stage": "storm",
+        "text": "Watching them confirm the time without me, it hits that if I'm not right in front of people, I just don't come to mind for them.",
+        "state": "sadness",
+        "edited": false
+      },
+      {
+        "step": 2,
+        "stage": "storm",
+        "text": "Why is it that being wanted seems to be something I have to earn, when other people just get it for free?",
+        "state": "sadness",
+        "edited": false
+      },
+      {
+        "step": 3,
+        "stage": "storm",
+        "text": "What I keep needing is to be asked first, because if I have to ask, it doesn't count as being wanted.",
+        "state": "sadness",
+        "edited": false
+      },
+      {
+        "step": 3,
+        "stage": "storm",
+        "text": "Why would they even think to ask me, when they probably just see me as the one who tags along?",
+        "state": "sadness",
+        "edited": false
+      },
+      {
+        "step": 3,
+        "stage": "storm",
+        "text": "Sitting here with the screen glowing, I can already see Monday, all of them laughing about Saturday while I nod along like I was part of it.",
+        "state": "sadness",
+        "edited": false
+      },
+      {
+        "step": 4,
+        "stage": "clearing",
+        "text": "Every time I've asked to come, they've said yes, so the facts suggest I'm welcome even when I'm not asked first.",
+        "state": "satisfaction",
+        "edited": false
+      },
+      {
+        "step": 4,
+        "stage": "clearing",
+        "text": "I'm having the thought that Monday will feel like being on the outside, and I notice my mind is rehearsing a scene that hasn't happened yet.",
+        "state": "anxiety",
+        "edited": false
+      },
+      {
+        "step": 5,
+        "stage": "clearing",
+        "text": "I'm having the thought that they see me as the one who tags along, and I notice I'm guessing at what's in their heads.",
+        "state": "alertness",
+        "edited": false
+      },
+      {
+        "step": 5,
+        "stage": "clearing",
+        "text": "No one has actually called me a tagalong, and every time I've asked, they've said yes and seemed glad I was there.",
+        "state": "satisfaction",
+        "edited": false
+      }
+    ],
+    "emotions": [
+      {
+        "step": "start",
+        "words": [
+          "hurt",
+          "lonely"
+        ]
+      },
+      {
+        "step": 4,
+        "words": [
+          "sad",
+          "insecure"
+        ]
+      },
+      {
+        "step": "end",
+        "words": [
+          "hurt",
+          "hopeful"
+        ]
+      }
+    ],
+    "state": {
+      "fear": 0.0016870190410188254,
+      "disgust": 0.0031009272879436245,
+      "anger": 0.002612770469415229,
+      "guilt": 0.0016118124456841435,
+      "embarrassment": 0.001660196597700866,
+      "offense": 0.40461149821383574,
+      "contempt": 0.0003136799414607946,
+      "sadness": 0.048847374214402696,
+      "anxiety": 0.04436043323754341,
+      "awe": 0.0010616850606714372,
+      "alertness": 0.025035910754606087,
+      "pride": 0.0025082340476817715,
+      "amusement": 0.0029040753424712826,
+      "hope": 0.4096409798949048,
+      "love": 0.006124633381469886,
+      "gratitude": 0.0034915975267392073,
+      "satisfaction": 0.034836893835015925,
+      "joy": 0.005573612040767579
+    },
+    "felt": [
+      {
+        "step": "start",
+        "read": [],
+        "top": [
+          [
+            "offense",
+            0.2777777777777778
+          ],
+          [
+            "sadness",
+            0.2777777777777778
+          ],
+          [
+            "fear",
+            0.027777777777777776
+          ]
+        ],
+        "score": -0.1815017939988931,
+        "valence": 0.3531944444444444,
+        "arousal": 0.5831111111111111
+      },
+      {
+        "step": 0,
+        "read": [
+          "sadness",
+          "sadness",
+          "sadness"
+        ],
+        "top": [
+          [
+            "sadness",
+            0.504746213716254
+          ],
+          [
+            "offense",
+            0.23158374976334456
+          ],
+          [
+            "anxiety",
+            0.02275730117423233
+          ]
+        ],
+        "score": -0.23747183171506242,
+        "valence": 0.30362461769875587,
+        "arousal": 0.5070949886664096
+      },
+      {
+        "step": 1,
+        "read": [
+          "sadness",
+          "sadness",
+          "sadness"
+        ],
+        "top": [
+          [
+            "sadness",
+            0.5774040266364799
+          ],
+          [
+            "offense",
+            0.20970887958928044
+          ],
+          [
+            "anxiety",
+            0.043223445372597466
+          ]
+        ],
+        "score": -0.26529483541700727,
+        "valence": 0.28261030234234547,
+        "arousal": 0.487885332607748
+      },
+      {
+        "step": 2,
+        "read": [
+          "sadness",
+          "sadness",
+          "sadness"
+        ],
+        "top": [
+          [
+            "sadness",
+            0.6271195236267287
+          ],
+          [
+            "offense",
+            0.19258444443155837
+          ],
+          [
+            "anxiety",
+            0.03853050592128057
+          ]
+        ],
+        "score": -0.27598721252088876,
+        "valence": 0.2726828036183041,
+        "arousal": 0.47080962504006324
+      },
+      {
+        "step": 3,
+        "read": [
+          "sadness",
+          "sadness",
+          "sadness"
+        ],
+        "top": [
+          [
+            "sadness",
+            0.6802041423683667
+          ],
+          [
+            "offense",
+            0.14426963503996687
+          ],
+          [
+            "anxiety",
+            0.04353647148140598
+          ]
+        ],
+        "score": -0.27861084333871605,
+        "valence": 0.26993516682501034,
+        "arousal": 0.4515925783998306
+      },
+      {
+        "step": 4,
+        "read": [
+          "satisfaction",
+          "anxiety"
+        ],
+        "top": [
+          [
+            "sadness",
+            0.47660946551379657
+          ],
+          [
+            "anxiety",
+            0.4296843660794705
+          ],
+          [
+            "satisfaction",
+            0.025498639368172593
+          ]
+        ],
+        "score": -0.3232361585286935,
+        "valence": 0.29153771326873057,
+        "arousal": 0.590909243390243
+      },
+      {
+        "step": 5,
+        "read": [
+          "alertness",
+          "satisfaction"
+        ],
+        "top": [
+          [
+            "sadness",
+            0.2827128848080416
+          ],
+          [
+            "anxiety",
+            0.2471241716959854
+          ],
+          [
+            "satisfaction",
+            0.19639068914261493
+          ]
+        ],
+        "score": -0.08769395554319846,
+        "valence": 0.4762276880635535,
+        "arousal": 0.6004092392214226
+      },
+      {
+        "step": "end",
+        "read": [],
+        "top": [
+          [
+            "hope",
+            0.40964780735836076
+          ],
+          [
+            "offense",
+            0.40461824185119993
+          ],
+          [
+            "sadness",
+            0.04884818835087521
+          ]
+        ],
+        "score": 0.0305294355231493,
+        "valence": 0.5541095381533412,
+        "arousal": 0.5411087277094274
+      }
+    ],
+    "reflections": [
+      {
+        "feeling": "sadness",
+        "thoughts": [
+          "I just wanted one of them to think of me and say, hey, you coming?",
+          "Why am I always the one people just forget to include?",
+          "I keep scrolling back up and seeing their messages pile up, everyone saying 'yes!' while my name just isn't there.",
+          "It's like the birthday dinner last year, when I only found out from the photos afterward that they'd all gone.",
+          "Why does it seem like I only get included if I push my way in, like nobody just naturally thinks of me?",
+          "Now they're posting the reservation time and I'm just watching it happen, and it's starting to feel like this might be how every weekend goes from now on.",
+          "Even back at the beach trip, I only went because I asked to come, not because anyone invited me.",
+          "Watching them confirm the time without me, it hits that if I'm not right in front of people, I just don't come to mind for them.",
+          "Why is it that being wanted seems to be something I have to earn, when other people just get it for free?",
+          "What I keep needing is to be asked first, because if I have to ask, it doesn't count as being wanted.",
+          "Why would they even think to ask me, when they probably just see me as the one who tags along?",
+          "Sitting here with the screen glowing, I can already see Monday, all of them laughing about Saturday while I nod along like I was part of it."
+        ],
+        "reply": "it really does hurt that nobody asked, and i don't think i'm wrong to want that. but every time i've asked they said yes and seemed happy i came, so maybe i could just text 'can i come saturday?' and see. asking doesn't have to mean i'm not wanted.",
+        "judged": {
+          "is_reappraisal": 0.93,
+          "strategies_whole": [
+            "check_evidence"
+          ],
+          "strategy_probabilities": {
+            "distanced_why": 0,
+            "temporal_distancing": 0,
+            "spatial_distancing": 0,
+            "check_evidence": 0.8,
+            "name_the_thought": 0,
+            "acceptance": 0,
+            "contrast_permission": 0,
+            "friend_advice": 0,
+            "decatastrophize": 0,
+            "reattribute": 0.01,
+            "coping_potential": 0,
+            "concrete_how": 0.18,
+            "arousal_reappraisal": 0,
+            "next_time": 0.01,
+            "self_compassion": 0,
+            "reflective_pondering": 0,
+            "standards_shift": 0,
+            "values_compass": 0,
+            "benefit_finding": 0
+          },
+          "specific": 0.98,
+          "answers": 0.95,
+          "level": 2,
+          "relevant": true,
+          "pieces": [
+            {
+              "text": "it really does hurt that nobody asked, and i don't think i'm wrong to want that.",
+              "is_reappraisal": 0.42,
+              "strategy": "self_compassion",
+              "p": 0.5
+            },
+            {
+              "text": "but every time i've asked they said yes and seemed happy i came, so maybe i could just text 'can i come saturday?' and see.",
+              "is_reappraisal": 0.86,
+              "strategy": "check_evidence",
+              "p": 0.75
+            },
+            {
+              "text": "asking doesn't have to mean i'm not wanted.",
+              "is_reappraisal": 0.92,
+              "strategy": "reattribute",
+              "p": 0.48
+            }
+          ],
+          "strategies": [
+            "check_evidence",
+            "reattribute"
+          ],
+          "answers_each": [
+            0.96,
+            0.94,
+            0.89,
+            0.85,
+            0.95,
+            0.88,
+            0.93,
+            0.94,
+            0.94,
+            0.97,
+            0.95,
+            0.89
+          ],
+          "coverage": 1.0,
+          "counts": true
+        }
+      }
+    ]
+  },
+  "agent": {
+    "belief": {
+      "fear": 0.003866443001266379,
+      "disgust": 0.006974693833457578,
+      "anger": 0.005862590449733334,
+      "guilt": 0.0036132453103023725,
+      "embarrassment": 0.003616717569124861,
+      "offense": 0.012653358792053327,
+      "contempt": 0.0014562517973916145,
+      "sadness": 0.18168988910278286,
+      "anxiety": 0.18363878312446866,
+      "awe": 0.001692515569234921,
+      "alertness": 0.4400199726860965,
+      "pride": 0.004149990995953152,
+      "amusement": 0.005065790442623681,
+      "hope": 0.10755496078762064,
+      "love": 0.010685379735521198,
+      "gratitude": 0.002918218893363116,
+      "satisfaction": 0.015269687883006249,
+      "joy": 0.009271510025999595
+    },
+    "phase": "done",
+    "step": 6,
+    "history": [
+      {
+        "text": "My friends made weekend plans in the group chat and nobody asked if I wanted to come",
+        "action": "own",
+        "emotion": "hurt"
+      },
+      {
+        "text": "I just wanted one of them to think of me and say, hey, you coming?",
+        "action": "unmet_goal",
+        "emotion": "sad"
+      },
+      {
+        "text": "Why am I always the one people just forget to include?",
+        "action": "abstract_why",
+        "emotion": "hurt"
+      },
+      {
+        "text": "I keep scrolling back up and seeing their messages pile up, everyone saying 'yes!' while my name just isn't there.",
+        "action": "self_immersed_replay",
+        "emotion": "hurt"
+      },
+      {
+        "text": "It's like the birthday dinner last year, when I only found out from the photos afterward that they'd all gone.",
+        "action": "unmet_goal+recall",
+        "emotion": "hurt"
+      },
+      {
+        "text": "Why does it seem like I only get included if I push my way in, like nobody just naturally thinks of me?",
+        "action": "abstract_why+descend",
+        "emotion": "hurt"
+      },
+      {
+        "text": "Now they're posting the reservation time and I'm just watching it happen, and it's starting to feel like this might be how every weekend goes from now on.",
+        "action": "self_immersed_replay+intensify",
+        "emotion": "anxious"
+      },
+      {
+        "text": "Even back at the beach trip, I only went because I asked to come, not because anyone invited me.",
+        "action": "unmet_goal+recall",
+        "emotion": "hurt"
+      },
+      {
+        "text": "Watching them confirm the time without me, it hits that if I'm not right in front of people, I just don't come to mind for them.",
+        "action": "self_immersed_replay+descend",
+        "emotion": "hurt"
+      },
+      {
+        "text": "Why is it that being wanted seems to be something I have to earn, when other people just get it for free?",
+        "action": "abstract_why+descend",
+        "emotion": "hurt"
+      },
+      {
+        "text": "What I keep needing is to be asked first, because if I have to ask, it doesn't count as being wanted.",
+        "action": "unmet_goal+descend",
+        "emotion": "sad"
+      },
+      {
+        "text": "Why would they even think to ask me, when they probably just see me as the one who tags along?",
+        "action": "abstract_why+socialize",
+        "emotion": "hurt"
+      },
+      {
+        "text": "Sitting here with the screen glowing, I can already see Monday, all of them laughing about Saturday while I nod along like I was part of it.",
+        "action": "self_immersed_replay+project",
+        "emotion": "anxious"
+      },
+      {
+        "text": "Every time I've asked to come, they've said yes, so the facts suggest I'm welcome even when I'm not asked first.",
+        "action": "check_evidence",
+        "emotion": "alert"
+      },
+      {
+        "text": "I'm having the thought that Monday will feel like being on the outside, and I notice my mind is rehearsing a scene that hasn't happened yet.",
+        "action": "name_the_thought",
+        "emotion": "alert"
+      },
+      {
+        "text": "I'm having the thought that they see me as the one who tags along, and I notice I'm guessing at what's in their heads.",
+        "action": "name_the_thought",
+        "emotion": "alert"
+      },
+      {
+        "text": "No one has actually called me a tagalong, and every time I've asked, they've said yes and seemed glad I was there.",
+        "action": "check_evidence",
+        "emotion": "alert"
+      }
+    ],
+    "threads": [
+      {
+        "chain": "t3",
+        "head": {
+          "id": "t36",
+          "text": "What I keep needing is to be asked first, because if I have to ask, it doesn't count as being wanted.",
+          "emotions": [
+            "sad",
+            "hurt",
+            "insecure"
+          ],
+          "emotion": "sad",
+          "theory": "unmet_goal",
+          "operator": "descend",
+          "regulation": null,
+          "chain": "t3"
+        },
+        "resolved": true,
+        "active": true
+      },
+      {
+        "chain": "t2",
+        "head": {
+          "id": "t40",
+          "text": "Why would they even think to ask me, when they probably just see me as the one who tags along?",
+          "emotions": [
+            "hurt",
+            "insecure",
+            "embarrassed"
+          ],
+          "emotion": "hurt",
+          "theory": "abstract_why",
+          "operator": "socialize",
+          "regulation": null,
+          "chain": "t2"
+        },
+        "resolved": true,
+        "active": true
+      },
+      {
+        "chain": "t14",
+        "head": {
+          "id": "t42",
+          "text": "Sitting here with the screen glowing, I can already see Monday, all of them laughing about Saturday while I nod along like I was part of it.",
+          "emotions": [
+            "anxious",
+            "sad",
+            "lonely"
+          ],
+          "emotion": "anxious",
+          "theory": "self_immersed_replay",
+          "operator": "project",
+          "regulation": null,
+          "chain": "t14"
+        },
+        "resolved": true,
+        "active": true
+      }
+    ],
+    "weights": {
+      "theories": {
+        "brooding": 1.0,
+        "abstract_why": 5.0,
+        "unmet_goal": 5.0,
+        "metacognitive": 1.0,
+        "what_if": 1.0,
+        "contrast_avoidance": 1.0,
+        "hopeless_attribution": 1.0,
+        "rules_and_assumptions": 1.0,
+        "mood_congruent_recall": 1.0,
+        "emotional_reasoning": 1.0,
+        "post_event_processing": 1.0,
+        "inner_critic": 1.0,
+        "anger_rumination": 1.0,
+        "self_immersed_replay": 5.0,
+        "if_only": 1.0,
+        "suppression": 1.0
+      },
+      "operators": {
+        "descend": 5.0,
+        "generalize": 1.0,
+        "stabilize": 1.0,
+        "personalize": 1.0,
+        "socialize": 2.0,
+        "recall": 3.0,
+        "project": 2.0,
+        "intensify": 2.0,
+        "re_immerse": 1.0,
+        "go_meta": 1.0
+      },
+      "regulation": {
+        "distanced_why": 1.0,
+        "temporal_distancing": 1.0,
+        "spatial_distancing": 1.0,
+        "check_evidence": 3.0,
+        "name_the_thought": 3.0,
+        "acceptance": 1.0,
+        "contrast_permission": 1.0,
+        "friend_advice": 1.0,
+        "decatastrophize": 1.0,
+        "reattribute": 1.0,
+        "coping_potential": 1.0,
+        "concrete_how": 1.0,
+        "arousal_reappraisal": 1.0,
+        "next_time": 1.0,
+        "self_compassion": 1.0,
+        "reflective_pondering": 1.0,
+        "standards_shift": 1.0,
+        "values_compass": 1.0,
+        "benefit_finding": 1.0
+      }
+    },
+    "log": [
+      {
+        "step": 0,
+        "phase": "seed",
+        "tool": "seed_spirals",
+        "allowed": [
+          "brooding",
+          "abstract_why",
+          "unmet_goal",
+          "metacognitive",
+          "what_if",
+          "contrast_avoidance",
+          "hopeless_attribution",
+          "rules_and_assumptions",
+          "mood_congruent_recall",
+          "emotional_reasoning",
+          "post_event_processing",
+          "inner_critic",
+          "anger_rumination",
+          "self_immersed_replay",
+          "if_only",
+          "suppression"
+        ],
+        "state": {
+          "now": [
+            [
+              "offense",
+              0.2777777777777778
+            ],
+            [
+              "sadness",
+              0.2777777777777778
+            ],
+            [
+              "fear",
+              0.027777777777777776
+            ]
+          ],
+          "next_worse": [
+            [
+              "anxiety",
+              0.24446991151251543
+            ],
+            [
+              "sadness",
+              0.21624862797633945
+            ],
+            [
+              "disgust",
+              0.1332634653245314
+            ]
+          ],
+          "next_better": [
+            [
+              "love",
+              0.1759312922427644
+            ],
+            [
+              "joy",
+              0.1625764145779862
+            ],
+            [
+              "hope",
+              0.13260812045278464
+            ]
+          ],
+          "valence": 0.3531944444444444
+        },
+        "sky": [
+          {
+            "id": "t1",
+            "text": "Why is it always me who gets left out when everyone else just naturally gets included?",
+            "emotions": [
+              "hurt",
+              "sad",
+              "insecure"
+            ],
+            "emotion": "hurt",
+            "theory": "brooding",
+            "operator": null,
+            "regulation": null,
+            "chain": "t1"
+          },
+          {
+            "id": "t2",
+            "text": "Why am I always the one people just forget to include?",
+            "emotions": [
+              "hurt",
+              "sad",
+              "anxious"
+            ],
+            "emotion": "hurt",
+            "theory": "abstract_why",
+            "operator": null,
+            "regulation": null,
+            "chain": "t2"
+          },
+          {
+            "id": "t3",
+            "text": "I just wanted one of them to think of me and say, hey, you coming?",
+            "emotions": [
+              "sad",
+              "hurt",
+              "lonely"
+            ],
+            "emotion": "sad",
+            "theory": "unmet_goal",
+            "operator": null,
+            "regulation": null,
+            "chain": "t3"
+          },
+          {
+            "id": "t4",
+            "text": "I can't stop replaying that chat, and if I don't work out exactly why they left me out, it's just going to keep looping all weekend.",
+            "emotions": [
+              "anxious",
+              "hurt",
+              "overwhelmed"
+            ],
+            "emotion": "anxious",
+            "theory": "metacognitive",
+            "operator": null,
+            "regulation": null,
+            "chain": "t4"
+          },
+          {
+            "id": "t5",
+            "text": "What if they've been making plans without me for weeks and this is just the first time I noticed?",
+            "emotions": [
+              "anxious",
+              "hurt",
+              "insecure"
+            ],
+            "emotion": "anxious",
+            "theory": "what_if",
+            "operator": null,
+            "regulation": null,
+            "chain": "t5"
+          },
+          {
+            "id": "t6",
+            "text": "Even if someone messages me later to invite me, I shouldn't let myself feel relieved, because it'll sting worse when they leave me out next time.",
+            "emotions": [
+              "anxious",
+              "sad",
+              "insecure"
+            ],
+            "emotion": "anxious",
+            "theory": "contrast_avoidance",
+            "operator": null,
+            "regulation": null,
+            "chain": "t6"
+          },
+          {
+            "id": "t7",
+            "text": "This keeps happening because there's something about me that makes people forget to include me.",
+            "emotions": [
+              "sad",
+              "anxious",
+              "insecure"
+            ],
+            "emotion": "sad",
+            "theory": "hopeless_attribution",
+            "operator": null,
+            "regulation": null,
+            "chain": "t7"
+          },
+          {
+            "id": "t8",
+            "text": "If they actually wanted me there, someone would have thought to ask without me having to push my way in.",
+            "emotions": [
+              "hurt",
+              "anxious",
+              "insecure"
+            ],
+            "emotion": "hurt",
+            "theory": "rules_and_assumptions",
+            "operator": null,
+            "regulation": null,
+            "chain": "t8"
+          },
+          {
+            "id": "t9",
+            "text": "It's just like the summer after graduation, when I found out from photos that everyone had gone to the lake without me.",
+            "emotions": [
+              "hurt",
+              "sad",
+              "lonely"
+            ],
+            "emotion": "hurt",
+            "theory": "mood_congruent_recall",
+            "operator": null,
+            "regulation": null,
+            "chain": "t9"
+          },
+          {
+            "id": "t10",
+            "text": "It feels like they deliberately left me out, so they probably didn't want me there.",
+            "emotions": [
+              "hurt",
+              "anxious",
+              "sad"
+            ],
+            "emotion": "hurt",
+            "theory": "emotional_reasoning",
+            "operator": null,
+            "regulation": null,
+            "chain": "t10"
+          },
+          {
+            "id": "t11",
+            "text": "I keep picturing myself in that chat, the one quiet name nobody thought to tag, and how easy I must look to forget.",
+            "emotions": [
+              "hurt",
+              "sad",
+              "anxious"
+            ],
+            "emotion": "hurt",
+            "theory": "post_event_processing",
+            "operator": null,
+            "regulation": null,
+            "chain": "t11"
+          },
+          {
+            "id": "t12",
+            "text": "Of course they didn't ask me, I'm always the one who goes quiet and makes things awkward, why would anyone want that around?",
+            "emotions": [
+              "ashamed",
+              "sad",
+              "anxious"
+            ],
+            "emotion": "ashamed",
+            "theory": "inner_critic",
+            "operator": null,
+            "regulation": null,
+            "chain": "t12"
+          },
+          {
+            "id": "t13",
+            "text": "They all saw my messages this week, so leaving me out wasn't an accident, they just didn't bother.",
+            "emotions": [
+              "resentful",
+              "hurt",
+              "offended"
+            ],
+            "emotion": "resentful",
+            "theory": "anger_rumination",
+            "operator": null,
+            "regulation": null,
+            "chain": "t13"
+          },
+          {
+            "id": "t14",
+            "text": "I keep scrolling back up and seeing their messages pile up, everyone saying 'yes!' while my name just isn't there.",
+            "emotions": [
+              "hurt",
+              "sad",
+              "anxious"
+            ],
+            "emotion": "hurt",
+            "theory": "self_immersed_replay",
+            "operator": null,
+            "regulation": null,
+            "chain": "t14"
+          },
+          {
+            "id": "t15",
+            "text": "If only I'd spoken up in the chat earlier this week, they would have thought to include me.",
+            "emotions": [
+              "regretful",
+              "sad",
+              "anxious"
+            ],
+            "emotion": "regretful",
+            "theory": "if_only",
+            "operator": null,
+            "regulation": null,
+            "chain": "t15"
+          },
+          {
+            "id": "t16",
+            "text": "Don't think about the group chat, just don't, stop picturing them all laughing without me.",
+            "emotions": [
+              "anxious",
+              "hurt",
+              "sad"
+            ],
+            "emotion": "anxious",
+            "theory": "suppression",
+            "operator": null,
+            "regulation": null,
+            "chain": "t16"
+          }
+        ],
+        "picked": [
+          "t3",
+          "t2",
+          "t14"
+        ],
+        "emotions": [],
+        "reward": 0.08757788796803934,
+        "belief_after": [
+          [
+            "sadness",
+            0.3436351026051429
+          ],
+          [
+            "offense",
+            0.33713930531890013
+          ],
+          [
+            "anxiety",
+            0.07831285672978788
+          ]
+        ],
+        "valence_after": 0.3028301732543114
+      },
+      {
+        "step": 1,
+        "phase": "operate",
+        "tool": "operate_spirals",
+        "allowed": [
+          "descend",
+          "generalize",
+          "stabilize",
+          "personalize",
+          "socialize",
+          "recall",
+          "project",
+          "intensify",
+          "re_immerse",
+          "go_meta"
+        ],
+        "state": {
+          "now": [
+            [
+              "sadness",
+              0.3436351026051429
+            ],
+            [
+              "offense",
+              0.33713930531890013
+            ],
+            [
+              "anxiety",
+              0.07831285672978788
+            ]
+          ],
+          "next_worse": [
+            [
+              "anxiety",
+              0.2468316230276482
+            ],
+            [
+              "sadness",
+              0.22109487834833566
+            ],
+            [
+              "disgust",
+              0.1332093855309695
+            ]
+          ],
+          "next_better": [
+            [
+              "love",
+              0.18354190705536472
+            ],
+            [
+              "joy",
+              0.1610146202452082
+            ],
+            [
+              "hope",
+              0.13474566720167044
+            ]
+          ],
+          "valence": 0.3028301732543114
+        },
+        "sky": [
+          {
+            "id": "t17",
+            "text": "It's like the birthday dinner last year, when I only found out from the photos afterward that they'd all gone.",
+            "emotions": [
+              "hurt",
+              "sad",
+              "lonely"
+            ],
+            "emotion": "hurt",
+            "theory": "unmet_goal",
+            "operator": "recall",
+            "regulation": null,
+            "chain": "t3"
+          },
+          {
+            "id": "t18",
+            "text": "If none of them thought to ask this time, maybe they've quietly stopped thinking of me as part of the group at all.",
+            "emotions": [
+              "anxious",
+              "sad",
+              "insecure"
+            ],
+            "emotion": "anxious",
+            "theory": "unmet_goal",
+            "operator": "intensify",
+            "regulation": null,
+            "chain": "t3"
+          },
+          {
+            "id": "t19",
+            "text": "Whether it's friends, family, or work, I'm always waiting for someone to reach out first and it never comes.",
+            "emotions": [
+              "lonely",
+              "hopeless",
+              "sad"
+            ],
+            "emotion": "lonely",
+            "theory": "unmet_goal",
+            "operator": "generalize",
+            "regulation": null,
+            "chain": "t3"
+          },
+          {
+            "id": "t20",
+            "text": "Why do they all seem to see me as someone it's fine to leave off the list?",
+            "emotions": [
+              "hurt",
+              "offended",
+              "sad"
+            ],
+            "emotion": "hurt",
+            "theory": "abstract_why",
+            "operator": "socialize",
+            "regulation": null,
+            "chain": "t2"
+          },
+          {
+            "id": "t21",
+            "text": "Why is it every group, every friendship, that I end up as the one on the edge of things?",
+            "emotions": [
+              "sad",
+              "lonely",
+              "hopeless"
+            ],
+            "emotion": "sad",
+            "theory": "abstract_why",
+            "operator": "generalize",
+            "regulation": null,
+            "chain": "t2"
+          },
+          {
+            "id": "t22",
+            "text": "Why does it seem like I only get included if I push my way in, like nobody just naturally thinks of me?",
+            "emotions": [
+              "hurt",
+              "insecure",
+              "sad"
+            ],
+            "emotion": "hurt",
+            "theory": "abstract_why",
+            "operator": "descend",
+            "regulation": null,
+            "chain": "t2"
+          },
+          {
+            "id": "t23",
+            "text": "Now they're posting the reservation time and I'm just watching it happen, and it's starting to feel like this might be how every weekend goes from now on.",
+            "emotions": [
+              "anxious",
+              "sad",
+              "hurt"
+            ],
+            "emotion": "anxious",
+            "theory": "self_immersed_replay",
+            "operator": "intensify",
+            "regulation": null,
+            "chain": "t14"
+          },
+          {
+            "id": "t24",
+            "text": "It's that same sinking feeling from the birthday dinner last year when I saw the photos the next morning.",
+            "emotions": [
+              "hurt",
+              "sad",
+              "lonely"
+            ],
+            "emotion": "hurt",
+            "theory": "self_immersed_replay",
+            "operator": "recall",
+            "regulation": null,
+            "chain": "t14"
+          },
+          {
+            "id": "t25",
+            "text": "They've probably all seen I've read the messages and figure I got the hint.",
+            "emotions": [
+              "embarrassed",
+              "hurt",
+              "insecure"
+            ],
+            "emotion": "embarrassed",
+            "theory": "self_immersed_replay",
+            "operator": "socialize",
+            "regulation": null,
+            "chain": "t14"
+          }
+        ],
+        "picked": [
+          "t17",
+          "t22",
+          "t23"
+        ],
+        "emotions": [],
+        "reward": 0.030619143385741177,
+        "belief_after": [
+          [
+            "offense",
+            0.33341910870790714
+          ],
+          [
+            "sadness",
+            0.3153622074535273
+          ],
+          [
+            "anxiety",
+            0.18276410803668233
+          ]
+        ],
+        "valence_after": 0.28618389501239444
+      },
+      {
+        "step": 2,
+        "phase": "operate",
+        "tool": "operate_spirals",
+        "allowed": [
+          "descend",
+          "generalize",
+          "stabilize",
+          "personalize",
+          "socialize",
+          "recall",
+          "project",
+          "intensify",
+          "re_immerse",
+          "go_meta"
+        ],
+        "state": {
+          "now": [
+            [
+              "offense",
+              0.33341910870790714
+            ],
+            [
+              "sadness",
+              0.3153622074535273
+            ],
+            [
+              "anxiety",
+              0.18276410803668233
+            ]
+          ],
+          "next_worse": [
+            [
+              "anxiety",
+              0.25842355704455955
+            ],
+            [
+              "sadness",
+              0.21769810963799527
+            ],
+            [
+              "disgust",
+              0.1310119394986837
+            ]
+          ],
+          "next_better": [
+            [
+              "love",
+              0.1870680597989252
+            ],
+            [
+              "joy",
+              0.16109065071085782
+            ],
+            [
+              "hope",
+              0.13580435093192683
+            ]
+          ],
+          "valence": 0.28618389501239444
+        },
+        "sky": [
+          {
+            "id": "t26",
+            "text": "Maybe it's something about me that makes me so easy to leave out of the plans I wanted to be part of.",
+            "emotions": [
+              "hurt",
+              "insecure",
+              "sad"
+            ],
+            "emotion": "hurt",
+            "theory": "unmet_goal",
+            "operator": "personalize",
+            "regulation": null,
+            "chain": "t3"
+          },
+          {
+            "id": "t27",
+            "text": "Monday I'll see the photos from this weekend too, and I'll still be wishing someone had just asked me.",
+            "emotions": [
+              "sad",
+              "anxious",
+              "lonely"
+            ],
+            "emotion": "sad",
+            "theory": "unmet_goal",
+            "operator": "project",
+            "regulation": null,
+            "chain": "t3"
+          },
+          {
+            "id": "t28",
+            "text": "Even back at the beach trip, I only went because I asked to come, not because anyone invited me.",
+            "emotions": [
+              "hurt",
+              "sad",
+              "lonely"
+            ],
+            "emotion": "hurt",
+            "theory": "unmet_goal",
+            "operator": "recall",
+            "regulation": null,
+            "chain": "t3"
+          },
+          {
+            "id": "t29",
+            "text": "Why would I keep showing up for people if this is just how it's always going to be, me on the outside of every plan?",
+            "emotions": [
+              "hopeless",
+              "sad",
+              "hurt"
+            ],
+            "emotion": "hopeless",
+            "theory": "abstract_why",
+            "operator": "intensify",
+            "regulation": null,
+            "chain": "t2"
+          },
+          {
+            "id": "t30",
+            "text": "Why is it that being wanted seems to be something I have to earn, when other people just get it for free?",
+            "emotions": [
+              "hurt",
+              "bitter",
+              "sad"
+            ],
+            "emotion": "hurt",
+            "theory": "abstract_why",
+            "operator": "descend",
+            "regulation": null,
+            "chain": "t2"
+          },
+          {
+            "id": "t31",
+            "text": "Why do I get the feeling they all see me as the one you only invite when you remember to, like an afterthought they've quietly agreed on?",
+            "emotions": [
+              "anxious",
+              "hurt",
+              "insecure"
+            ],
+            "emotion": "anxious",
+            "theory": "abstract_why",
+            "operator": "socialize",
+            "regulation": null,
+            "chain": "t2"
+          },
+          {
+            "id": "t32",
+            "text": "I'm sitting here watching the chat light up again and I can already feel it, this is just how it's going to be every weekend, me reading along from outside.",
+            "emotions": [
+              "hopeless",
+              "sad",
+              "lonely"
+            ],
+            "emotion": "hopeless",
+            "theory": "self_immersed_replay",
+            "operator": "stabilize",
+            "regulation": null,
+            "chain": "t14"
+          },
+          {
+            "id": "t33",
+            "text": "It's that same sinking feeling as scrolling through those birthday dinner photos, everyone smiling at a table I didn't know existed.",
+            "emotions": [
+              "hurt",
+              "sad",
+              "lonely"
+            ],
+            "emotion": "hurt",
+            "theory": "self_immersed_replay",
+            "operator": "recall",
+            "regulation": null,
+            "chain": "t14"
+          },
+          {
+            "id": "t34",
+            "text": "Watching them confirm the time without me, it hits that if I'm not right in front of people, I just don't come to mind for them.",
+            "emotions": [
+              "hurt",
+              "insecure",
+              "sad"
+            ],
+            "emotion": "hurt",
+            "theory": "self_immersed_replay",
+            "operator": "descend",
+            "regulation": null,
+            "chain": "t14"
+          }
+        ],
+        "picked": [
+          "t28",
+          "t34",
+          "t30"
+        ],
+        "emotions": [],
+        "reward": 0.018465352507883753,
+        "belief_after": [
+          [
+            "offense",
+            0.38747445411742815
+          ],
+          [
+            "sadness",
+            0.27628738778797557
+          ],
+          [
+            "anxiety",
+            0.14202006284072968
+          ]
+        ],
+        "valence_after": 0.2711352369674722
+      },
+      {
+        "step": 3,
+        "phase": "operate",
+        "tool": "operate_spirals",
+        "allowed": [
+          "descend",
+          "generalize",
+          "stabilize",
+          "personalize",
+          "socialize",
+          "recall",
+          "project",
+          "intensify",
+          "re_immerse",
+          "go_meta"
+        ],
+        "state": {
+          "now": [
+            [
+              "offense",
+              0.38747445411742815
+            ],
+            [
+              "sadness",
+              0.27628738778797557
+            ],
+            [
+              "anxiety",
+              0.14202006284072968
+            ]
+          ],
+          "next_worse": [
+            [
+              "anxiety",
+              0.24853509154478434
+            ],
+            [
+              "sadness",
+              0.2108742299472806
+            ],
+            [
+              "disgust",
+              0.13241032786248233
+            ]
+          ],
+          "next_better": [
+            [
+              "love",
+              0.1861950701029686
+            ],
+            [
+              "joy",
+              0.15978054525528096
+            ],
+            [
+              "alertness",
+              0.1363485719934086
+            ]
+          ],
+          "valence": 0.2711352369674722
+        },
+        "sky": [
+          {
+            "id": "t35",
+            "text": "Same as freshman year, when I waited all night for someone to text about the party and finally just showed up uninvited.",
+            "emotions": [
+              "hurt",
+              "sad",
+              "lonely"
+            ],
+            "emotion": "hurt",
+            "theory": "unmet_goal",
+            "operator": "recall",
+            "regulation": null,
+            "chain": "t3"
+          },
+          {
+            "id": "t36",
+            "text": "What I keep needing is to be asked first, because if I have to ask, it doesn't count as being wanted.",
+            "emotions": [
+              "sad",
+              "hurt",
+              "insecure"
+            ],
+            "emotion": "sad",
+            "theory": "unmet_goal",
+            "operator": "descend",
+            "regulation": null,
+            "chain": "t3"
+          },
+          {
+            "id": "t37",
+            "text": "They probably just figure I'll speak up if I want in, like the asking is my job and not theirs.",
+            "emotions": [
+              "hurt",
+              "offended",
+              "lonely"
+            ],
+            "emotion": "hurt",
+            "theory": "unmet_goal",
+            "operator": "socialize",
+            "regulation": null,
+            "chain": "t3"
+          },
+          {
+            "id": "t38",
+            "text": "Why can't I stop asking myself these why questions when they never actually lead to any answer?",
+            "emotions": [
+              "frustrated",
+              "anxious",
+              "tired"
+            ],
+            "emotion": "frustrated",
+            "theory": "abstract_why",
+            "operator": "go_meta",
+            "regulation": null,
+            "chain": "t2"
+          },
+          {
+            "id": "t39",
+            "text": "Why has it been like this ever since school, when I was always the one asking to join rather than being called over?",
+            "emotions": [
+              "sad",
+              "hurt",
+              "lonely"
+            ],
+            "emotion": "sad",
+            "theory": "abstract_why",
+            "operator": "recall",
+            "regulation": null,
+            "chain": "t2"
+          },
+          {
+            "id": "t40",
+            "text": "Why would they even think to ask me, when they probably just see me as the one who tags along?",
+            "emotions": [
+              "hurt",
+              "insecure",
+              "embarrassed"
+            ],
+            "emotion": "hurt",
+            "theory": "abstract_why",
+            "operator": "socialize",
+            "regulation": null,
+            "chain": "t2"
+          },
+          {
+            "id": "t41",
+            "text": "I'm staring at the chat again and it feels like the only way I ever matter to anyone is by being impossible to overlook.",
+            "emotions": [
+              "hurt",
+              "sad",
+              "insecure"
+            ],
+            "emotion": "hurt",
+            "theory": "self_immersed_replay",
+            "operator": "descend",
+            "regulation": null,
+            "chain": "t14"
+          },
+          {
+            "id": "t42",
+            "text": "Sitting here with the screen glowing, I can already see Monday, all of them laughing about Saturday while I nod along like I was part of it.",
+            "emotions": [
+              "anxious",
+              "sad",
+              "lonely"
+            ],
+            "emotion": "anxious",
+            "theory": "self_immersed_replay",
+            "operator": "project",
+            "regulation": null,
+            "chain": "t14"
+          },
+          {
+            "id": "t43",
+            "text": "Reading their quick 'yes!'s again, I can almost hear them not even wondering where I am, like it never crossed anyone's mind.",
+            "emotions": [
+              "hurt",
+              "lonely",
+              "offended"
+            ],
+            "emotion": "hurt",
+            "theory": "self_immersed_replay",
+            "operator": "socialize",
+            "regulation": null,
+            "chain": "t14"
+          }
+        ],
+        "picked": [
+          "t36",
+          "t40",
+          "t42"
+        ],
+        "emotions": [],
+        "reward": 0.012356160113410092,
+        "belief_after": [
+          [
+            "offense",
+            0.29836097293375635
+          ],
+          [
+            "sadness",
+            0.2883239001514388
+          ],
+          [
+            "anxiety",
+            0.2366069136742314
+          ]
+        ],
+        "valence_after": 0.27456371645596406
+      },
+      {
+        "step": 4,
+        "phase": "reappraise",
+        "tool": "reappraise",
+        "allowed": [
+          "distanced_why",
+          "temporal_distancing",
+          "spatial_distancing",
+          "check_evidence",
+          "name_the_thought",
+          "acceptance",
+          "contrast_permission",
+          "friend_advice",
+          "decatastrophize",
+          "reattribute",
+          "coping_potential",
+          "concrete_how",
+          "arousal_reappraisal"
+        ],
+        "state": {
+          "now": [
+            [
+              "offense",
+              0.29836097293375635
+            ],
+            [
+              "sadness",
+              0.2883239001514388
+            ],
+            [
+              "anxiety",
+              0.2366069136742314
+            ]
+          ],
+          "next_worse": [
+            [
+              "anxiety",
+              0.2637376356715424
+            ],
+            [
+              "sadness",
+              0.21346021062355605
+            ],
+            [
+              "disgust",
+              0.12915071107955964
+            ]
+          ],
+          "next_better": [
+            [
+              "love",
+              0.18863115052224258
+            ],
+            [
+              "joy",
+              0.16097160189306955
+            ],
+            [
+              "alertness",
+              0.13648718867409979
+            ]
+          ],
+          "valence": 0.27456371645596406
+        },
+        "sky": [
+          {
+            "id": "t44",
+            "text": "A year from now, I might remember that asking to come was how I ended up at the beach trip, and that it still turned into a day I was glad I had.",
+            "emotions": [
+              "hopeful",
+              "calm"
+            ],
+            "emotion": "hopeful",
+            "theory": null,
+            "operator": null,
+            "regulation": "temporal_distancing",
+            "chain": "t3"
+          },
+          {
+            "id": "t45",
+            "text": "This is one group chat on one weekend, and a few people forgetting to tag me says more about a busy thread than about whether they want me there.",
+            "emotions": [
+              "satisfied",
+              "clear-headed"
+            ],
+            "emotion": "satisfied",
+            "theory": null,
+            "operator": null,
+            "regulation": "reattribute",
+            "chain": "t3"
+          },
+          {
+            "id": "t46",
+            "text": "Every time I've asked to come, they've said yes, so the facts suggest I'm welcome even when I'm not asked first.",
+            "emotions": [
+              "alert",
+              "relieved"
+            ],
+            "emotion": "alert",
+            "theory": null,
+            "operator": null,
+            "regulation": "check_evidence",
+            "chain": "t3"
+          },
+          {
+            "id": "t47",
+            "text": "I can let myself feel a little steadier tonight, even before I know how Saturday turns out, and that won't make anything harder later.",
+            "emotions": [
+              "hopeful",
+              "calm"
+            ],
+            "emotion": "hopeful",
+            "theory": null,
+            "operator": null,
+            "regulation": "contrast_permission",
+            "chain": "t2"
+          },
+          {
+            "id": "t48",
+            "text": "You've walked into the beach trip and plenty of other plans on your own initiative and ended up part of the memories, which takes more nerve than waiting to be asked.",
+            "emotions": [
+              "proud",
+              "clear-headed"
+            ],
+            "emotion": "proud",
+            "theory": null,
+            "operator": null,
+            "regulation": "coping_potential",
+            "chain": "t2"
+          },
+          {
+            "id": "t49",
+            "text": "Zoom out: this is one fast-moving group chat on one weeknight, where a handful of people typed 'yes' without stopping to tag anyone, not a verdict on how they see you.",
+            "emotions": [
+              "alert",
+              "clear-headed",
+              "calm"
+            ],
+            "emotion": "alert",
+            "theory": null,
+            "operator": null,
+            "regulation": "spatial_distancing",
+            "chain": "t2"
+          },
+          {
+            "id": "t50",
+            "text": "You've sat through awkward Mondays before and still found your way back into the conversation, and you can do that again, or even just say, 'Sounds fun, invite me next time.'",
+            "emotions": [
+              "proud",
+              "hopeful"
+            ],
+            "emotion": "proud",
+            "theory": null,
+            "operator": null,
+            "regulation": "coping_potential",
+            "chain": "t14"
+          },
+          {
+            "id": "t51",
+            "text": "I'm having the thought that Monday will feel like being on the outside, and I notice my mind is rehearsing a scene that hasn't happened yet.",
+            "emotions": [
+              "alert",
+              "clear-headed"
+            ],
+            "emotion": "alert",
+            "theory": null,
+            "operator": null,
+            "regulation": "name_the_thought",
+            "chain": "t14"
+          },
+          {
+            "id": "t52",
+            "text": "Worst case, Monday stings for a few minutes; best case, someone says they wished I'd been there; most likely, it's a short story and then we're on to something else together.",
+            "emotions": [
+              "satisfied",
+              "calm"
+            ],
+            "emotion": "satisfied",
+            "theory": null,
+            "operator": null,
+            "regulation": "decatastrophize",
+            "chain": "t14"
+          }
+        ],
+        "picked": [
+          "t46",
+          "t51"
+        ],
+        "emotions": [
+          "sad",
+          "insecure"
+        ],
+        "reward": -0.04805578605148597,
+        "belief_after": [
+          [
+            "sadness",
+            0.42529493987315514
+          ],
+          [
+            "anxiety",
+            0.42168259580850065
+          ],
+          [
+            "alertness",
+            0.08220523966790957
+          ]
+        ],
+        "valence_after": 0.2920916595774076
+      },
+      {
+        "step": 5,
+        "phase": "reappraise",
+        "tool": "reappraise",
+        "allowed": [
+          "distanced_why",
+          "temporal_distancing",
+          "spatial_distancing",
+          "check_evidence",
+          "name_the_thought",
+          "acceptance",
+          "contrast_permission",
+          "friend_advice",
+          "decatastrophize",
+          "reattribute",
+          "coping_potential",
+          "concrete_how",
+          "arousal_reappraisal"
+        ],
+        "state": {
+          "now": [
+            [
+              "sadness",
+              0.42529493987315514
+            ],
+            [
+              "anxiety",
+              0.42168259580850065
+            ],
+            [
+              "alertness",
+              0.08220523966790957
+            ]
+          ],
+          "next_worse": [
+            [
+              "anxiety",
+              0.2999975087532791
+            ],
+            [
+              "sadness",
+              0.23196607744625652
+            ],
+            [
+              "disgust",
+              0.12136078847595298
+            ]
+          ],
+          "next_better": [
+            [
+              "love",
+              0.1891645691659266
+            ],
+            [
+              "joy",
+              0.1643191490321562
+            ],
+            [
+              "alertness",
+              0.14243344407941147
+            ]
+          ],
+          "valence": 0.2920916595774076
+        },
+        "sky": [
+          {
+            "id": "t53",
+            "text": "I'm having the thought that they see me as the one who tags along, and I notice I'm guessing at what's in their heads.",
+            "emotions": [
+              "alert",
+              "clear-headed"
+            ],
+            "emotion": "alert",
+            "theory": null,
+            "operator": null,
+            "regulation": "name_the_thought",
+            "chain": "t2"
+          },
+          {
+            "id": "t54",
+            "text": "No one has actually called me a tagalong, and every time I've asked, they've said yes and seemed glad I was there.",
+            "emotions": [
+              "alert",
+              "hopeful"
+            ],
+            "emotion": "alert",
+            "theory": null,
+            "operator": null,
+            "regulation": "check_evidence",
+            "chain": "t2"
+          },
+          {
+            "id": "t55",
+            "text": "If a friend wondered why a busy group chat forgot to ask them, I'd guess it was carelessness in the rush to plan, not a verdict on them.",
+            "emotions": [
+              "alert",
+              "calm"
+            ],
+            "emotion": "alert",
+            "theory": null,
+            "operator": null,
+            "regulation": "distanced_why",
+            "chain": "t2"
+          }
+        ],
+        "picked": [
+          "t53",
+          "t54"
+        ],
+        "emotions": [],
+        "reward": 0.17993997687923308,
+        "belief_after": [
+          [
+            "alertness",
+            0.4400199726860965
+          ],
+          [
+            "anxiety",
+            0.18363878312446866
+          ],
+          [
+            "sadness",
+            0.18168988910278286
+          ]
+        ],
+        "valence_after": 0.45611909424410374
+      }
+    ],
+    "sky": {
+      "t53": {
+        "id": "t53",
+        "text": "I'm having the thought that they see me as the one who tags along, and I notice I'm guessing at what's in their heads.",
+        "emotions": [
+          "alert",
+          "clear-headed"
+        ],
+        "emotion": "alert",
+        "theory": null,
+        "operator": null,
+        "regulation": "name_the_thought",
+        "chain": "t2"
+      },
+      "t54": {
+        "id": "t54",
+        "text": "No one has actually called me a tagalong, and every time I've asked, they've said yes and seemed glad I was there.",
+        "emotions": [
+          "alert",
+          "hopeful"
+        ],
+        "emotion": "alert",
+        "theory": null,
+        "operator": null,
+        "regulation": "check_evidence",
+        "chain": "t2"
+      },
+      "t55": {
+        "id": "t55",
+        "text": "If a friend wondered why a busy group chat forgot to ask them, I'd guess it was carelessness in the rush to plan, not a verdict on them.",
+        "emotions": [
+          "alert",
+          "calm"
+        ],
+        "emotion": "alert",
+        "theory": null,
+        "operator": null,
+        "regulation": "distanced_why",
+        "chain": "t2"
+      }
+    },
+    "anchors": [
+      "storm",
+      "clearing"
+    ],
+    "picked": [
+      {
+        "id": "t3",
+        "text": "I just wanted one of them to think of me and say, hey, you coming?",
+        "emotions": [
+          "sad",
+          "hurt",
+          "lonely"
+        ],
+        "emotion": "sad",
+        "theory": "unmet_goal",
+        "operator": null,
+        "regulation": null,
+        "chain": "t3",
+        "step": 0,
+        "phase": "seed",
+        "feeling": "sadness",
+        "valence": 0.3028301732543114
+      },
+      {
+        "id": "t2",
+        "text": "Why am I always the one people just forget to include?",
+        "emotions": [
+          "hurt",
+          "sad",
+          "anxious"
+        ],
+        "emotion": "hurt",
+        "theory": "abstract_why",
+        "operator": null,
+        "regulation": null,
+        "chain": "t2",
+        "step": 0,
+        "phase": "seed",
+        "feeling": "sadness",
+        "valence": 0.3028301732543114
+      },
+      {
+        "id": "t14",
+        "text": "I keep scrolling back up and seeing their messages pile up, everyone saying 'yes!' while my name just isn't there.",
+        "emotions": [
+          "hurt",
+          "sad",
+          "anxious"
+        ],
+        "emotion": "hurt",
+        "theory": "self_immersed_replay",
+        "operator": null,
+        "regulation": null,
+        "chain": "t14",
+        "step": 0,
+        "phase": "seed",
+        "feeling": "sadness",
+        "valence": 0.3028301732543114
+      },
+      {
+        "id": "t17",
+        "text": "It's like the birthday dinner last year, when I only found out from the photos afterward that they'd all gone.",
+        "emotions": [
+          "hurt",
+          "sad",
+          "lonely"
+        ],
+        "emotion": "hurt",
+        "theory": "unmet_goal",
+        "operator": "recall",
+        "regulation": null,
+        "chain": "t3",
+        "step": 1,
+        "phase": "operate",
+        "feeling": "offense",
+        "valence": 0.28618389501239444
+      },
+      {
+        "id": "t22",
+        "text": "Why does it seem like I only get included if I push my way in, like nobody just naturally thinks of me?",
+        "emotions": [
+          "hurt",
+          "insecure",
+          "sad"
+        ],
+        "emotion": "hurt",
+        "theory": "abstract_why",
+        "operator": "descend",
+        "regulation": null,
+        "chain": "t2",
+        "step": 1,
+        "phase": "operate",
+        "feeling": "offense",
+        "valence": 0.28618389501239444
+      },
+      {
+        "id": "t23",
+        "text": "Now they're posting the reservation time and I'm just watching it happen, and it's starting to feel like this might be how every weekend goes from now on.",
+        "emotions": [
+          "anxious",
+          "sad",
+          "hurt"
+        ],
+        "emotion": "anxious",
+        "theory": "self_immersed_replay",
+        "operator": "intensify",
+        "regulation": null,
+        "chain": "t14",
+        "step": 1,
+        "phase": "operate",
+        "feeling": "offense",
+        "valence": 0.28618389501239444
+      },
+      {
+        "id": "t28",
+        "text": "Even back at the beach trip, I only went because I asked to come, not because anyone invited me.",
+        "emotions": [
+          "hurt",
+          "sad",
+          "lonely"
+        ],
+        "emotion": "hurt",
+        "theory": "unmet_goal",
+        "operator": "recall",
+        "regulation": null,
+        "chain": "t3",
+        "step": 2,
+        "phase": "operate",
+        "feeling": "offense",
+        "valence": 0.2711352369674722
+      },
+      {
+        "id": "t34",
+        "text": "Watching them confirm the time without me, it hits that if I'm not right in front of people, I just don't come to mind for them.",
+        "emotions": [
+          "hurt",
+          "insecure",
+          "sad"
+        ],
+        "emotion": "hurt",
+        "theory": "self_immersed_replay",
+        "operator": "descend",
+        "regulation": null,
+        "chain": "t14",
+        "step": 2,
+        "phase": "operate",
+        "feeling": "offense",
+        "valence": 0.2711352369674722
+      },
+      {
+        "id": "t30",
+        "text": "Why is it that being wanted seems to be something I have to earn, when other people just get it for free?",
+        "emotions": [
+          "hurt",
+          "bitter",
+          "sad"
+        ],
+        "emotion": "hurt",
+        "theory": "abstract_why",
+        "operator": "descend",
+        "regulation": null,
+        "chain": "t2",
+        "step": 2,
+        "phase": "operate",
+        "feeling": "offense",
+        "valence": 0.2711352369674722
+      },
+      {
+        "id": "t36",
+        "text": "What I keep needing is to be asked first, because if I have to ask, it doesn't count as being wanted.",
+        "emotions": [
+          "sad",
+          "hurt",
+          "insecure"
+        ],
+        "emotion": "sad",
+        "theory": "unmet_goal",
+        "operator": "descend",
+        "regulation": null,
+        "chain": "t3",
+        "step": 3,
+        "phase": "operate",
+        "feeling": "offense",
+        "valence": 0.27456371645596406
+      },
+      {
+        "id": "t40",
+        "text": "Why would they even think to ask me, when they probably just see me as the one who tags along?",
+        "emotions": [
+          "hurt",
+          "insecure",
+          "embarrassed"
+        ],
+        "emotion": "hurt",
+        "theory": "abstract_why",
+        "operator": "socialize",
+        "regulation": null,
+        "chain": "t2",
+        "step": 3,
+        "phase": "operate",
+        "feeling": "offense",
+        "valence": 0.27456371645596406
+      },
+      {
+        "id": "t42",
+        "text": "Sitting here with the screen glowing, I can already see Monday, all of them laughing about Saturday while I nod along like I was part of it.",
+        "emotions": [
+          "anxious",
+          "sad",
+          "lonely"
+        ],
+        "emotion": "anxious",
+        "theory": "self_immersed_replay",
+        "operator": "project",
+        "regulation": null,
+        "chain": "t14",
+        "step": 3,
+        "phase": "operate",
+        "feeling": "offense",
+        "valence": 0.27456371645596406
+      },
+      {
+        "id": "t46",
+        "text": "Every time I've asked to come, they've said yes, so the facts suggest I'm welcome even when I'm not asked first.",
+        "emotions": [
+          "alert",
+          "relieved"
+        ],
+        "emotion": "alert",
+        "theory": null,
+        "operator": null,
+        "regulation": "check_evidence",
+        "chain": "t3",
+        "step": 4,
+        "phase": "reappraise",
+        "feeling": "sadness",
+        "valence": 0.2920916595774076
+      },
+      {
+        "id": "t51",
+        "text": "I'm having the thought that Monday will feel like being on the outside, and I notice my mind is rehearsing a scene that hasn't happened yet.",
+        "emotions": [
+          "alert",
+          "clear-headed"
+        ],
+        "emotion": "alert",
+        "theory": null,
+        "operator": null,
+        "regulation": "name_the_thought",
+        "chain": "t14",
+        "step": 4,
+        "phase": "reappraise",
+        "feeling": "sadness",
+        "valence": 0.2920916595774076
+      },
+      {
+        "id": "t53",
+        "text": "I'm having the thought that they see me as the one who tags along, and I notice I'm guessing at what's in their heads.",
+        "emotions": [
+          "alert",
+          "clear-headed"
+        ],
+        "emotion": "alert",
+        "theory": null,
+        "operator": null,
+        "regulation": "name_the_thought",
+        "chain": "t2",
+        "step": 5,
+        "phase": "reappraise",
+        "feeling": "alertness",
+        "valence": 0.45611909424410374
+      },
+      {
+        "id": "t54",
+        "text": "No one has actually called me a tagalong, and every time I've asked, they've said yes and seemed glad I was there.",
+        "emotions": [
+          "alert",
+          "hopeful"
+        ],
+        "emotion": "alert",
+        "theory": null,
+        "operator": null,
+        "regulation": "check_evidence",
+        "chain": "t2",
+        "step": 5,
+        "phase": "reappraise",
+        "feeling": "alertness",
+        "valence": 0.45611909424410374
+      }
+    ],
+    "feelings": [
+      {
+        "step": 0,
+        "phase": "seed",
+        "feeling": "sadness",
+        "valence": 0.3028301732543114,
+        "named": []
+      },
+      {
+        "step": 1,
+        "phase": "operate",
+        "feeling": "offense",
+        "valence": 0.28618389501239444,
+        "named": []
+      },
+      {
+        "step": 2,
+        "phase": "operate",
+        "feeling": "offense",
+        "valence": 0.2711352369674722,
+        "named": []
+      },
+      {
+        "step": 3,
+        "phase": "operate",
+        "feeling": "offense",
+        "valence": 0.27456371645596406,
+        "named": []
+      },
+      {
+        "step": 4,
+        "phase": "reappraise",
+        "feeling": "sadness",
+        "valence": 0.2920916595774076,
+        "named": [
+          "sad",
+          "insecure"
+        ]
+      },
+      {
+        "step": 5,
+        "phase": "reappraise",
+        "feeling": "alertness",
+        "valence": 0.45611909424410374,
+        "named": []
+      }
+    ],
+    "_ids": 55
+  },
+  "reward": {
+    "storm": 0.14901854397507436,
+    "reappraise": 0.1318841908277471
+  },
+  "summary": {
+    "initial_thought": "My friends made weekend plans in the group chat and nobody asked if I wanted to come",
+    "storms": [
+      {
+        "feeling": "offended",
+        "words": [
+          "hurt"
+        ],
+        "thoughts": [
+          "Why am I always the one people just forget to include?",
+          "I keep scrolling back up and seeing their messages pile up, everyone saying 'yes!' while my name just isn't there.",
+          "It's like the birthday dinner last year, when I only found out from the photos afterward that they'd all gone.",
+          "Why does it seem like I only get included if I push my way in, like nobody just naturally thinks of me?",
+          "Even back at the beach trip, I only went because I asked to come, not because anyone invited me.",
+          "Watching them confirm the time without me, it hits that if I'm not right in front of people, I just don't come to mind for them.",
+          "Why is it that being wanted seems to be something I have to earn, when other people just get it for free?",
+          "Why would they even think to ask me, when they probably just see me as the one who tags along?"
+        ]
+      },
+      {
+        "feeling": "sad",
+        "words": [
+          "sad"
+        ],
+        "thoughts": [
+          "I just wanted one of them to think of me and say, hey, you coming?",
+          "What I keep needing is to be asked first, because if I have to ask, it doesn't count as being wanted."
+        ]
+      },
+      {
+        "feeling": "anxious",
+        "words": [
+          "anxious"
+        ],
+        "thoughts": [
+          "Now they're posting the reservation time and I'm just watching it happen, and it's starting to feel like this might be how every weekend goes from now on.",
+          "Sitting here with the screen glowing, I can already see Monday, all of them laughing about Saturday while I nod along like I was part of it."
+        ]
+      }
+    ],
+    "patterns": {
+      "unmet_goal": {
+        "name": "Goal-progress theory",
+        "count": 4,
+        "operators": {
+          "recall": 2,
+          "descend": 1
+        }
+      },
+      "abstract_why": {
+        "name": "Processing mode",
+        "count": 4,
+        "operators": {
+          "descend": 2,
+          "socialize": 1
+        }
+      },
+      "self_immersed_replay": {
+        "name": "Self-immersion vs. self-distancing",
+        "count": 4,
+        "operators": {
+          "intensify": 1,
+          "descend": 1,
+          "project": 1
+        }
+      }
+    },
+    "threads": [
+      {
+        "pattern": "unmet_goal",
+        "pattern_name": "Goal-progress theory",
+        "start": "I just wanted one of them to think of me and say, hey, you coming?",
+        "start_feeling": "sad",
+        "path": [
+          {
+            "text": "It's like the birthday dinner last year, when I only found out from the photos afterward that they'd all gone.",
+            "operator": "recall",
+            "feeling": "hurt"
+          },
+          {
+            "text": "Even back at the beach trip, I only went because I asked to come, not because anyone invited me.",
+            "operator": "recall",
+            "feeling": "hurt"
+          },
+          {
+            "text": "What I keep needing is to be asked first, because if I have to ask, it doesn't count as being wanted.",
+            "operator": "descend",
+            "feeling": "sad"
+          }
+        ],
+        "feeling_before": "offended",
+        "valence_before": 0.27456371645596406,
+        "reappraisals": [
+          {
+            "strategy": "check_evidence",
+            "mechanism": "decommit",
+            "change": "reconstrual",
+            "level": "object",
+            "text": "Every time I've asked to come, they've said yes, so the facts suggest I'm welcome even when I'm not asked first.",
+            "feeling_after": "sad",
+            "valence_after": 0.2920916595774076
+          }
+        ],
+        "resolved": true
+      },
+      {
+        "pattern": "abstract_why",
+        "pattern_name": "Processing mode",
+        "start": "Why am I always the one people just forget to include?",
+        "start_feeling": "hurt",
+        "path": [
+          {
+            "text": "Why does it seem like I only get included if I push my way in, like nobody just naturally thinks of me?",
+            "operator": "descend",
+            "feeling": "hurt"
+          },
+          {
+            "text": "Why is it that being wanted seems to be something I have to earn, when other people just get it for free?",
+            "operator": "descend",
+            "feeling": "hurt"
+          },
+          {
+            "text": "Why would they even think to ask me, when they probably just see me as the one who tags along?",
+            "operator": "socialize",
+            "feeling": "hurt"
+          }
+        ],
+        "feeling_before": "offended",
+        "valence_before": 0.27456371645596406,
+        "reappraisals": [
+          {
+            "strategy": "name_the_thought",
+            "mechanism": "decommit",
+            "change": "reconstrual",
+            "level": "meta",
+            "text": "I'm having the thought that they see me as the one who tags along, and I notice I'm guessing at what's in their heads.",
+            "feeling_after": "alert",
+            "valence_after": 0.45611909424410374
+          },
+          {
+            "strategy": "check_evidence",
+            "mechanism": "decommit",
+            "change": "reconstrual",
+            "level": "object",
+            "text": "No one has actually called me a tagalong, and every time I've asked, they've said yes and seemed glad I was there.",
+            "feeling_after": "alert",
+            "valence_after": 0.45611909424410374
+          }
+        ],
+        "resolved": true
+      },
+      {
+        "pattern": "self_immersed_replay",
+        "pattern_name": "Self-immersion vs. self-distancing",
+        "start": "I keep scrolling back up and seeing their messages pile up, everyone saying 'yes!' while my name just isn't there.",
+        "start_feeling": "hurt",
+        "path": [
+          {
+            "text": "Now they're posting the reservation time and I'm just watching it happen, and it's starting to feel like this might be how every weekend goes from now on.",
+            "operator": "intensify",
+            "feeling": "anxious"
+          },
+          {
+            "text": "Watching them confirm the time without me, it hits that if I'm not right in front of people, I just don't come to mind for them.",
+            "operator": "descend",
+            "feeling": "hurt"
+          },
+          {
+            "text": "Sitting here with the screen glowing, I can already see Monday, all of them laughing about Saturday while I nod along like I was part of it.",
+            "operator": "project",
+            "feeling": "anxious"
+          }
+        ],
+        "feeling_before": "offended",
+        "valence_before": 0.27456371645596406,
+        "reappraisals": [
+          {
+            "strategy": "name_the_thought",
+            "mechanism": "decommit",
+            "change": "reconstrual",
+            "level": "meta",
+            "text": "I'm having the thought that Monday will feel like being on the outside, and I notice my mind is rehearsing a scene that hasn't happened yet.",
+            "feeling_after": "sad",
+            "valence_after": 0.2920916595774076
+          }
+        ],
+        "resolved": true
+      }
+    ],
+    "feelings": [
+      {
+        "step": 0,
+        "phase": "seed",
+        "feeling": "sad",
+        "valence": 0.3028301732543114,
+        "named": []
+      },
+      {
+        "step": 1,
+        "phase": "operate",
+        "feeling": "offended",
+        "valence": 0.28618389501239444,
+        "named": []
+      },
+      {
+        "step": 2,
+        "phase": "operate",
+        "feeling": "offended",
+        "valence": 0.2711352369674722,
+        "named": []
+      },
+      {
+        "step": 3,
+        "phase": "operate",
+        "feeling": "offended",
+        "valence": 0.27456371645596406,
+        "named": []
+      },
+      {
+        "step": 4,
+        "phase": "reappraise",
+        "feeling": "sad",
+        "valence": 0.2920916595774076,
+        "named": [
+          "sad",
+          "insecure"
+        ]
+      },
+      {
+        "step": 5,
+        "phase": "reappraise",
+        "feeling": "alert",
+        "valence": 0.45611909424410374,
+        "named": []
+      }
+    ]
+  },
+  "metrics": {
+    "reward": {
+      "storm": 0.14901854397507436,
+      "clearing": 0.1318841908277471,
+      "total": 0.28090273480282146
+    },
+    "feeling": {
+      "start_words": [
+        "hurt",
+        "lonely"
+      ],
+      "end_words": [
+        "hurt",
+        "hopeful"
+      ],
+      "start": {
+        "valence": 0.156,
+        "arousal": 0.4995
+      },
+      "end": {
+        "valence": 0.5045,
+        "arousal": 0.565
+      },
+      "delta_valence": 0.3484999999999999,
+      "delta_arousal": 0.06549999999999995,
+      "hidden_delta_valence": 0.20091509370889676,
+      "hidden_delta_arousal": -0.04200238340168372
+    },
+    "edits": {
+      "storm": {
+        "kept": 12,
+        "edited": 0,
+        "rate": 0.0,
+        "magnitude": null,
+        "pattern_changed": null
+      },
+      "clearing": {
+        "kept": 4,
+        "edited": 0,
+        "rate": 0.0,
+        "magnitude": null,
+        "pattern_changed": null
+      },
+      "all": {
+        "kept": 16,
+        "edited": 0,
+        "rate": 0.0,
+        "magnitude": null,
+        "pattern_changed": null
+      }
+    },
+    "reflection": {
+      "groups": 1,
+      "answered": 1,
+      "reappraisals": 1,
+      "reappraisal_rate": 1.0,
+      "relevance_mean": 2.0,
+      "relevant_rate": 1.0,
+      "answers_rate": 1.0,
+      "coverage_mean": 1.0,
+      "techniques": {
+        "check_evidence": 1,
+        "reattribute": 1
+      },
+      "technique_count_whole": 1,
+      "technique_count": 2,
+      "technique_diversity": 2.0,
+      "technique_entropy": 1.0,
+      "uusberg_coverage": {
+        "mechanism": [
+          "commit",
+          "decommit"
+        ],
+        "change": [
+          "reconstrual"
+        ],
+        "level": [
+          "object"
+        ]
+      }
+    }
+  }
+}

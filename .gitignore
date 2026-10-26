@@ -1,0 +1,7 @@
+.env
+.venv/
+__pycache__/
+runs/
+.jev_cache.jsonl
+data/predictors/
+data/nrc_vad/
