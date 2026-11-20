@@ -320,6 +320,17 @@ pattern it follows:
             if all(x["resolved"] for x in self.active()) or reappraised >= REAPPRAISE_STEPS:
                 self.phase = "done"
 
+    def skip_stage(self, stage):
+        """The person asked to move on from `stage` (the one the last deck was in): the storm goes
+        straight to the clearing, the clearing to the end. A no-op if the stage already ended."""
+        if stage == "storm" and self.phase in ("seed", "operate"):
+            self.phase = "reappraise"
+            if not self.threads:
+                self.threads.append({"chain": "own", "resolved": False, "active": True,
+                                     "head": {"text": self.history[0]["text"], "theory": None}})
+        elif stage == "clearing" and self.phase == "reappraise":
+            self.phase = "done"
+
 
 # ---------------------------------------------------------------- summary
 

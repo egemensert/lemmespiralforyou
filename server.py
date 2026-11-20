@@ -6,6 +6,11 @@ page polls the session.
 After the look-back come the reflection chapter (the person writes their own reappraisal of each
 group of storm thoughts) and a last "how do you feel?"; then the session's metrics are saved.
 
+The EQ decentering subscale is asked three times: after the thought and its emotions, at the end
+of the storm and at the end of the clearing. The page asks for whichever is due (`scale_due`),
+while the next step is being written. During the storm and the clearing the person can skip to
+the next stage.
+
     .venv/bin/uvicorn server:app --port 8005
 """
 
@@ -14,11 +19,13 @@ import threading
 import traceback
 from pathlib import Path
 
-import anthropic
+import llm
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import FileResponse
 from pydantic import BaseModel
 
+import actions as ac
+import decentering as dc
 import emotions as em
 import metrics
 import tracing
@@ -31,7 +38,7 @@ HERE = Path(__file__).parent
 app = FastAPI()
 lock = threading.Lock()
 
-WORKING = {"start": "Reading your thought…", "seed": "The storm is gathering…",
+WORKING = {"start": "Reading your thought…", "seed": "The spiral is starting…",
            "operate": "Following your threads…", "reappraise": "Looking for a way through…",
            "edits": "Reading what you rewrote…"}
 
@@ -77,10 +84,10 @@ def in_background(run, label, fn):
     def go():
         try:
             fn()
-        except anthropic.AuthenticationError:
+        except llm.AuthError:
             traceback.print_exc()
-            run.error = ("The Anthropic API key was rejected. Put a valid ANTHROPIC_API_KEY "
-                         "(it starts with sk-ant-api03-) in weekly_builds/week05/.env and try again.")
+            run.error = ("The OpenRouter API key was rejected. Put a valid OPENROUTER_API_KEY "
+                         "(it starts with sk-or-) in .env and try again.")
         except Exception as e:
             traceback.print_exc()
             run.error = str(e)
@@ -100,11 +107,24 @@ def view(run):
         out["groups"] = [{"word": g["word"], "thoughts": g["thoughts"]} for g in run.env.groups()]
         out["reflected"] = len(run.env.psyche.reflections)
         out["closed"], out["metrics"] = run.closed, run.metrics
-    elif run.action and not run.busy:
+    taken = {d["when"] for d in run.env.psyche.decentering}
+    out["scale_due"] = next((w for w in dc.WHEN if w not in taken and due(run, w)), None)
+    if run.action and not run.busy and a.phase != "done":
         text = {t["id"]: t["text"] for t in run.action["sky"]}
         out["cards"] = [{"id": i, "text": text[i]} for i in run.order]
         out["ask"] = run.action["card"] is not None          # the page draws all 40 chips, in its own order
     return out
+
+
+def due(run, when):
+    """Whether the decentering scale for `when` can be asked yet: at the start, once the storm is
+    over (by its own end, a skip or ending the session), and once a clearing that began is over."""
+    a = run.agent
+    if when == "start":
+        return True
+    if when == "storm":
+        return a.stage() != "storm" or a.phase == "done"
+    return a.phase == "done" and any(e["phase"] == "reappraise" for e in a.log)
 
 
 # ---------------------------------------------------------------- routes
@@ -119,6 +139,12 @@ class Step(BaseModel):
     picked: list[str] = []
     edits: dict[str, str] = {}
     emotions: list[str] = []
+    skip: bool = False          # skip to the next stage after this deck (storm → clearing → look back)
+
+
+class Scale(BaseModel):
+    when: str
+    answers: list[int]
 
 
 class Reflection(BaseModel):
@@ -140,6 +166,12 @@ def config():
     """What the page needs to draw chips: each word's emotion state, and each state's family and
     valence (for colour)."""
     return {"placeholder": PERSONA_PLACEHOLDER,
+            "decentering": {"instructions": dc.INSTRUCTIONS, "scale": dc.SCALE, "items": dc.ITEMS},
+            "spirals": len(ac.THEORIES),                 # cards in the first spiral deck, one per pattern
+            "patterns": ac.THEORIES,                      # what each pattern, operator and reframe is (look-back hovers)
+            "operators": {o: {k: v[k] for k in ("moves", "sounds_like")} for o, v in ac.OPERATORS.items()},
+            "strategies": {r: {k: v[k] for k in ("mechanism", "change", "level", "sounds_like", "source")}
+                           for r, v in ac.REGULATION.items()},
             "words": {w: s for s, ws in CARD.items() for w in ws},
             "states": {s: {"valence": em.VALENCE[s], "tier": em.tier(s)} for s in CARD}}
 
@@ -172,7 +204,7 @@ def step(sid: str, body: Step):
     run = runs.get(sid)
     if not run or not run.action:
         raise HTTPException(404, "Nothing to respond to.")
-    phase, action = run.agent.phase, run.action
+    phase, action, stage = run.agent.phase, run.action, run.agent.stage()
 
     def go():
         with tracing.step(run.id, "env.respond", input=[t["text"] for t in action["sky"]]) as o:
@@ -186,6 +218,8 @@ def step(sid: str, body: Step):
         with tracing.step(run.id, "agent.observe", as_type="agent") as o:
             reward = run.agent.observe(obs)
         run.total["reappraise" if phase == "reappraise" else "storm"] += reward
+        if body.skip:
+            run.agent.skip_stage(stage)
         if run.agent.phase == "done":
             run.finish()
         else:
@@ -204,6 +238,26 @@ def finish(sid: str):
         raise HTTPException(409, "Still working on the last step.")
     run.agent.phase = "done"
     run.finish()
+    return view(run)
+
+
+@app.post("/api/sessions/{sid}/scale")
+def scale(sid: str, body: Scale):
+    """One administration of the decentering subscale."""
+    run = runs.get(sid)
+    if not run:
+        raise HTTPException(404, "No such session.")
+    if body.when not in dc.WHEN or not dc.valid(body.answers):
+        raise HTTPException(400, f"Rate all {len(dc.ITEMS)} items from 1 to {len(dc.SCALE)}.")
+    psyche = run.env.psyche
+    if any(d["when"] == body.when for d in psyche.decentering):
+        raise HTTPException(409, "Already answered.")
+    psyche.decentering.append({"when": body.when, "answers": body.answers, "score": dc.score(body.answers)})
+    with tracing.step(run.id, "env.decentering", input={"when": body.when}) as o:
+        if o:
+            o.update(output={"answers": body.answers, "score": dc.score(body.answers)})
+    if run.saved and not run.busy:              # already written once: write it again
+        run.save()
     return view(run)
 
 

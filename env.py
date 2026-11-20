@@ -61,6 +61,7 @@ class Psyche:
     state: dict = field(default_factory=dict)      # how they feel: probability over the 18 states
     felt: list = field(default_factory=list)       # [{step, read, top, score, valence, arousal}] after each step
     reflections: list = field(default_factory=list)  # [{feeling, thoughts, reply, judged}] the last chapter
+    decentering: list = field(default_factory=list)  # [{when, answers, score}] the EQ decentering subscale
 
 
 class Environment:

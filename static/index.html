@@ -25,7 +25,7 @@ html:has(body.clear) { background: #f7d9c4; }
 body { margin: 0; min-height: 100vh; color: var(--ink); font: 21px/1.15 'VT323', 'Courier New', monospace;
   background: linear-gradient(to bottom, var(--sky-top), var(--sky-bottom)) fixed; transition: color 1.2s; }
 .flash { position: fixed; inset: 0; pointer-events: none; z-index: 0; background: #b9b3ff; opacity: 0; }
-body:not(.clear) .flash { animation: lightning 11s infinite; }
+body:not(.clear):not(.still) .flash { animation: lightning 11s infinite; }
 @keyframes lightning { 0%, 92%, 100% { opacity: 0; } 93% { opacity: .10; } 94% { opacity: 0; } 95.5% { opacity: .06; } 96.5% { opacity: 0; } }
 header, main { position: relative; z-index: 1; }
 header { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap;
@@ -68,15 +68,12 @@ button:disabled { opacity: .35; cursor: default; }
 .ticks i.done { background: var(--dim); opacity: .6; }
 .ticks i.kept { background: var(--picked); opacity: 1; }
 .ticks i.here { opacity: 1; outline: 2px solid var(--accent); outline-offset: 1px; }
-.deck { position: relative; height: clamp(300px, 46vh, 360px); margin: 62px 0 34px; }
-.card { position: absolute; inset: 0; background: var(--cloud); color: var(--cloud-text); border-radius: 64px;
+.deck { position: relative; height: clamp(300px, 46vh, 360px); margin: 28px 0 34px; }
+.card { position: absolute; inset: 0; background: var(--cloud); color: var(--cloud-text); border-radius: 28px;
   padding: 34px 40px 20px; display: flex; flex-direction: column; isolation: isolate;
   box-shadow: inset 0 -10px 0 var(--cloud-edge), 0 14px 34px rgba(0, 0, 0, .38);
   transform-origin: 50% 140%; touch-action: none; user-select: none; transition: background-color 1.2s; }
 body.clear .card { box-shadow: inset 0 -10px 0 var(--cloud-edge), 0 14px 30px rgba(70, 90, 130, .2); }
-.card::before, .card::after { content: ''; position: absolute; z-index: -1; background: var(--cloud); border-radius: 50%; transition: background-color 1.2s; }
-.card::before { width: 84px; height: 84px; top: -32px; left: 18%; }
-.card::after { width: 116px; height: 116px; top: -46px; right: 16%; }
 .card.under { transform: translateY(12px) scale(.96); opacity: .55; }
 .card.under2 { transform: translateY(24px) scale(.92); opacity: .3; }
 .card.under > *, .card.under2 > * { visibility: hidden; }
@@ -112,14 +109,15 @@ span.chip { display: inline-block; font-size: 18px; padding: 1px 10px; vertical-
 .path { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .arrow { opacity: .6; }
 .group { margin: 14px 0; } .group ul { margin: 6px 0 0; padding-left: 22px; } .group li { margin: 3px 0; }
-.thread { border-radius: 24px; overflow: hidden; margin: 18px 0; }
+.thread { margin: 18px 0; }
 .thread .half { padding: 16px 22px; }
+.thread .half:first-child { border-radius: 24px 24px 0 0; } .thread .half:last-child { border-radius: 0 0 24px 24px; }
 .thread .half.storm { background: linear-gradient(to bottom, #07070c, #24202e); color: #e8e2f0; --cloud: #3a3644; }
 .thread .half.clearing { background: linear-gradient(to bottom, #7fb4e6, #f7d9c4); color: #26242e; --cloud: #8f8a80; }
-.thread .k { font: 11px 'Share Tech Mono', monospace; letter-spacing: 2px; text-transform: uppercase; opacity: .7; margin-top: 12px; }
+.thread .k { font: 11px 'Share Tech Mono', monospace; letter-spacing: 2px; text-transform: uppercase; color: color-mix(in srgb, currentColor 70%, transparent); margin-top: 12px; }
 .thread .k:first-child { margin-top: 0; }
 .thread .t { font-size: 23px; line-height: 1.1; }
-.thread .step { margin: 6px 0 0 14px; opacity: .75; }
+.thread .step { margin: 6px 0 0 14px; color: color-mix(in srgb, currentColor 75%, transparent); }
 .thread .chip { color: inherit; }
 .dim { color: var(--dim); font-size: 18px; }
 .error { color: #ff5c7a; margin: 24px 0; font-size: 22px; }
@@ -130,19 +128,58 @@ span.chip { display: inline-block; font-size: 18px; padding: 1px 10px; vertical-
 .stat { border: 2px solid var(--cloud); border-radius: 18px; padding: 10px 14px; }
 .stat b { display: block; font: 900 22px 'Orbitron', sans-serif; color: var(--accent); }
 .stat span { font-size: 17px; color: var(--dim); }
-@media (max-width: 520px) { .choices button { min-width: 0; flex: 1; } .card { border-radius: 40px; padding: 28px 22px 16px; } }
+
+/* the decentering scale: one item at a time, on a card */
+.item { background: var(--cloud); color: var(--cloud-text); border-radius: 28px; padding: 30px 36px; margin: 26px 0 22px;
+  min-height: 170px; display: flex; align-items: center; justify-content: center; text-align: center;
+  font-size: clamp(25px, 4.6vw, 32px); line-height: 1.1; box-shadow: inset 0 -10px 0 var(--cloud-edge), 0 14px 34px rgba(0, 0, 0, .38);
+  transition: background-color 1.2s; }
+body.clear .item { box-shadow: inset 0 -10px 0 var(--cloud-edge), 0 14px 30px rgba(70, 90, 130, .2); }
+.scale { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+.scale button { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 4px; border-radius: 18px;
+  color: var(--ink); border-color: var(--cloud); letter-spacing: 1px; }
+.scale button b { font: 900 20px 'Orbitron', sans-serif; color: var(--accent); }
+.scale button span { font-size: 12px; }
+.scale button:hover:not(:disabled) { background: transparent; color: var(--ink); border-color: var(--dim); }
+.scale button[aria-pressed="true"], .scale button[aria-pressed="true"]:hover { border-color: var(--picked); box-shadow: 0 0 14px var(--picked); }
+.skip { color: var(--accent); }
+.toc { border: 2px solid var(--cloud); border-radius: 18px; padding: 12px 18px; margin: 22px 0 6px; }
+.toc ol { margin: 6px 0 0; padding-left: 24px; } .toc li { margin: 3px 0; }
+.toc a { color: var(--ink); text-decoration: none; border-bottom: 1px dotted var(--dim); } .toc a:hover { color: var(--accent); }
+.toc .k { font: 11px 'Share Tech Mono', monospace; letter-spacing: 2px; text-transform: uppercase; color: var(--dim); }
+h2[id] { scroll-margin-top: 16px; }
+.tip { position: relative; cursor: help; border-bottom: 1px dotted currentColor; outline: none; }
+.tipbox { display: none; position: absolute; left: 0; top: calc(100% + 6px); z-index: 10; width: max-content; max-width: min(340px, 78vw);
+  background: #1b1924; color: #e8e2f0; border: 1px solid #ffb000; border-radius: 12px; padding: 10px 12px;
+  font: 18px/1.15 'VT323', monospace; letter-spacing: 0; text-transform: none; box-shadow: 0 8px 22px rgba(0, 0, 0, .4); }
+.tipbox span { display: block; } .tipbox span + span { margin-top: 5px; } .tipbox span:first-child { color: #ffb000; font-size: 15px; }
+.tip:hover .tipbox, .tip:focus .tipbox { display: block; }
+.flow { margin: 4px 0 6px; padding-left: 26px; } .flow li { margin: 6px 0; color: var(--dim); }
+.flow b { color: var(--ink); font-weight: normal; margin-right: 6px; }
+.flow b::after { content: " ·"; color: var(--dim); }
+.note-text { font-size: 23px; line-height: 1.2; margin: 0 0 8px; } .note-text + .note-text { margin-top: 12px; }
+@media (max-width: 520px) { .choices button { min-width: 0; flex: 1; } .scale { gap: 6px; } .scale button span { font-size: 11px; letter-spacing: 0; } .item { border-radius: 24px; padding: 24px 22px; } .card { border-radius: 24px; padding: 28px 22px 16px; } }
 </style>
 </head>
 <body>
 <div class="flash"></div>
 <header>
   <div class="brand">lemmespiralforyou ❤︎</div>
-  <div class="stages"><span data-s="storm">storm</span><span data-s="clearing">clearing</span><span data-s="done">look back</span><span data-s="yours">your turn</span></div>
+  <div class="stages"><span data-s="storm">spiral</span><span data-s="clearing">heal</span><span data-s="done">look back</span><span data-s="yours">your turn</span></div>
 </header>
 <main>
   <section class="screen" id="start">
     <h1>What's on your mind?</h1>
     <p class="lead">The agent spirals with you, one thought at a time, so you can see how you spiral. Then it helps you find a way through.</p>
+    <ol class="flow">
+      <li><b>Your thought</b> Write what's on your mind and name how it feels.</li>
+      <li><b>Check-in</b> 11 short statements, about a minute. You'll see them again after Spiral and after Heal.</li>
+      <li><b>Spiral</b> The agent follows your thought the way a mind spirals. Keep the thoughts that sound like you.</li>
+      <li><b>Heal</b> The agent offers other ways to see what you kept. Keep the ones that land.</li>
+      <li><b>Look back</b> See how you spiraled and how you came out of it.</li>
+      <li><b>Your turn</b> Write your own way through each spiral, then say how you feel.</li>
+    </ol>
+    <p class="dim">You can skip ahead from Spiral or Heal at any time.</p>
     <label for="persona">Who are you?</label>
     <div class="hint">One sentence: role, age, relationship status, gender, where you study or work.</div>
     <input id="persona" autocomplete="off">
@@ -162,12 +199,21 @@ span.chip { display: inline-block; font-size: 18px; padding: 1px 10px; vertical-
       <button class="drop" id="dropBtn"></button>
       <button class="keep" id="keepBtn"></button>
     </div>
-    <div class="keys">← / → decide · click the text to edit · Z undo <button class="ghost" id="undoBtn">undo</button> <button class="ghost" id="stopBtn">end session</button></div>
+    <div class="keys">← / → decide · click the text to edit · Z undo <button class="ghost" id="undoBtn">undo</button> <button class="ghost" id="stopBtn">end session</button> <button class="ghost skip" id="skipBtn"></button></div>
+  </section>
+
+  <section class="screen" id="scaleScreen">
+    <h1 id="scaleTitle"></h1>
+    <p class="lead" id="scaleLead"></p>
+    <div class="progress"><span id="sCount"></span><div class="ticks" id="sSegs"></div></div>
+    <div class="item" id="sItem"></div>
+    <div class="scale" id="sOpts"></div>
+    <div class="keys">click or press 1–5 <button class="ghost" id="sBack">← back</button></div>
   </section>
 
   <section class="screen" id="reflectScreen">
     <h1>Your turn</h1>
-    <p class="lead">These are the storms you kept, grouped by feeling. For each one, write another way to see it, in your own words. There's no right answer, and you can skip any.</p>
+    <p class="lead">These are the spiraling thoughts you kept, grouped by feeling. For each one, write another way to see it, in your own words. There's no right answer, and you can skip any.</p>
     <div class="progress"><span id="rCount"></span><div class="ticks" id="rSegs"></div></div>
     <div class="storm-box" id="rGroup"></div>
     <label for="reply">Another way to see it</label>
@@ -182,6 +228,12 @@ span.chip { display: inline-block; font-size: 18px; padding: 1px 10px; vertical-
     <div class="row"><button class="primary" id="chipsDone">CONTINUE</button></div>
   </section>
 
+  <section class="screen" id="noteScreen">
+    <h1 id="noteTitle"></h1>
+    <div id="noteBody"></div>
+    <div class="row"><button class="primary" id="noteGo"></button></div>
+  </section>
+
   <section class="screen" id="done"></section>
   <section class="screen" id="end"></section>
   <section class="screen" id="err"><div class="error" id="errText"></div><button id="restart">Start over</button></section>
@@ -190,12 +242,15 @@ span.chip { display: inline-block; font-size: 18px; padding: 1px 10px; vertical-
 <script>
 const $ = (id) => document.getElementById(id);
 let cfg, run, chipOrder, cards = [], at = 0, kept = new Set(), edits = {}, history = [], editing = false, closing = false;
+let skipping = false, sent = false, sc = null, seen = new Set(), noteKey = null;   // skip to the next stage after this deck; this deck is sent; the scale being asked
 
 function show(id) {
   document.querySelectorAll(".screen").forEach((s) => s.classList.toggle("on", s.id === id));
   const stage = closing || run?.closed || id === "reflectScreen" ? "yours" : run?.stage;
   document.querySelectorAll(".stages span").forEach((s) => s.classList.toggle("on", s.dataset.s === stage));
-  document.body.classList.toggle("clear", run?.stage === "clearing" || run?.stage === "done");   // the sky clears
+  const checkin = id === "scaleScreen" || (id === "noteScreen" && noteKey?.startsWith("scale-"));
+  document.body.classList.toggle("clear", !checkin && (run?.stage === "clearing" || run?.stage === "done"));   // the sky clears
+  document.body.classList.toggle("still", checkin);   // every check-in looks the same, so the sky doesn't steer the answers
 }
 function chip(word, tag = "span") {
   const el = document.createElement(tag);
@@ -217,6 +272,11 @@ async function poll() {
 }
 function render() {
   if (run.error) { $("errText").textContent = run.error; return show("err"); }
+  if (run.scale_due) {                              // asked while the next step is written
+    if (sc?.when === run.scale_due) return show("scaleScreen");
+    return intro("scale-" + run.scale_due, () => startScale(run.scale_due));
+  }
+  if (run.phase !== "done" && !seen.has(run.stage)) return intro(run.stage, render);   // a new stage: say what it is
   if (run.busy) { $("waitText").textContent = run.busy; show("wait"); return setTimeout(poll, 1000); }
   if (run.phase === "done") return run.closed ? renderEnd() : renderDone();
   startDeck();
@@ -229,12 +289,13 @@ const COPY = {
   reappraise: ["Another way to see it", "Keep the ones that land, even a little. Click the text to make one ring true."],
 };
 function startDeck() {
-  cards = run.cards; at = 0; kept = new Set(); edits = {}; history = []; editing = false;
+  cards = run.cards; at = 0; kept = new Set(); edits = {}; history = []; editing = false; skipping = false; sent = false;
   const [title, lead] = COPY[run.phase];
   $("deckTitle").textContent = title; $("deckLead").textContent = lead;
   const clearing = run.phase === "reappraise";
   $("dropBtn").textContent = clearing ? "✕ DOESN'T LAND" : "✕ NOT MINE";
   $("keepBtn").textContent = clearing ? "✓ LANDS" : "✓ THAT'S ME";
+  $("skipBtn").textContent = clearing ? "skip to look back →" : "skip to heal →";
   show("deckScreen");
   drawDeck();
 }
@@ -329,7 +390,7 @@ function showChips() {
   $("chipTitle").textContent = closing ? "And how are you feeling now?" : "How are you feeling right now?";
   const box = $("chips");
   box.innerHTML = "";
-  for (const w of chipOrder) {                     // the same shuffled order all session
+  for (const w of chipOrder) {                     // the same order all session
     const b = chip(w, "button");
     b.setAttribute("aria-pressed", "false");
     b.onclick = () => { b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") === "true" ? "false" : "true"); label(); };
@@ -345,28 +406,108 @@ $("chipsDone").onclick = () => {
   run ? submit(emotions) : begin(emotions);        // before the session: how the thought feels
 };
 async function submit(emotions) {
+  if (sent) return;
+  sent = true;
   const picked = [...kept];
   const ed = Object.fromEntries(Object.entries(edits).filter(([id]) => kept.has(id)));
-  try { run = await api(`/api/sessions/${run.id}/step`, {picked, edits: ed, emotions}); render(); }
+  try { run = await api(`/api/sessions/${run.id}/step`, {picked, edits: ed, emotions, skip: skipping}); render(); }
   catch (e) { $("errText").textContent = e.message; show("err"); }
 }
 
+// ------------------------------------------------------------ intros: what comes next, before each check-in and stage
+const INTROS = {
+  "scale-start": ["A quick check-in", ["Before we start, 11 short statements about how you relate to your thoughts and feelings. Rate how often each one happens for you. There are no right answers.",
+    "It takes about a minute."], "START CHECK-IN"],
+  "storm": ["Step 1 · Spiral", [() => `The agent will follow your thought the way a mind spirals, one thought at a time. First come ${cfg.spirals} spirals, one card each: ${cfg.spirals} different ways a mind can spiral. Then a few shorter rounds follow the ones you kept.`,
+    "For each card: keep it if it sounds like you, drop it if it doesn't. Click a card's text to put it in your own words. You can skip to Heal at any time."], "START SPIRAL"],
+  "scale-storm": ["Spiral done", ["That's the end of the spiral. Before you go on, the same 11 statements as before.",
+    "Answer them fresh; it's fine if your answers change."], "START CHECK-IN"],
+  "clearing": ["Step 2 · Heal", ["Now the agent offers other ways to see the thoughts you kept.",
+    "Keep the ones that land, even a little; drop the rest. Click a card's text to make one ring true. You can skip to the look-back at any time."], "START HEALING"],
+  "scale-clearing": ["Heal done", ["One last check-in, the same 11 statements. Then you'll look back on the whole session."], "START CHECK-IN"],
+};
+function intro(key, next) {
+  const [title, paras, button] = INTROS[key];
+  noteKey = key;
+  $("noteTitle").textContent = title;
+  $("noteBody").innerHTML = "";
+  for (const t of paras) { const p = document.createElement("p"); p.className = "note-text"; p.textContent = typeof t === "function" ? t() : t; $("noteBody").appendChild(p); }
+  $("noteGo").textContent = button;
+  $("noteGo").onclick = () => { seen.add(key); next(); };
+  show("noteScreen");
+}
+
+// ------------------------------------------------------------ the decentering scale (EQ), one item at a time
+const SCALE_COPY = {start: "Check-in", storm: "Check-in · after Spiral", clearing: "Check-in · after Heal"};
+function startScale(when) {
+  sc = {when, i: 0, answers: [], busy: false};
+  $("scaleTitle").textContent = SCALE_COPY[when];
+  $("scaleLead").textContent = cfg.decentering.instructions;
+  drawScale();
+  show("scaleScreen");
+}
+function drawScale() {
+  const {items, scale} = cfg.decentering, i = sc.i;
+  $("sCount").textContent = `${i + 1}/${items.length}`;
+  $("sSegs").innerHTML = items.map((_, k) => `<i class="${k === i ? "here" : sc.answers[k] ? "kept" : ""}"></i>`).join("");
+  $("sItem").textContent = items[i];
+  $("sOpts").innerHTML = "";
+  scale.forEach((label, k) => {
+    const b = document.createElement("button");
+    b.innerHTML = `<b>${k + 1}</b><span></span>`;
+    b.querySelector("span").textContent = label;
+    b.setAttribute("aria-pressed", String(sc.answers[i] === k + 1));
+    b.onclick = () => rate(k + 1);
+    $("sOpts").appendChild(b);
+  });
+  $("sBack").disabled = i === 0;
+}
+function rate(v) {
+  if (!sc || sc.busy) return;
+  sc.answers[sc.i] = v;
+  sc.busy = true;
+  drawScale();
+  setTimeout(async () => {                          // a beat to see the choice, then the next item
+    if (sc.i < cfg.decentering.items.length - 1) { sc.i++; sc.busy = false; return drawScale(); }
+    try { run = await api(`/api/sessions/${run.id}/scale`, {when: sc.when, answers: sc.answers}); sc = null; render(); }
+    catch (e) { $("errText").textContent = e.message; show("err"); }
+  }, 220);
+}
+$("sBack").onclick = () => { if (sc && !sc.busy && sc.i > 0) { sc.i--; drawScale(); } };
+
 // ------------------------------------------------------------ look back
+// what each pattern, operator and reframe is, on hover (or tap: the label takes focus)
+function tip(label, lines) {
+  const el = document.createElement("span");
+  el.textContent = label;
+  if (!lines) return el;
+  el.className = "tip"; el.tabIndex = 0;
+  const box = document.createElement("span"); box.className = "tipbox";
+  for (const l of lines) { const d = document.createElement("span"); d.textContent = l; box.appendChild(d); }
+  el.appendChild(box);
+  return el;
+}
+const human = (n) => (n || "").replaceAll("_", " ");
+function patternTip(name, label) {
+  const p = cfg.patterns[name];
+  return tip(label, p && [`${p.theory} · ${p.source}`, p.does, `“${p.sounds_like}”`]);
+}
+function operatorTip(name, label = human(name)) {
+  const o = cfg.operators[name];
+  return tip(label, o && [`Moves ${o.moves}.`, `“${o.sounds_like}”`]);
+}
+function strategyTip(name, label) {
+  const r = cfg.strategies[name];
+  return tip(label, r && [`${r.mechanism}, ${r.change}, ${r.level} · ${r.source}`, r.sounds_like]);
+}
 function renderDone() {
   const s = run.summary, el = $("done");
-  const human = (n) => (n || "").replaceAll("_", " ");
-  el.innerHTML = `<h1>Looking back</h1><p class="dim">You started with</p><div class="quote"></div>`;
+  el.innerHTML = `<h1>Looking back</h1><p class="dim">You started with</p><div class="quote"></div><nav class="toc" id="toc"><div class="k">on this page</div><ol></ol></nav>`;
   el.querySelector(".quote").textContent = s.initial_thought;
+  const section = (id, title) => el.insertAdjacentHTML("beforeend", `<h2 id="${id}">${title}</h2>`);
 
-  if (s.feelings.length) {
-    el.insertAdjacentHTML("beforeend", `<h2>How you felt, step by step</h2><div class="path" id="feelPath"></div>`);
-    s.feelings.forEach((f, i) => {
-      if (i) $("feelPath").insertAdjacentHTML("beforeend", `<span class="arrow">→</span>`);
-      const c = chip(f.feeling); c.title = `valence ${f.valence.toFixed(2)}`; $("feelPath").appendChild(c);
-    });
-  }
   if (s.storms.length) {
-    el.insertAdjacentHTML("beforeend", `<h2>Your storms, by feeling</h2><div id="groups"></div>`);
+    section("lb-spirals", "Your spirals, by feeling");
     for (const g of s.storms) {
       const div = document.createElement("div"); div.className = "group";
       div.appendChild(chip(g.feeling));
@@ -374,43 +515,60 @@ function renderDone() {
       if (others.length) div.insertAdjacentHTML("beforeend", ` <span class="dim">${others.join(", ")}</span>`);
       const ul = document.createElement("ul");
       g.thoughts.forEach((t) => { const li = document.createElement("li"); li.textContent = t; ul.appendChild(li); });
-      div.appendChild(ul); $("groups").appendChild(div);
+      div.appendChild(ul); el.appendChild(div);
     }
   }
   const patterns = Object.entries(s.patterns).sort((a, b) => b[1].count - a[1].count);
   if (patterns.length) {
-    el.insertAdjacentHTML("beforeend", `<h2>The patterns you ran on</h2><div id="pats"></div>`);
+    section("lb-patterns", "The patterns you ran on");
+    el.insertAdjacentHTML("beforeend", `<p class="dim">Hover over a pattern or a move to see what it is.</p>`);
     for (const [name, p] of patterns) {
-      const ops = Object.entries(p.operators).map(([o, n]) => `${human(o)} ×${n}`).join(", ");
-      $("pats").insertAdjacentHTML("beforeend", `<div class="group"><span class="t"></span> <span class="dim">×${p.count}${ops ? " · then " + ops : ""}</span></div>`);
-      $("pats").lastElementChild.querySelector(".t").textContent = `${p.name} (${human(name)})`;
+      const div = document.createElement("div"); div.className = "group";
+      div.appendChild(patternTip(name, `${p.name} (${human(name)})`));
+      const meta = document.createElement("span"); meta.className = "dim";
+      meta.append(` ×${p.count}`);
+      Object.entries(p.operators).forEach(([o, n], i) => { meta.append(i ? ", " : " · then "); meta.appendChild(operatorTip(o)); meta.append(` ×${n}`); });
+      div.appendChild(meta); el.appendChild(div);
     }
   }
-  if (s.threads.length) el.insertAdjacentHTML("beforeend", `<h2>Each thread, start to finish</h2>`);
+  if (s.threads.length) section("lb-threads", "Each thread, start to finish");
   for (const t of s.threads) {
     const card = document.createElement("div"); card.className = "thread";
     const half = (cls) => { const h = document.createElement("div"); h.className = "half " + cls; card.appendChild(h); return h; };
-    const add = (box, k, node) => { box.insertAdjacentHTML("beforeend", `<div class="k">${k}</div>`); box.appendChild(node); };
+    const add = (box, k, node) => { const d = document.createElement("div"); d.className = "k"; d.append(k); box.appendChild(d); box.appendChild(node); };
     const text = (str, cls = "t") => { const d = document.createElement("div"); d.className = cls; d.textContent = str; return d; };
     const storm = half("storm");
-    add(storm, "pattern", text(t.pattern_name ? `${t.pattern_name} (${human(t.pattern)})` : "your own thought", ""));
-    const start = text(`“${t.start}” `); start.appendChild(chip(t.start_feeling)); add(storm, "started", start);
-    for (const p of t.path) { const d = text(`↳ ${human(p.operator)}: “${p.text}” `, "step"); d.appendChild(chip(p.feeling)); storm.appendChild(d); }
+    const pat = document.createElement("div");
+    pat.appendChild(t.pattern_name ? patternTip(t.pattern, `${t.pattern_name} (${human(t.pattern)})`) : tip("your own thought"));
+    add(storm, "pattern", pat);
+    add(storm, "started", text(`“${t.start}”`));
+    for (const p of t.path) {
+      const d = text("", "step");
+      d.append("↳ "); d.appendChild(operatorTip(p.operator)); d.append(`: “${p.text}”`);
+      storm.appendChild(d);
+    }
     const clear = half("clearing");
     if (t.reappraisals.length) {
-      for (const r of t.reappraisals) add(clear, `reframe · ${human(r.strategy)} (${r.mechanism}, ${r.change}, ${r.level})`, text(`“${r.text}”`));
-      const last = t.reappraisals.at(-1), f = document.createElement("div"); f.className = "path";
-      f.appendChild(chip(t.feeling_before)); f.insertAdjacentHTML("beforeend", `<span>${t.valence_before.toFixed(2)}</span><span class="arrow">→</span>`);
-      f.appendChild(chip(last.feeling_after)); f.insertAdjacentHTML("beforeend", `<span>${last.valence_after.toFixed(2)}</span>`);
-      add(clear, "feeling", f);
+      for (const r of t.reappraisals) {
+        const k = document.createElement("span"); k.append("reframe · "); k.appendChild(strategyTip(r.strategy, human(r.strategy)));
+        add(clear, k, text(`“${r.text}”`));
+      }
     } else add(clear, "reframe", text("left for later", ""));
     el.appendChild(card);
   }
   const more = run.groups.length > run.reflected;
-  el.insertAdjacentHTML("beforeend", `<h2>One more chapter</h2><p class="lead">${more
-    ? "Now it's your turn: look at each storm again and find your own way through it."
+  section("lb-next", "One more chapter");
+  el.insertAdjacentHTML("beforeend", `<p class="lead">${more
+    ? "Now it's your turn: look at each spiral again and find your own way through it."
     : "One last question before you go."}</p><div class="row"><button class="primary" id="onward">${more ? "YOUR TURN →" : "CONTINUE →"}</button></div>`);
   $("onward").onclick = () => (more ? showReflect() : (closing = true, showChips()));
+  const toc = el.querySelector("#toc ol");               // the contents, from the sections drawn
+  for (const h of el.querySelectorAll("h2")) {
+    const li = document.createElement("li"), a = document.createElement("a");
+    a.href = "#" + h.id; a.textContent = h.textContent;
+    a.onclick = (e) => { e.preventDefault(); h.scrollIntoView({behavior: "smooth"}); };
+    li.appendChild(a); toc.appendChild(li);
+  }
   show("done");
 }
 
@@ -462,14 +620,14 @@ function renderEnd() {
       + stat(signed(f.delta_arousal), f.delta_arousal <= 0 ? "calmer (arousal)" : "more wound up (arousal)");
   if (r.groups) {
     el.insertAdjacentHTML("beforeend", `<h2>Your own reappraisals</h2><div class="stats">${
-      stat(`${r.reappraisals}/${r.groups}`, "storms you reappraised")
-      + (r.reappraisals ? stat(`${Math.round(r.answers_rate * 100)}%`, "of them answered what the storm actually said") : "")
+      stat(`${r.reappraisals}/${r.groups}`, "spirals you reappraised")
+      + (r.reappraisals ? stat(`${Math.round(r.answers_rate * 100)}%`, "of them answered what the spiral actually said") : "")
       + stat(r.technique_count, r.technique_count === 1 ? "way of reappraising" : "different ways of reappraising")}</div><div class="chips" id="techs"></div>`);
     for (const t of Object.keys(r.techniques)) $("techs").appendChild(chip(human(t)));
   }
   el.insertAdjacentHTML("beforeend", `<h2>The session</h2><div class="stats">${
     stat(`${ed.edited}/${ed.kept}`, "kept cards you rewrote")
-    + stat(signed(m.reward.total), `reward (storm ${signed(m.reward.storm)}, clearing ${signed(m.reward.clearing)})`)}</div>`);
+    + stat(signed(m.reward.total), `reward (spiral ${signed(m.reward.storm)}, heal ${signed(m.reward.clearing)})`)}</div>`);
   el.insertAdjacentHTML("beforeend", `<div class="row"><button class="primary" id="again">START AGAIN</button>${run.saved ? `<span class="dim">saved ${run.saved}</span>` : ""}</div>`);
   $("again").onclick = () => location.reload();
   show("end");
@@ -479,9 +637,11 @@ function renderEnd() {
 $("keepBtn").onclick = () => decide(true);
 $("dropBtn").onclick = () => decide(false);
 $("undoBtn").onclick = undo;
+$("skipBtn").onclick = () => { if (editing || sent) return; skipping = true; afterDeck(); };   // what's decided so far counts
 $("stopBtn").onclick = async () => { run = await api(`/api/sessions/${run.id}/finish`, {}); render(); };
 $("restart").onclick = () => location.reload();
 document.addEventListener("keydown", (e) => {
+  if ($("scaleScreen").classList.contains("on") && /^[1-5]$/.test(e.key)) return rate(Number(e.key));
   if (!$("deckScreen").classList.contains("on") || e.target.tagName === "TEXTAREA") return;
   if (e.key === "ArrowRight") decide(true);
   else if (e.key === "ArrowLeft") decide(false);
@@ -498,8 +658,7 @@ async function begin(emotions) {
 }
 (async () => {
   cfg = await api("/api/config");
-  chipOrder = Object.keys(cfg.words);              // shuffled once per session (Fisher–Yates)
-  for (let i = chipOrder.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [chipOrder[i], chipOrder[j]] = [chipOrder[j], chipOrder[i]]; }
+  chipOrder = Object.keys(cfg.words).sort((a, b) => a.localeCompare(b));   // alphabetical
   $("persona").placeholder = cfg.placeholder;
   show("start");
 })();

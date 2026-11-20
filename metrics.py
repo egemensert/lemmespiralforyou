@@ -7,6 +7,8 @@
                modelled them worse); whether the rewrite changed the pattern or only the wording
 - reflection:  per group of storm thoughts, the person's own reappraisal: whether it is one, its
                relevance to the group, which reappraisal strategies it uses, and their diversity
+- decentering: the EQ decentering subscale (11–55) at the start, end of the storm and end of the
+               clearing, and the changes between them
 
     metrics.compute(env.psyche, total_reward)
 """
@@ -21,7 +23,7 @@ import emotions as em
 
 def compute(psyche, total):
     return {"reward": reward(total), "feeling": feeling(psyche), "edits": edits(psyche),
-            "reflection": reflection(psyche)}
+            "reflection": reflection(psyche), "decentering": decentering(psyche)}
 
 
 def reward(total):
@@ -41,6 +43,14 @@ def feeling(psyche):
         "hidden_delta_valence": last["valence"] - first["valence"],
         "hidden_delta_arousal": last["arousal"] - first["arousal"],
     }
+
+
+def decentering(psyche):
+    by = {d["when"]: d["score"] for d in psyche.decentering}
+    diff = lambda a, b: by[b] - by[a] if a in by and b in by else None
+    return {**{w: by.get(w) for w in ("start", "storm", "clearing")},
+            "delta_storm": diff("start", "storm"), "delta_clearing": diff("storm", "clearing"),
+            "delta_total": diff("start", "clearing")}
 
 
 def changed(before, after):
