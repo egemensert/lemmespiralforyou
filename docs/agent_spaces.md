@@ -128,7 +128,7 @@ structured instead of only stylistic.
 | **Metacognitive model / CAS** (Wells & Matthews 1994; Wells 2009) | The cognitive-attentional syndrome is worry/rumination + threat monitoring + unhelpful coping (suppression, avoidance), all driven by positive and negative metacognitive beliefs. | Already in the set: `threat_monitoring`, `thinking_will_fix_it`, `i_cant_stop`, `suppression`. |
 | **Avoidance theory of worry** (Borkovec, Alcaine & Behar 2004) | Worry is verbal and abstract and dampens bodily arousal in the short term. | `what_if_chain`. It also explains why worry raises *arousal* less than imagery replay does. |
 | **Contrast-avoidance model** (Newman & Llera 2011) | Worriers stay negative on purpose to avoid a sharp negative *shift* later. | **Missing.** Thoughts like "Don't get your hopes up". This also explains *resistance to reappraisal*, so it matters for the clearing. |
-| **Hopelessness / attribution theory** (Abramson, Seligman & Teasdale 1978; Abramson, Metalsky & Alloy 1989) | Explaining a bad event as **internal, stable and global** predicts depression. | Gives three clean operators for escalating a thread (see 3.1.2). |
+| **Hopelessness / attribution theory** (Abramson, Seligman & Teasdale 1978; Abramson, Metalsky & Alloy 1989) | Explaining a bad event as **internal, stable and global** predicts depression. | Gives three clean operators for escalating a spiral (see 3.1.2). |
 | **Beck's cognitive model** (Beck 1979; J. Beck 2020) | Thoughts sit in layers: automatic thoughts → intermediate beliefs (rules, assumptions) → core beliefs (helpless/incompetent, unlovable, worthless). The *downward arrow* moves down the layers. | **Depth** is a structural axis. The storm's "belief underneath" (`group_storms`) is already an informal step down. |
 | **Mood-congruent memory** (Bower 1981); **differential activation** (Teasdale 1988) | Low mood primes negative memories and reactivates old thinking patterns. | **Missing.** Recall of past episodes ("Just like in 8th grade…") spreads the spiral across time. |
 | **Affect-as-information** (Schwarz & Clore 1983) | We read our feelings as evidence about the world. | **Missing as a mechanism.** Emotional reasoning ("I feel stupid, so I was") exists only as a Burns tag. |
@@ -140,11 +140,11 @@ structured instead of only stylistic.
 
 #### 3.1.2 Two axes: mechanism × operator
 
-The current tools fix the *voice* (mechanism). The orchestrator's `build_on` picks the thread.
-What's missing is an explicit **operator**: the direction the thread is pushed.
+The current tools fix the *voice* (mechanism). The orchestrator's `build_on` picks the spiral.
+What's missing is an explicit **operator**: the direction the spiral is pushed.
 
 ```
-a_spiral = (mechanism m, operator o, thread τ, step size δ, construal κ, perspective π)
+a_spiral = (mechanism m, operator o, spiral τ, step size δ, construal κ, perspective π)
 ```
 
 **Operators.** Each one escalates along a dimension from the theories above:
@@ -552,7 +552,7 @@ the existing success signal.
 |---|---|
 | `weights[phase][tool].count` | `θ_spiral`, `θ_heal` as Dirichlet over (mechanism × operator). Add rejection evidence. |
 | `energy` 1–5 from `distill_thoughts` | Split into valence, arousal and appraisal profile p_i |
-| `build_on` (which thread) | `(thread, operator, step size)` |
+| `build_on` (which spiral) | `(spiral, operator, step size)` |
 | `classify_thought` | Full φ(·) tagging + linguistic markers |
 | Storm `belief` from `group_storms` | `b_k` with a probe ("how much do you believe this?") at the start and end of the clearing |
 | `TEMPS` mini/mid/strong | Rung chosen from estimated distance and arousal; still show a ladder, centred where uptake is likely |

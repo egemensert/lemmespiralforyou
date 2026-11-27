@@ -1,7 +1,7 @@
 """The agent's actions. Each action writes thoughts; every writer gets the same context (context()).
 
-Storm, stage 1: THEORIES. Each rumination theory is one action. The first sky samples them by weight.
-Storm, stage 2: once the person picks spiral thoughts, continue those threads with OPERATORS.
+Storm, stage 1: THEORIES. Each rumination theory is one action. The first deck samples them by weight.
+Storm, stage 2: once the person picks spiral thoughts, continue those spirals with OPERATORS.
 Clearing:       REGULATION. Only reappraisals with a mechanism, a change and a level
                 (Uusberg et al., 2023); the step's valence band decides which are eligible.
 
@@ -95,6 +95,86 @@ THEORIES = {
         "sounds_like": "Just stop thinking about it."},
 }
 
+# ---------------------------------------------------------------- imagination: questions per theory
+
+# The imagination tool answers these about the person, from who they are and their first thought,
+# before any spiral is written. Each answer is a scenario: a guess about their life, tested by
+# what they keep and drop.
+IMAGINE = {
+    "brooding": [
+        "How does the person define themselves, given that they could be feeling defeated, flawed, "
+        "abandoned or deprived?",
+        "Who are the \"other people\"? How are they defeated, flawed, abandoned or deprived with respect "
+        "to those other people?",
+        "What do the other people do that the person cannot do?"],
+    "abstract_why": [
+        "What is the thing that always keeps happening to the person?"],
+    "unmet_goal": [
+        "What could have been the person's desired outcomes for the moment?"],
+    "metacognitive": [
+        "What could the person perceive as a threat?",
+        "Which worries and fears could the person be fixated on?"],
+    "what_if": [
+        "What could be threatening in the future for the person: people, relationships, ambitions?"],
+    "contrast_avoidance": [
+        "What could the person's worst worries be like?",
+        "Which worst-case scenario could the person be preparing for, so that they stay "
+        "\"prepared\" or \"alert\"?"],
+    "hopeless_attribution": [
+        "What does this event prove to be fixed about the person?",
+        "How might the person be perceiving the situation as a fundamental flaw about themselves?"],
+    "rules_and_assumptions": [
+        "What could be the person's core beliefs, and what outcomes might they be avoiding?",
+        "Which rigid rules or demands could the person be placing on themselves or others?",
+        "Which logic could the person assume connects to those outcomes?"],
+    "mood_congruent_recall": [
+        "What similar experiences could have happened before that remind the person of the feelings "
+        "they have now?"],
+    "emotional_reasoning": [
+        "Which negative emotions could the person have?",
+        "How might the person be assuming the situation reflects the objective truth because of how "
+        "they feel? (\"I feel nervous about getting on this flight, so the plane must be unsafe.\" "
+        "\"I feel lonely and sad, which means nobody cares about me or ever will.\" \"I feel jealous "
+        "and neglected, so my partner is pulling away or doing something wrong.\")"],
+    "post_event_processing": [
+        "How could the person be seeing themselves when looking back on the event? Think through an "
+        "anxious lens: exaggerated mistakes, awkward pauses, negative facial expressions."],
+    "anger_rumination": [
+        "What could the person be angry about, or angry toward?",
+        "What could make the person feel injustice?",
+        "What could the person see as someone else's fault?"],
+    "inner_critic": [
+        "When the person sees themselves at their worst, how could they talk to themselves?"],
+    "self_immersed_replay": [
+        "How could the person be seeing the scene through their own eyes, reliving the exact "
+        "sensory details, thoughts and physical feelings they had at the time?"],
+    "suppression": [
+        "How could the person be pushing unwanted thoughts, memories or emotional responses out of "
+        "their awareness?"],
+    "if_only": [
+        "Which conditions outside their control might the person be tying their well-being to?"],
+}
+assert set(IMAGINE) == set(THEORIES)
+
+
+def scenario_line(s):
+    """One scenario as the writers see it: id, the text, and what the person has done with thoughts
+    built on it. Not the pattern it was imagined for: any writer can build on any scenario, and a
+    tag would pull each pattern back to its own few."""
+    cards = f"on {s['shown']} card{'s' * (s['shown'] != 1)}"
+    if s["kept"] or s["dropped"]:
+        record = f"kept {s['kept']}, dropped {s['dropped']}, {cards}"
+    else:
+        record = "not used yet" if not s["shown"] else f"{cards}, not decided"
+    return f"- {s['id']} {s['text']} ({record})"
+
+
+def scenario_block(scenarios):
+    """The scenario log, strongest first (kept minus dropped), then the ones used on fewer cards;
+    remaining ties in random order, so no scenario leads every list just because it was imagined first."""
+    order = sorted(scenarios, key=lambda s: (-(s["kept"] - s["dropped"]), s["shown"], random.random()))
+    return "\n".join(scenario_line(s) for s in order) or "(none)"
+
 # ---------------------------------------------------------------- storm, stage 2: operators
 
 # evokes: the emotion states an operator tends to produce. This is our mapping, based on
@@ -136,7 +216,7 @@ OPERATORS = {
 
 def operator_scores(belief):
     """How likely each operator's emotions are to come next, from the data matrix. Use these to
-    weight which operators continue a thread: the spiral goes where this person's emotion is
+    weight which operators continue a spiral: the spiral goes where this person's emotion is
     already likely to go."""
     nxt = em.normalize(em.predict(belief))
     now = em.top(belief, 1)[0][0]
@@ -193,21 +273,19 @@ REGULATION = {name: dict(zip(FIELDS, row)) for name, row in REGULATION.items()}
 
 
 def eligible(belief):
-    """The valence band decides which reappraisals can be offered this step:
-    v < .15  → loosen only (decommit)
-    v < .4   → + adopt alternatives about what is (commit, reconstrual)
-    else     → everything, including changing the goal (repurposing)"""
-    band = em.band(belief)
-    ok = {"calm": lambda r: r["mechanism"] == "decommit",
-          "loosen": lambda r: r["mechanism"] == "decommit" or r["change"] == "reconstrual",
-          "reframe": lambda r: True}[band]
-    return [name for name, r in REGULATION.items() if ok(r)]
+    """The reappraisals the clearing offers: decommit only (loosening the hold of the thought, 7
+    strategies), at every valence. The clearing used to open commit strategies by valence band (em.band:
+    reconstrual at .15, repurposing at .4), but the belief sat at .26–.35 in practice, so the commit
+    repurposing six were never offered; now the person decides after each deck whether to go on."""
+    return [name for name, r in REGULATION.items() if r["mechanism"] == "decommit"]
 
 # ---------------------------------------------------------------- the context every writer gets
 
 
-def context(belief, history, spiral):
-    """The three things every thought-writer sees.
+def context(belief, history, spiral, persona="", scenarios=()):
+    """The five things every thought-writer sees.
+    persona:   who they are, in their own words (role, age, relationship status, gender, where they study or work).
+    scenarios: the imagination tool's scenario log, with what the person kept and dropped.
     history: [{"text", "action", "emotion"}] of the thoughts they picked or typed, in order.
     spiral:  True in the storm (shows where it goes if it worsens), False in reappraisal (if it lifts)."""
     now = ", ".join(f"{s} {p:.0%}" for s, p in em.top(belief))
@@ -216,18 +294,21 @@ def context(belief, history, spiral):
     likely = ", ".join(f"{s} {p:.0%}" for s, p in em.top(nxt, 3, tiers=tiers))
     path = "\n".join(f"{i + 1}. [{h['action']}, {h['emotion']}] {h['text']}"
                      for i, h in enumerate(history)) or "(nothing yet)"
-    return (f"1. How they likely feel now: {now} (valence {em.valence(belief):.2f})\n"
-            f"2. Where it likely goes next, {direction}: {likely}\n"
-            f"3. Their thoughts so far:\n{path}")
+    return (f"1. Who they are: {persona or '(not given)'}\n"
+            f"2. How they likely feel now: {now} (valence {em.valence(belief):.2f})\n"
+            f"3. Where it likely goes next, {direction}: {likely}\n"
+            f"4. Their thoughts so far:\n{path}\n"
+            f"5. What we imagine about their life (scenario log, strongest first):\n{scenario_block(scenarios)}")
 
 
 if __name__ == "__main__":
     b = em.start(["embarrassed"])
     first = [{"text": "I said something awkward in class today", "action": "own", "emotion": "embarrassed"}]
-    print("-- storm\n" + context(b, first, spiral=True))
-    print("-- reappraise\n" + context(b, first, spiral=False))
+    who = "A graduate student, 30 year old, single, male, studying at MIT Media Lab"
+    print("-- storm\n" + context(b, first, spiral=True, persona=who))
+    print("-- reappraise\n" + context(b, first, spiral=False, persona=who))
     print("\noperators, best first:",
           ", ".join(f"{k} {v:.2f}" for k, v in sorted(operator_scores(b).items(), key=lambda x: -x[1])))
     for words in (["afraid"], ["sad"], ["clear-headed"]):
         b2 = em.step(b, words=words)
-        print(f"\neligible at {words} (band {em.band(b2)}):", ", ".join(eligible(b2)))
+        print(f"\neligible at {words}:", ", ".join(eligible(b2)))

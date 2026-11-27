@@ -19,14 +19,14 @@ from agent import Agent, summary
 from env import Environment, ask
 import metrics
 import tracing
-from run import PERSONA_PLACEHOLDER, RUNS, new_id, reflection_chapter, save
+from run import PERSONA_PLACEHOLDER, RUNS, YOUR_TURN, log_state, new_id, reflection_chapter, save
 
 console = Console()
 
 INTRO = {
     "seed": ("The storm", "Here are some ways a mind might keep going from your thought. "
                           "Pick the ones that sound like you."),
-    "operate": ("The storm", "Following the threads you picked."),
+    "operate": ("The storm", "Following the spirals you picked."),
     "reappraise": ("The clearing", "Some other ways to see it. Pick any that land."),
 }
 WAIT = {"seed": "The clouds are gathering…", "operate": "The clouds are gathering…",
@@ -48,12 +48,14 @@ def main():
         thought = ask(questionary.text("What's on your mind?"))
 
     sid = new_id()
-    env, agent = Environment(persona, thought, human=True), Agent()
+    env, agent = Environment(persona, thought, human=True), Agent(file=str(RUNS / "imagination" / f"{sid}.json"))
     total = {"storm": 0.0, "reappraise": 0.0}
     try:
         obs = env.reset()                            # asks how you feel about the thought
         with console.status("Reading your thought…"), tracing.step(sid, "session.start", input={"thought": thought}):
             agent.start(obs)
+        with console.status("Picturing your world…"), tracing.step(sid, "agent.imagine", as_type="agent"):
+            agent.imagine()
         shown = None
         while agent.phase != "done":
             phase = agent.phase
@@ -68,9 +70,13 @@ def main():
                 obs = env.step(action)
                 if o:
                     o.score(name="reward", value=obs["reward"])
-            with tracing.step(sid, "agent.observe", as_type="agent"):
+            with tracing.step(sid, "agent.observe", as_type="agent") as o:
                 reward = agent.observe(obs)
-            total["reappraise" if phase == "reappraise" else "storm"] += reward
+                total["reappraise" if phase == "reappraise" else "storm"] += reward
+                log_state(o, env, agent, total, reward)
+            if phase == "reappraise" and agent.phase == "reappraise":   # after a clearing deck, you decide
+                if not ask(questionary.confirm("Keep healing?", default=True)):
+                    agent.phase = "done"
             if debug:
                 e = agent.log[-1]
                 now = ", ".join(f"{s} {p:.0%}" for s, p in e["belief_after"])
@@ -80,11 +86,11 @@ def main():
 
     lookback.show(summary(agent, env.psyche.initial_thought))
     try:
-        console.rule("[bold]Your turn[/bold]")
+        console.rule("[bold]Your turn[/bold]" if YOUR_TURN else "[bold]Before you go[/bold]")
         reflection_chapter(sid, env)
     except KeyboardInterrupt:
         console.print("\n[dim]Stopped.[/dim]")
-    console.print(f"[dim]saved {save(env, agent, total, RUNS / f'{sid}.json')}[/dim]")
+    console.print(f"[dim]saved {save(env, agent, total, RUNS / f'{sid}.json', source='terminal', sid=sid)}[/dim]")
     tracing.score_session(sid, metrics.compute(env.psyche, total))
 
 

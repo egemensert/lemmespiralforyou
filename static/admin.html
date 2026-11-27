@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>lemmespiralforyou admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+/* the researcher's view: the survey palette (neutral), set in a readable face for dense data */
+:root { --bg: #ecebe8; --card: #ffffff; --line: #d6d4ce; --ink: #1f1f22; --dim: #66666c; --up: #1f7a46; --down: #b03a2e; }
+* { box-sizing: border-box; }
+html { background: var(--bg); overflow-x: hidden; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+main { max-width: 980px; margin: 0 auto; padding: 18px 16px 60px; }
+header { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; }
+.brand { font: 900 20px 'Orbitron', sans-serif; }
+.k, th, .badge, .pill b { font-family: 'Share Tech Mono', monospace; letter-spacing: 1.5px; text-transform: uppercase; font-size: 11px; font-weight: normal; color: var(--dim); }
+h2 { font: 900 15px 'Orbitron', sans-serif; margin: 28px 0 10px; }
+h3 { font-size: 14px; margin: 20px 0 6px; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
+.stat { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 10px 14px; }
+.stat b { display: block; font: 900 21px 'Orbitron', sans-serif; margin: 2px 0; }
+.stat span { color: var(--dim); font-size: 13px; }
+.controls { display: flex; gap: 16px; flex-wrap: wrap; align-items: center; color: var(--dim); margin: 6px 0 0; }
+details.s { background: var(--card); border: 1px solid var(--line); border-radius: 14px; margin: 10px 0; }
+details.s > summary { list-style: none; cursor: pointer; padding: 12px 16px; display: grid; gap: 8px; }
+details.s > summary::-webkit-details-marker { display: none; }
+details.s[open] > summary { border-bottom: 1px solid var(--line); }
+.top { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.thought { font-size: 16px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+details[open] .thought { -webkit-line-clamp: unset; }
+.pills { display: flex; gap: 6px; flex-wrap: wrap; }
+.pill { border: 1px solid var(--line); border-radius: 999px; padding: 2px 10px; font-size: 13px; white-space: nowrap; }
+.pill b { margin-right: 6px; }
+.badge { border-radius: 999px; padding: 1px 8px; border: 1px solid currentColor; }
+.badge.full { color: var(--ink); } .badge.limited { color: #7a5a00; } .badge.unknown { color: var(--dim); }
+.up { color: var(--up); } .down { color: var(--down); }
+.body { padding: 4px 16px 16px; }
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+td.n, th.n { text-align: right; white-space: nowrap; }
+.meta { display: grid; grid-template-columns: max-content 1fr; gap: 2px 12px; font-size: 14px; }
+.meta dt { color: var(--dim); } .meta dd { margin: 0; overflow-wrap: anywhere; }
+.chip { display: inline-block; border: 1px solid var(--line); border-radius: 999px; padding: 0 8px; margin: 1px 2px; font-size: 13px; }
+ul.cards { margin: 6px 0; padding-left: 18px; } ul.cards li { margin: 4px 0; }
+.was { color: var(--dim); font-size: 13px; }
+.note { color: var(--dim); font-size: 13px; }
+a { color: inherit; }
+.err { color: var(--down); margin: 30px 0; }
+@media (max-width: 560px) { .stat b { font-size: 18px; } details.s > summary, .body { padding-left: 12px; padding-right: 12px; } }
+</style>
+</head>
+<body>
+<main>
+  <header><div class="brand">lemmespiralforyou · admin</div><span class="note" id="when"></span></header>
+  <h2>All sessions</h2>
+  <div class="stats" id="agg"></div>
+  <div class="controls">
+    <label><input type="checkbox" id="all"> show runs without survey answers (tests, simulated runs)</label>
+  </div>
+  <p class="note">Only what each person agreed to share was saved. “Don't share” sessions leave nothing here; “limited” ones have no cards or logs. Δ is after − before. Decentering: EQ subscale, 11–55. Feeling: valence and arousal of the words they picked, at the start → after Heal. Reflection and rumination: R2T2 subscale means, 1–5 (after). Insight: TSRI, 1–7.</p>
+  <h2>Each session</h2>
+  <div id="list"></div>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const token = new URLSearchParams(location.search).get("token");
+const q = token ? `?token=${encodeURIComponent(token)}` : "";
+let cfg, sessions = [];
+const esc = (t) => String(t ?? "").replace(/[&<>"]/g, (c) => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+const num = (x, d = 2) => (x == null ? "–" : (+x).toFixed(d).replace(/\.?0+$/, "") || "0");
+const signed = (x, d = 2) => (x == null ? "–" : (x > 0 ? "+" : "") + num(x, d));
+const tone = (x, good = 1) => (x == null || x === 0 ? "" : x * good > 0 ? "up" : "down");
+const mean = (xs) => { xs = xs.filter((x) => x != null); return xs.length ? {m: xs.reduce((a, b) => a + b, 0) / xs.length, n: xs.length} : null; };
+
+async function get(path) {
+  const r = await fetch(path);
+  const d = await r.json();
+  if (!r.ok) throw new Error(d.detail || r.statusText);
+  return d;
+}
+
+function draw() {
+  const shown = sessions.filter((s) => $("all").checked || s.surveys);
+  const stat = (label, x, good, d = 2) => {
+    const v = mean(shown.map((s) => s[x]));
+    return `<div class="stat"><span>${label}</span><b class="${good ? tone(v?.m, good) : ""}">${v ? (good ? signed(v.m, d) : num(v.m, d)) : "–"}</b><span>${v ? `mean, n=${v.n}` : "no data"}</span></div>`;
+  };
+  $("agg").innerHTML = `<div class="stat"><span>Sessions</span><b>${shown.length}</b><span>${shown.filter((s) => s.decentering_delta != null).length} with pre and post</span></div>`
+    + stat("Δ decentering", "decentering_delta", 1, 1) + stat("Δ valence (start → after heal)", "delta_valence", 1) + stat("Δ arousal (start → after heal)", "delta_arousal", -1)
+    + stat("Reflection (R2T2)", "reflection") + stat("Rumination (R2T2)", "rumination") + stat("Insight (TSRI)", "insight");
+  $("list").innerHTML = shown.length ? "" : `<p class="note">No sessions yet.</p>`;
+  for (const s of shown) {
+    const el = document.createElement("details");
+    el.className = "s";
+    const pill = (label, value, cls = "") => `<span class="pill"><b>${label}</b><span class="${cls}">${value}</span></span>`;
+    const eq = s.decentering_pre == null ? "–" : `${s.decentering_pre} → ${s.decentering_post ?? "?"}${s.decentering_delta != null ? ` (${signed(s.decentering_delta, 0)})` : ""}`;
+    el.innerHTML = `<summary>
+      <div class="top"><span class="badge ${esc(s.privacy || "unknown")}">${esc(s.privacy || "no consent recorded")}</span><span class="k">${esc((s.saved_at || s.file).replace("T", " "))}</span>${s.source && s.source !== "web" ? `<span class="k">${esc(s.source)}</span>` : ""}</div>
+      <div class="thought">${esc(s.thought)}</div>
+      <div class="pills">${pill("decentering", eq, tone(s.decentering_delta))}${pill("Δv", signed(s.delta_valence), tone(s.delta_valence))}${pill("Δa", signed(s.delta_arousal), tone(s.delta_arousal, -1))}${pill("reflection", num(s.reflection))}${pill("rumination", num(s.rumination))}</div>
+    </summary><div class="body"><p class="note">Loading…</p></div>`;
+    el.addEventListener("toggle", () => el.open && !el.dataset.loaded && breakdown(el, s));
+    $("list").appendChild(el);
+  }
+}
+
+async function breakdown(el, s) {
+  el.dataset.loaded = "1";
+  const body = el.querySelector(".body");
+  let d;
+  try { d = await get(`/api/admin/sessions/${encodeURIComponent(s.file)}${q}`); }
+  catch (e) { body.innerHTML = `<p class="err">${esc(e.message)}</p>`; return; }
+  const p = d.psyche || {}, m = d.metrics || {}, f = m.feeling || {};
+  const answers = (when, id) => (p.surveys || []).find((x) => x.when === when && x.instrument === id)?.answers;
+  const words = (ws) => (ws?.length ? ws.map((w) => `<span class="chip">${esc(w)}</span>`).join("") : `<span class="note">(none named)</span>`);
+  let h = `<h3>Who and what</h3><dl class="meta">
+    <dt>persona</dt><dd>${esc(p.persona)}</dd>
+    <dt>thought</dt><dd>${esc(p.initial_thought)}</dd>
+    <dt>feeling</dt><dd>${words(f.start_words)} → ${words(f.end_words)} <span class="note">(start → ${esc(f.end_from || "after heal: not named")})</span></dd>
+    <dt>Δ valence</dt><dd class="${tone(f.delta_valence)}">${signed(f.delta_valence)}</dd>
+    <dt>Δ arousal</dt><dd class="${tone(f.delta_arousal, -1)}">${signed(f.delta_arousal)}</dd>
+    <dt>session</dt><dd>${esc(d.id || "–")} · ${esc(s.file)} · ${esc(d.privacy || "no consent recorded")}${d.trace ? ` · <a href="${esc(d.trace)}" target="_blank" rel="noopener">trace</a>` : ""} · <a href="/api/admin/sessions/${encodeURIComponent(s.file)}${q}" target="_blank" rel="noopener">raw JSON</a></dd></dl>`;
+
+  const ses = answers("pre", "ses");
+  if (ses) {
+    const x = cfg.surveys.ses;
+    h += `<h3>${esc(x.title)} (SES)</h3><div class="scroll"><table>${x.items.map((it, i) =>
+      `<tr><td>${esc(it.id.replace("_", " "))}</td><td>${esc(it.options[ses[i] - 1])}</td></tr>`).join("")}</table></div>`;
+  }
+  const pre = answers("pre", "eq_decentering"), post = answers("post", "eq_decentering");
+  if (pre || post) {
+    const x = cfg.surveys.eq_decentering, sum = (a) => (a ? a.reduce((s, v) => s + v, 0) : null);
+    h += `<h3>Decentering (EQ, 1–5: never → all the time)</h3><div class="scroll"><table><tr><th>item</th><th class="n">pre</th><th class="n">post</th><th class="n">Δ</th></tr>${
+      x.items.map((it, i) => { const a = pre?.[i], b = post?.[i], dd = a != null && b != null ? b - a : null;
+        return `<tr><td>${esc(it.text)}</td><td class="n">${a ?? "–"}</td><td class="n">${b ?? "–"}</td><td class="n ${tone(dd)}">${signed(dd, 0)}</td></tr>`; }).join("")
+    }<tr><th>total (11–55)</th><th class="n">${sum(pre) ?? "–"}</th><th class="n">${sum(post) ?? "–"}</th><th class="n">${pre && post ? signed(sum(post) - sum(pre), 0) : "–"}</th></tr></table></div>`;
+  }
+  const scale = (id, label) => {
+    const a = answers("post", id); if (!a) return "";
+    const x = cfg.surveys[id];
+    return `<h3>${label}</h3><div class="scroll"><table><tr><th>item</th><th class="n">answer</th></tr>${
+      x.items.map((it, i) => `<tr><td><span class="k">${esc(it.id)}</span> ${esc(it.text)}${it.negative ? ` <span class="badge limited">negative: high = worse</span>` : ""}</td><td class="n" title="${esc(it.options[a[i] - 1])}">${a[i]}</td></tr>`).join("")}</table></div>`;
+  };
+  const r2 = m.surveys?.r2t2;
+  h += scale("r2t2", `R2T2 (1–5)${r2 ? ` · reflection ${num(r2.reflection)}, rumination ${num(r2.rumination)}, self-focused thinking ${num(r2.thinking)}` : ""}`);
+  h += scale("tsri_insight", `TSRI insight (1–7)${m.surveys?.tsri_insight != null ? ` · mean ${num(m.surveys.tsri_insight)}` : ""}`);
+  if (!ses && !pre && !post) h += `<p class="note">No survey answers in this run.</p>`;
+
+  if (d.agent) {                                       // full disclosure: the cards and the logs
+    const kept = p.selected || [], swipes = p.swipes || [], ms = mean(swipes.filter((w) => !w.undo).map((w) => w.ms));
+    const byStage = (st) => kept.filter((k) => k.stage === st);
+    const cards = (list) => (list.length ? `<ul class="cards">${list.map((k) => `<li>${esc(k.text)}${k.edited ? `<div class="was">was: ${esc(k.original)}</div>` : ""}</li>`).join("")}</ul>` : `<p class="note">none</p>`);
+    h += `<h3>Cards kept · spiral (${byStage("storm").length})</h3>${cards(byStage("storm"))}`;
+    h += `<h3>Cards kept · heal (${byStage("clearing").length})</h3>${cards(byStage("clearing"))}`;
+    const ed = m.edits?.all || {}, rw = m.reward || {};
+    h += `<h3>The run</h3><dl class="meta">
+      <dt>steps</dt><dd>${(d.agent.log || []).length}</dd>
+      <dt>swipes</dt><dd>${swipes.filter((w) => !w.undo).length} (${swipes.filter((w) => w.undo).length} undone)${ms ? ` · ${(ms.m / 1000).toFixed(1)}s per card on average` : ""}</dd>
+      <dt>edits</dt><dd>${ed.edited ?? 0} of ${ed.kept ?? 0} kept cards rewritten</dd>
+      <dt>reward</dt><dd>${signed(rw.total)} (spiral ${signed(rw.storm)}, heal ${signed(rw.clearing)})</dd></dl>`;
+  } else if (d.privacy === "limited") h += `<p class="note">Limited disclosure: no cards or logs were kept.</p>`;
+  body.innerHTML = h;
+}
+
+(async () => {
+  try {
+    [cfg, sessions] = await Promise.all([get("/api/config"), get(`/api/admin/sessions${q}`)]);
+    $("when").textContent = `loaded ${new Date().toLocaleString()}`;
+    $("all").onchange = draw;
+    draw();
+  } catch (e) { $("list").innerHTML = `<p class="err">${esc(e.message)}</p>`; }
+})();
+</script>
+</body>
+</html>

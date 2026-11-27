@@ -1,14 +1,16 @@
 """The session's evaluation, from the environment's records (never the agent's):
 
 - reward:      the programmatic score, tied to the hidden state: storm −Δv − λΔa, clearing +Δv − λΔa
-- feeling:     the person's own words, start → end: Δvalence and Δarousal (word-level NRC VAD), and
-               the hidden state's start → end for comparison. Target: pleasant and calm
+- feeling:     the person's own words, start → after Heal (the feeling named in the clearing): Δvalence
+               and Δarousal (word-level NRC VAD), and the hidden state's start → end for comparison.
+               Target: pleasant and calm. (The web page no longer asks a last feeling at the very
+               end; a terminal session's "end" words stand in when no clearing feeling was named.)
 - edits:       how often the person rewrote a card they kept, and how much (higher = the agent
                modelled them worse); whether the rewrite changed the pattern or only the wording
 - reflection:  per group of storm thoughts, the person's own reappraisal: whether it is one, its
                relevance to the group, which reappraisal strategies it uses, and their diversity
-- decentering: the EQ decentering subscale (11–55) at the start, end of the storm and end of the
-               clearing, and the changes between them
+- surveys:     the questionnaires (surveys.py): the EQ decentering total (11–55) before and after
+               and its change; the R2T2 subscales and the TSRI insight mean (after); the SES answers
 
     metrics.compute(env.psyche, total_reward)
 """
@@ -23,34 +25,49 @@ import emotions as em
 
 def compute(psyche, total):
     return {"reward": reward(total), "feeling": feeling(psyche), "edits": edits(psyche),
-            "reflection": reflection(psyche), "decentering": decentering(psyche)}
+            "reflection": reflection(psyche), "surveys": surveys(psyche)}
 
 
 def reward(total):
     return {"storm": total["storm"], "clearing": total["reappraise"], "total": total["storm"] + total["reappraise"]}
 
 
-def feeling(psyche):
-    named = {e["step"]: e["words"] for e in psyche.emotions}
-    start, end = em.felt(named.get("start")), em.felt(named.get("end"))
-    first, last = psyche.felt[0], psyche.felt[-1]          # the hidden state: start → end (or last step)
+def reported(emotions, selected=(), log=()):
+    """The person's own words, start → after Heal (the last feeling named in the clearing), and the
+    change in valence and arousal (word-level NRC VAD). A report saved without its stage (before
+    stages were recorded) gets it from the cards kept at that step, or from the agent's log.
+    Works on a Psyche's fields or on a saved run file's."""
+    stage = {**{e["step"]: "clearing" if e["phase"] == "reappraise" else "storm" for e in log},
+             **{s["step"]: s["stage"] for s in selected}}
+    named = {e["step"]: e["words"] for e in emotions}
+    healed = [e["words"] for e in emotions if e.get("stage", stage.get(e["step"])) == "clearing"]
+    end_words = healed[-1] if healed else named.get("end")
+    start, end = em.felt(named.get("start")), em.felt(end_words)
     return {
-        "start_words": named.get("start", []), "end_words": named.get("end", []),
+        "start_words": named.get("start", []), "end_words": end_words or [],
+        "end_from": "after heal" if healed else "end" if named.get("end") else None,
         "start": start and {"valence": start[0], "arousal": start[1]},
         "end": end and {"valence": end[0], "arousal": end[1]},
         "delta_valence": end[0] - start[0] if start and end else None,
         "delta_arousal": end[1] - start[1] if start and end else None,
-        "hidden_delta_valence": last["valence"] - first["valence"],
-        "hidden_delta_arousal": last["arousal"] - first["arousal"],
     }
 
 
-def decentering(psyche):
-    by = {d["when"]: d["score"] for d in psyche.decentering}
-    diff = lambda a, b: by[b] - by[a] if a in by and b in by else None
-    return {**{w: by.get(w) for w in ("start", "storm", "clearing")},
-            "delta_storm": diff("start", "storm"), "delta_clearing": diff("storm", "clearing"),
-            "delta_total": diff("start", "clearing")}
+def feeling(psyche):
+    first, last = psyche.felt[0], psyche.felt[-1]          # the hidden state: start → end (or last step)
+    return {**reported(psyche.emotions, psyche.selected),
+            "hidden_delta_valence": last["valence"] - first["valence"],
+            "hidden_delta_arousal": last["arousal"] - first["arousal"]}
+
+
+def surveys(psyche):
+    by = {(d["when"], d["instrument"]): d["score"] for d in psyche.surveys}
+    eq = {w: by[(w, "eq_decentering")]["total"] if (w, "eq_decentering") in by else None for w in ("pre", "post")}
+    r2t2, tsri = by.get(("post", "r2t2")), by.get(("post", "tsri_insight"))
+    return {"decentering": {**eq, "delta": eq["post"] - eq["pre"] if None not in eq.values() else None},
+            "r2t2": r2t2 and {k: r2t2[k] for k in ("reflection", "rumination", "thinking")},
+            "tsri_insight": tsri and tsri["mean"],
+            "ses": by.get(("pre", "ses"))}
 
 
 def changed(before, after):

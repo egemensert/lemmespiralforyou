@@ -25,7 +25,7 @@ def show(s):
             ops = ", ".join(f"{o} ×{n}" for o, n in sorted(p["operators"].items(), key=lambda x: -x[1]))
             console.print(f"  {p['name']} [dim]({name})[/dim] ×{p['count']}" + (f" [dim]→ then {ops}[/dim]" if ops else ""))
 
-    for i, t in enumerate(s["threads"], 1):
+    for i, t in enumerate(s["spirals"], 1):
         lines = [f"[dim]pattern[/dim]  {t['pattern_name'] or 'your own thought'}" +
                  (f" [dim]({t['pattern']})[/dim]" if t["pattern"] else ""),
                  f"[dim]started[/dim]  \"{t['start']}\" · [bold]{t['start_feeling']}[/bold]"]
@@ -40,7 +40,7 @@ def show(s):
                          f"[bold]{last['feeling_after']}[/bold] ({last['valence_after']:.2f})")
         else:
             lines.append("[dim]reframe[/dim]  [italic]left for later[/italic]")
-        console.print(Panel("\n".join(lines), title=f"thread {i}", title_align="left", expand=False))
+        console.print(Panel("\n".join(lines), title=f"spiral {i}", title_align="left", expand=False))
 
     if s["feelings"]:
         path = " → ".join(f"{f['feeling']} ({f['valence']:.2f})" for f in s["feelings"])

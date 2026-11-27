@@ -2,6 +2,7 @@
 
 import json
 import os
+import re
 import time
 from pathlib import Path
 
@@ -17,13 +18,18 @@ if ENV.exists():
 
 import tracing  # noqa: E402  (after .env is loaded)
 
-MODEL = os.getenv("MODEL_ID", "qwen/qwen3.8-2.4t-a95b")
+MODEL = os.getenv("MODEL_ID", "qwen/qwen4-max")
 EFFORT = os.getenv("EFFORT", "low")
 URL = "https://openrouter.ai/api/v1/chat/completions"
-# People's own thoughts go into these calls: only providers that keep nothing and train on nothing.
-# require_parameters: only providers that honour the JSON schema and the effort. Novita claims
-# structured outputs for Qwen but answers in plain text, so it's skipped.
-PROVIDER = {"zdr": True, "data_collection": "deny", "require_parameters": True, "ignore": ["Novita"]}
+# Pinned to one provider (PROVIDER=alibaba by default), no fallbacks. People's own thoughts go into
+# these calls: data_collection=deny keeps them out of training. Alibaba isn't zero-data-retention on
+# OpenRouter, so "zdr" can't be required while it's pinned; PROVIDER=any goes back to the old
+# routing (ZDR providers that honour the schema, Novita skipped: it answers Qwen in plain text).
+# Alibaba takes response_format but not strict structured outputs, so replies are checked against
+# the schema here (`fits`).
+_PIN = os.getenv("PROVIDER", "alibaba")
+PROVIDER = ({"zdr": True, "data_collection": "deny", "require_parameters": True, "ignore": ["Novita"]} if _PIN == "any"
+            else {"only": [_PIN], "allow_fallbacks": False, "data_collection": "deny"})
 # Reasoning tokens count against max_tokens here (unlike Claude's effort), so they get their own room.
 REASONING_ROOM = int(os.getenv("REASONING_ROOM", "4000"))
 
@@ -36,7 +42,28 @@ class Refused(Exception):
     pass
 
 
+LIST_ITEM = re.compile(r"(- |\d+\. )")
+
+
+def prose(text):
+    """Prompts are wrapped at 100 columns in the source; the model should get paragraphs. A line
+    that starts a list item ("- ", "1. ") or follows a blank line starts a new line; any other line
+    (indented or not) continues the one before it. Blank lines stay as paragraph breaks (runs of
+    them become one)."""
+    lines = []
+    for line in text.strip().splitlines():
+        line = line.strip()
+        if line and lines and lines[-1] and not LIST_ITEM.match(line):
+            lines[-1] += " " + line
+        elif not line and lines and not lines[-1]:
+            continue                       # an empty optional section: one paragraph break is enough
+        else:
+            lines.append(line)
+    return "\n".join(lines)
+
+
 def llm_json(system, user, schema, max_tokens=8000):
+    system = prose(system)
     body = {
         "model": MODEL,
         "max_tokens": max_tokens + REASONING_ROOM,
@@ -65,10 +92,14 @@ def llm_json(system, user, schema, max_tokens=8000):
                 raise Refused(message.get("refusal") or "declined")
             try:
                 out = json.loads(message.get("content") or "")
-                break
             except json.JSONDecodeError:
-                bad = (f"{response.get('provider')} sent no JSON (finish_reason={choice.get('finish_reason')}): "
-                       f"{(message.get('content') or '')[:200]!r}")
+                out = None
+            if schema.get("type") == "object" and isinstance(out, list) and len(out) == 1:
+                out = out[0]                              # some providers wrap the object in a list
+            if out is not None and fits(out, schema):
+                break
+            bad = (f"{response.get('provider')} sent no JSON matching the schema (finish_reason="
+                   f"{choice.get('finish_reason')}): {(message.get('content') or '')[:200]!r}")
         else:
             raise RuntimeError(bad)
         if gen:
@@ -92,6 +123,28 @@ def _post(body):
             raise RuntimeError(f"OpenRouter: {out['error']}")
         return out
     r.raise_for_status()
+
+
+def fits(x, schema):
+    """Whether x matches the (strict, simple) schema: types, required keys, enums."""
+    t = schema.get("type")
+    if "enum" in schema and x not in schema["enum"]:
+        return False
+    if t == "object":
+        props = schema.get("properties", {})
+        return (isinstance(x, dict) and all(k in x for k in schema.get("required", []))
+                and all(fits(x[k], s) for k, s in props.items() if k in x))
+    if t == "array":
+        return isinstance(x, list) and all(fits(i, schema.get("items", {})) for i in x)
+    if t == "string":
+        return isinstance(x, str)
+    if t == "integer":
+        return isinstance(x, int) and not isinstance(x, bool)
+    if t == "number":
+        return isinstance(x, (int, float)) and not isinstance(x, bool)
+    if t == "boolean":
+        return isinstance(x, bool)
+    return True
 
 
 def obj(props):

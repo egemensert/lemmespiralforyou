@@ -5,7 +5,7 @@ The interface:
     obs    = env.step(action)     → {"picked": [thought ids], "edits": {id: text}, "emotions": [words],
                                      "reward": float}
     obs    = env.record(action, response)   # the same, when the response comes from elsewhere (a web page)
-    action = {"sky":   [{"id", "text"}],    # thoughts to show
+    action = {"deck":   [{"id", "text"}],    # thoughts to show
               "card":  [emotion words] | None,   # the emotion card's suggested words; None = no card
               "stage": "storm" | "clearing"}     # what the session is trying to do (the page shows it)
 
@@ -61,7 +61,8 @@ class Psyche:
     state: dict = field(default_factory=dict)      # how they feel: probability over the 18 states
     felt: list = field(default_factory=list)       # [{step, read, top, score, valence, arousal}] after each step
     reflections: list = field(default_factory=list)  # [{feeling, thoughts, reply, judged}] the last chapter
-    decentering: list = field(default_factory=list)  # [{when, answers, score}] the EQ decentering subscale
+    surveys: list = field(default_factory=list)    # [{when, instrument, answers, score}] the questionnaires (surveys.py)
+    swipes: list = field(default_factory=list)     # [{step, card, keep, undo, edited, index, ms}] every swipe, as it happened
 
 
 class Environment:
@@ -72,7 +73,7 @@ class Environment:
         self.t = 0
 
     def reset(self):
-        """The thought, and how the person feels about it (they may name nothing)."""
+        """Who the person is, the thought, and how they feel about it (they may name nothing)."""
         words = self.initial_emotions
         if words is None:
             words = self.person.feel(self.psyche)
@@ -82,10 +83,19 @@ class Environment:
         read = [] if words else read_thoughts(self.psyche, [self.psyche.initial_thought])
         self.psyche.state = em.start(words, read[0] if read else ())
         self.note("start", read)
-        return {"thought": self.psyche.initial_thought, "emotions": words}
+        return {"persona": self.psyche.persona, "thought": self.psyche.initial_thought, "emotions": words}
 
     def step(self, action):
-        return self.record(action, self.person.respond(self.psyche, action["sky"], action["card"]))
+        return self.record(action, self.person.respond(self.psyche, action["deck"], action["card"]))
+
+    def snapshot(self):
+        """How the person is right now, for the logs: the hidden state the reward comes from, and
+        what they have reported (never shown to the agent)."""
+        state, named = self.psyche.state, self.psyche.emotions
+        return {"feeling": [(s, round(p, 3)) for s, p in em.top(state)], "valence": round(em.valence(state), 3),
+                "arousal": round(em.arousal(state), 3), "score": round(em.score(state), 3),
+                "named_now": named[-1]["words"] if named and named[-1]["step"] == self.t - 1 else [],
+                "named": named, "kept": len(self.psyche.selected)}
 
     def note(self, step, read):
         state = self.psyche.state
@@ -97,24 +107,28 @@ class Environment:
         them) and the emotions they named. Then move how they feel, and score the move. A rewrite
         is kept with the card's text and both versions' pattern (or reappraisal strategy).
         Returns the observation and the reward."""
-        sky = {t["id"]: t["text"] for t in action["sky"]}
-        picked = [i for i in response["picked"] if i in sky]
+        deck = {t["id"]: t["text"] for t in action["deck"]}
+        picked = [i for i in response["picked"] if i in deck]
+        # Cards swiped left. A simulated person decides every card; at the page, a skip can leave
+        # some undecided, and those are neither kept nor dropped.
+        dropped = ([i for i in response["dropped"] if i in deck and i not in picked] if "dropped" in response
+                   else [i for i in deck if i not in picked])
         edits = {i: text.strip() for i, text in response.get("edits", {}).items()
-                 if i in picked and text.strip() and text.strip() != sky[i]}
+                 if i in picked and text.strip() and text.strip() != deck[i]}
         words = [w for w in response.get("emotions", []) if w in EMOTION_WORDS]
-        kept = [edits.get(i, sky[i]) for i in picked]
+        kept = [edits.get(i, deck[i]) for i in picked]
         read = read_thoughts(self.psyche, kept) if kept else []   # before they join the history
-        rewrites = classify_edits(action["stage"], {i: (sky[i], edits[i]) for i in edits})
-        self.psyche.selected += [{"step": self.t, "stage": action["stage"], "text": edits.get(i, sky[i]),
+        rewrites = classify_edits(action["stage"], {i: (deck[i], edits[i]) for i in edits})
+        self.psyche.selected += [{"step": self.t, "stage": action["stage"], "text": edits.get(i, deck[i]),
                                   "state": top(r), "edited": i in edits, **rewrites.get(i, {})}
                                  for i, r in zip(picked, read)]
         if words:
-            self.psyche.emotions.append({"step": self.t, "words": words})
+            self.psyche.emotions.append({"step": self.t, "stage": action["stage"], "words": words})
         before = self.psyche.state
         self.psyche.state = em.step(before, read, words)
         self.note(self.t, read)
         self.t += 1
-        return {"picked": picked, "edits": edits, "emotions": words,
+        return {"picked": picked, "dropped": dropped, "edits": edits, "emotions": words,
                 "reward": em.reward(before, self.psyche.state, action["stage"])}
 
     # ------------------------------------------------------------ after the session (no reward)
@@ -306,11 +320,11 @@ class SimUser:
             obj({"emotions": {"type": "array", "items": {"type": "string", "enum": EMOTION_WORDS}}}),
         )["emotions"]
 
-    def respond(self, psyche, sky, suggested):
+    def respond(self, psyche, deck, suggested):
         card = suggested is not None
         taken = "\n".join(f"- (step {s['step']}) {s['text']}" for s in psyche.selected) or "(none)"
         felt = "\n".join(f"- (step {e['step']}) {', '.join(e['words'])}" for e in psyche.emotions) or "(none)"
-        clouds = "\n".join(f"{t['id']}: {t['text']}" for t in sky)
+        clouds = "\n".join(f"{t['id']}: {t['text']}" for t in deck)
         return llm_json(
             SIM.format(persona=psyche.persona),
             f"Your first thought today: {psyche.initial_thought}\n\n"
@@ -342,8 +356,8 @@ class HumanUser:
         return ask(questionary.checkbox("How are you feeling right now?", choices=choices,
                                         instruction="(pick 1–2; scroll for more; none is fine)"))
 
-    def respond(self, psyche, sky, suggested):
-        order = random.sample(sky, len(sky))      # shuffled, so the order gives nothing away
+    def respond(self, psyche, deck, suggested):
+        order = random.sample(deck, len(deck))      # shuffled, so the order gives nothing away
         picked = ask(questionary.checkbox(
             "Which of these sound like your own thinking right now?",
             choices=[questionary.Choice(t["text"], value=t["id"]) for t in order],
