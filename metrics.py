@@ -119,3 +119,23 @@ def reflection(psyche):
         "technique_entropy": entropy(techniques),
         "uusberg_coverage": dims,
     }
+
+
+def decks(log):
+    """Per deck, from the agent's log: cards shown, kept and dropped by the person, slots the filters
+    turned away (and why), the shown cards' mean legibility, colloquialism and novelty, and timing
+    (where recorded). Works on an Agent's log or a run file's."""
+    mean = lambda xs: round(sum(xs) / len(xs), 3) if xs else None
+    out = []
+    for e in log:
+        cards = e.get("deck", e.get("sky", []))
+        rejected = e.get("rejected", [])
+        out.append({
+            "phase": e["phase"], "shown": len(cards), "kept": len(e["picked"]) if "picked" in e else None,
+            "dropped": len(e["dropped"]) if "dropped" in e else None,
+            "filtered_novelty": sum(r.get("why", "novelty") == "novelty" for r in rejected),
+            "filtered_quality": sum(r.get("why") == "quality" for r in rejected),
+            **{k: mean([c[k] for c in cards if c.get(k) is not None]) for k in ("legible", "colloquial", "novelty")},
+            "seconds": e.get("seconds"), "first_card_seconds": e.get("first_card_seconds"),
+        })
+    return out

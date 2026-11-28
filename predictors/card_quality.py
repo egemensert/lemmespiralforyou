@@ -60,6 +60,16 @@ def context_state(card, initial_thought, background="", kept=()):
     return {"background": background, "initial_thought": initial_thought, "kept_cards": list(kept), "card": card}
 
 
+def legible(card, initial_thought, background="", kept=()):
+    """P(the person would understand it on first read, given their context)."""
+    return jev.decide(context_state(card, initial_thought, background, kept), {"legible": LEGIBLE})["legible"]["noul"]
+
+
+def colloquial(card):
+    """P(it sounds like everyday talk), judged on the card alone."""
+    return jev.decide({"card": card}, {"colloquial": COLLOQUIAL})["colloquial"]["noul"]
+
+
 def novelty(card, seen):
     """1 − P(the card repeats one of `seen`); 1 when nothing has been seen yet."""
     if not seen:
@@ -70,8 +80,6 @@ def novelty(card, seen):
 def score(card, initial_thought, background="", kept=(), seen=()):
     """{legible, colloquial, novel}: legible and colloquial are probabilities of true; novel is
     1 − P(it repeats a card in `seen`), and 1 when nothing has been seen yet."""
-    a = jev.decide(context_state(card, initial_thought, background, kept), {"legible": LEGIBLE})
-    b = jev.decide({"card": card}, {"colloquial": COLLOQUIAL})
-    out = {"legible": a["legible"]["noul"], "colloquial": b["colloquial"]["noul"], "novel": 1.0}
+    out = {"legible": legible(card, initial_thought, background, kept), "colloquial": colloquial(card), "novel": 1.0}
     out["novel"] = novelty(card, seen)
     return out

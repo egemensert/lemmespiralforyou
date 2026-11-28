@@ -6,6 +6,13 @@ page polls the session.
 After the look-back come the reflection chapter (the person writes their own reappraisal of each
 group of storm thoughts) and a last "how do you feel?"; then the session's metrics are saved.
 
+Invites: the page needs an invite link (/?invite=CODE); codes are made in the admin panel, each can be
+used by many people. A/B test: each session started with a code is assigned an arm at random (a code
+can be pinned to one arm, for testing). A (treatment) is
+the agent: spiral, heal, look-back. B (control) has the same start, feeling and pre-survey, then one
+page that lists the rumination patterns and reappraisal strategies (no model calls), a feeling check,
+and the post-survey.
+
 The questionnaires (surveys.py) come before and after: the pre-survey (SES, EQ decentering) once
 the thought and its feeling are in, while the first deck is being written; the post-survey (EQ
 decentering again, R2T2, TSRI insight) when the session ends (before the look-back). The page asks for
@@ -15,17 +22,18 @@ to the next stage.
     .venv/bin/uvicorn server:app --port 8005
 """
 
-import json
 import os
 import random
 import re
 import threading
+import time
 import traceback
 from pathlib import Path
 
 import llm
+import meter
 from fastapi import FastAPI, HTTPException, Request
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, HTMLResponse
 from pydantic import BaseModel
 
 import actions as ac
@@ -35,7 +43,8 @@ import metrics
 import tracing
 from agent import Agent, summary
 from env import Environment
-from run import PERSONA_HINT, PERSONA_PLACEHOLDER, PRIVACY, RUNS, YOUR_TURN, log_state, new_id, save
+import store
+from run import PERSONA_HINT, PERSONA_PLACEHOLDER, PRIVACY, YOUR_TURN, log_state, new_id, save
 from vocab import CARD
 
 HERE = Path(__file__).parent
@@ -48,13 +57,15 @@ WORKING = {"start": "Reading your thought…", "imagine": "Picturing your world�
 
 
 class Run:
-    def __init__(self, persona, thought, emotions, privacy="full"):
+    def __init__(self, persona, thought, emotions, privacy="full", arm="A", invite=None):
         self.id = random.Random().randbytes(5).hex()
         self.privacy = privacy                                # what the person agreed to share (run.save)
+        self.arm = arm                                        # A: the agent (treatment); B: the content page (control)
+        self.invite = invite                                  # the invite code the session started with
         if privacy != "full":                                 # no logs: nothing of theirs goes to Langfuse
             tracing.mute(self.id)
         self.env = Environment(persona, thought, emotions=emotions)
-        self.agent = Agent(file=str(HERE / "runs" / "imagination" / f"{self.id}.json") if privacy == "full" else None)
+        self.agent = Agent(file=self.id if privacy == "full" else None)
         self.action = None                                    # the finished step: every card, and whether to ask
         self.cards = []                                       # this step's cards so far, in the order they arrived
         self.cards_lock = threading.Lock()
@@ -64,6 +75,7 @@ class Run:
         self.closed, self.metrics = False, None
         self.ask_continue = False                             # a clearing deck is done: keep healing, or end?
         self.felt = threading.Event()                         # the first feeling is in (imagining starts before it)
+        self.meter, self.started, self.imagine_seconds = meter.new(), time.time(), None   # usage and timing (mechanics)
         self.stop_requested = False                           # "end session" while a deck was being written
 
     def act(self):
@@ -99,10 +111,15 @@ class Run:
         self.save()
         tracing.score_session(self.id, {k: v for k, v in self.metrics.items() if k != "surveys"})   # surveys: once the post-survey is in
 
+    def mechanics(self):
+        """Numbers only, so kept at every privacy level that saves: usage, cost and timing."""
+        return {"usage": meter.snapshot(self.meter), "imagine_seconds": self.imagine_seconds,
+                "session_seconds": round(time.time() - self.started), "decks": metrics.decks(self.agent.log)}
+
     def save(self):
-        path = save(self.env, self.agent, self.total, HERE / self.saved if self.saved else RUNS / f"{new_id()}-{self.id}.json",
-                    privacy=self.privacy, source="web", sid=self.id)
-        self.saved = path and str(path.relative_to(HERE))
+        self.saved = save(self.env, self.agent, self.total, self.saved or f"{new_id()}-{self.id}",
+                    privacy=self.privacy, source="web", sid=self.id, mechanics=self.mechanics(), arm=self.arm,
+                    invite=self.invite)
 
 
 runs: dict[str, Run] = {}
@@ -115,6 +132,7 @@ def in_background(run, label, fn):
         run.busy, run.error = label, None
 
     def go():
+        meter.use(run.meter)                                  # this session's model calls count toward it
         if run.privacy != "full":
             tracing.silence()                                 # this thread's model calls stay untraced
         try:
@@ -144,7 +162,7 @@ def end(run):
 
 def view(run):
     a = run.agent
-    out = {"id": run.id, "phase": a.phase, "stage": "done" if a.phase == "done" else a.stage(),
+    out = {"id": run.id, "arm": run.arm, "phase": a.phase, "stage": "done" if a.phase == "done" else a.stage(),
            "step": a.step, "busy": WORKING.get(run.busy) if run.busy else None, "error": run.error}
     if run.stop_requested:                                    # ending: no more cards, just wait
         out["busy"] = "Wrapping up…"
@@ -185,6 +203,7 @@ class Start(BaseModel):
     thought: str
     emotions: list[str] | None = None   # None: named next, with /feeling (imagining starts meanwhile)
     privacy: str = ""            # full | limited | none: what may be kept (asked on the first screen)
+    invite: str = ""             # the invite code from the link
 
 
 class Step(BaseModel):
@@ -210,9 +229,54 @@ class Close(BaseModel):
     emotions: list[str] = []
 
 
-@app.get("/")
-def index():
-    return FileResponse(HERE / "static" / "index.html")
+@app.api_route("/", methods=["GET", "HEAD"])
+def index(request: Request):
+    """The page, with its link-preview tags pointing at this server's own address."""
+    base = str(request.base_url).rstrip("/")
+    return HTMLResponse((HERE / "static" / "index.html").read_text().replace("{{BASE}}", base))
+
+
+ICONS = {"favicon.svg": "image/svg+xml", "favicon.png": "image/png", "apple-touch-icon.png": "image/png",
+         "favicon.ico": "image/png"}                     # /favicon.ico: browsers ask for it; a PNG works there
+
+
+def _icon(name):
+    def serve():
+        return FileResponse(HERE / "static" / ("favicon.png" if name == "favicon.ico" else name), media_type=ICONS[name],
+                            headers={"Cache-Control": "public, max-age=86400"})
+    return serve
+
+
+for _name in ICONS:                                      # one route each: a catch-all would shadow the API
+    app.add_api_route(f"/{_name}", _icon(_name), methods=["GET", "HEAD"], include_in_schema=False)
+
+
+@app.api_route("/og.png", methods=["GET", "HEAD"])
+def og_image():
+    return FileResponse(HERE / "static" / "og.png", media_type="image/png")
+
+
+# ---------------------------------------------------------------- invites
+# Codes live in store.py (Supabase table invites, or runs/invites/invites.json): code, label, arm, active, created, uses. arm is "random"
+# (the study) or "A" / "B" (a code for testing one arm).
+
+CODE_CHARS = "ABCDEFGHJKMNPQRSTUVWXYZ23456789"            # no 0/O, 1/I/L
+
+
+def use_invite(code):
+    inv = store.use_invite((code or "").strip().upper())
+    if not inv:
+        raise HTTPException(403, "This is an internal study: you need a sign-in link to take part.")
+    return inv
+
+
+@app.get("/api/invite/{code}")
+def check_invite(code: str):
+    """Whether a link's code works (nothing else about it is shown)."""
+    inv = store.invite(code.strip().upper())
+    if not inv or not inv.get("active", True):
+        raise HTTPException(404, "No such invite.")
+    return {"ok": True}
 
 
 @app.get("/api/config")
@@ -222,6 +286,11 @@ def config():
     return {"placeholder": PERSONA_HINT,
             "your_turn": YOUR_TURN,                       # the "Your turn" chapter after the look-back (off by default)
             "surveys": sv.INSTRUMENTS,                   # the questionnaires, asked before and after
+            "control": {                                 # arm B's content page: the patterns the agent works with
+                "rumination": [{"id": n, "title": n.replace("_", " ").capitalize(), "source": f"{t['theory']} · {t['source']}",
+                                "text": t["does"], "example": t["sounds_like"]} for n, t in ac.THEORIES.items()],
+                "reappraisal": [{"id": n, "title": n.replace("_", " ").capitalize(), "source": ac.REGULATION[n]["source"],
+                                 "text": ac.REGULATION[n]["sounds_like"], "example": None} for n in ac.eligible(None)]},
             "spirals": len(ac.THEORIES),                 # cards in the first spiral deck, one per pattern
             "patterns": ac.THEORIES,                      # what each pattern, operator and reframe is (look-back hovers)
             "operators": {o: {k: v[k] for k in ("moves", "sounds_like")} for o, v in ac.OPERATORS.items()},
@@ -239,10 +308,22 @@ def start(body: Start):
         raise HTTPException(400, "Share your background first.")
     if body.privacy not in PRIVACY:
         raise HTTPException(400, "Choose what you'd like to share.")
-    run = Run(body.persona.strip() or PERSONA_PLACEHOLDER, body.thought.strip(), body.emotions or [], body.privacy)
+    invite = use_invite(body.invite)                      # 403 without a valid code
+    arm = invite["arm"] if invite["arm"] in ("A", "B") else random.choice("AB")
+    run = Run(body.persona.strip() or PERSONA_PLACEHOLDER, body.thought.strip(), body.emotions or [], body.privacy, arm,
+              invite["code"])
     runs[run.id] = run
     if body.emotions is not None:
         run.felt.set()
+
+    if arm == "B":                                        # control: no agent, just the person's starting state
+        def control():
+            if not run.felt.wait(timeout=3 * 3600):
+                raise RuntimeError("The session was left before the feeling was named.")
+            with tracing.step(run.id, "session.start", input={"arm": "B", "emotions": run.env.initial_emotions}):
+                run.env.reset()
+        in_background(run, "start", control)
+        return view(run)
 
     def first():
         # The scenarios need only who they are and the thought, so they're imagined while the person
@@ -250,7 +331,9 @@ def start(body: Start):
         run.busy = "imagine"
         with tracing.step(run.id, "agent.imagine", as_type="agent",
                           input={"persona": run.env.psyche.persona, "thought": run.env.psyche.initial_thought}) as o:
+            t = time.time()
             run.agent.imagine(run.env.psyche.persona, run.env.psyche.initial_thought)
+            run.imagine_seconds = round(time.time() - t, 1)
             if o:
                 o.update(output=[f"{x['id']} [{x['theory']}] {x['text']}" for x in run.agent.scenarios])
         if not run.felt.wait(timeout=3 * 3600):
@@ -270,6 +353,31 @@ def start(body: Start):
 
 class Feeling(BaseModel):
     emotions: list[str] = []
+
+
+class ControlDone(BaseModel):
+    emotions: list[str] = []      # how they feel after the content page
+    seconds: int | None = None    # time on the page
+    opened: list[str] = []        # the toggles they opened, in order
+
+
+@app.post("/api/sessions/{sid}/control")
+def control_done(sid: str, body: ControlDone):
+    """Arm B: the content page is done. Record it and how they feel, and close the session (the
+    post-survey comes next)."""
+    run = runs.get(sid)
+    if not run or run.arm != "B":
+        raise HTTPException(404, "No such control session.")
+    if run.closed:
+        raise HTTPException(409, "Already done.")
+    if run.busy:
+        raise HTTPException(409, "Still starting.")
+    run.env.psyche.control = {"seconds": body.seconds, "opened": body.opened}
+    with tracing.step(run.id, "control.page", input=run.env.psyche.control):
+        pass
+    run.agent.phase = "done"
+    run.close(body.emotions)
+    return view(run)
 
 
 @app.post("/api/sessions/{sid}/feeling")
@@ -355,6 +463,17 @@ def swipe(sid: str, body: Swipe):
             decided.pop(e["card"], None)
         else:
             decided[e["card"]] = e["keep"]
+    if a.phase == "seed" and card:                           # start this spiral's heal job now (or call it off)
+        if body.undo and body.keep:
+            a.cancel_heal(body.card)
+        elif body.keep and not body.undo:
+            text = body.edited or card["text"]
+            kept = [{"text": a.deck[i]["text"], "action": a.deck[i].get("theory"), "emotion": a.deck[i].get("emotion")}
+                    for i, k in decided.items() if k and i != body.card and i in a.deck]
+            if run.privacy != "full":
+                tracing.silence()                             # this request's model calls stay untraced
+            meter.use(run.meter)
+            a.prefetch_heal(body.card, text, kept)
     with tracing.step(run.id, "person.swipe", input=event) as o:
         if o:
             o.update(output={
@@ -469,7 +588,8 @@ def close(sid: str, body: Close):
 
 
 # ---------------------------------------------------------------- admin: the saved sessions
-# ADMIN_TOKEN in .env: the panel and its API need ?token=<it>. Without one, only this machine
+# ADMIN_TOKEN in .env: the panel and its API need ?token=<it>. Run files marked "internal": true
+# (our own test sessions) are kept but not listed. Without one, only this machine
 # (localhost) can open them. Only what each person agreed to share was saved, so that's all it shows.
 
 ADMIN_TOKEN = os.getenv("ADMIN_TOKEN", "")
@@ -496,17 +616,52 @@ def fresh(d):
     return d
 
 
+def mechanics_of(d):
+    """A run's mechanics: what the run file recorded, else per-deck numbers rebuilt from its log
+    (older runs have no usage or timing)."""
+    mech = dict(d.get("mechanics") or {})
+    if not mech.get("decks") and (d.get("agent") or {}).get("log"):
+        mech["decks"] = metrics.decks(d["agent"]["log"])
+    decks, usage = mech.get("decks") or [], mech.get("usage") or {}
+    sum_ = lambda xs: sum(x for x in xs if x is not None)
+
+    def stage(phases):
+        ds = [x for x in decks if x["phase"] in phases]
+        shown = sum_(x["shown"] for x in ds)
+        return {"decks": len(ds), "shown": shown, "kept": sum_(x["kept"] for x in ds) if ds else None,
+                "filtered": sum_(x["filtered_novelty"] + x["filtered_quality"] for x in ds)}
+
+    def weighted(k):
+        pairs = [(x[k], x["shown"]) for x in decks if x.get(k) is not None and x["shown"]]
+        return round(sum(v * n for v, n in pairs) / sum(n for _, n in pairs), 3) if pairs else None
+    has_usage = bool(usage)
+    return {**mech, "spiral": stage({"seed", "operate"}), "heal": stage({"reappraise"}),
+            **{k: weighted(k) for k in ("legible", "colloquial", "novelty")},
+            "cost": round(usage.get("writer_cost", 0) + usage.get("jev_cost", 0), 4) if has_usage else None,
+            "tokens": sum(usage.get(k, 0) for k in ("writer_tokens_in", "writer_tokens_out", "jev_tokens_in", "jev_tokens_out")) if has_usage else None,
+            "first_card_seconds": decks[0].get("first_card_seconds") if decks else None}
+
+
 def overview(name, d):
     d = fresh(d)
+    mech = mechanics_of(d)
     m, p = d.get("metrics") or {}, d.get("psyche") or {}
     sv_, f = m.get("surveys") or {}, m.get("feeling") or {}
     dc_, r2 = sv_.get("decentering") or {}, sv_.get("r2t2") or {}
-    return {"file": name, "id": d.get("id"), "saved_at": d.get("saved_at"), "privacy": d.get("privacy"),
+    return {"file": name, "id": d.get("id"), "arm": d.get("arm", "A"), "invite": d.get("invite"), "saved_at": d.get("saved_at"), "privacy": d.get("privacy"),
             "source": d.get("source"), "persona": p.get("persona"), "thought": p.get("initial_thought"),
             "surveys": len(p.get("surveys") or []),
             "decentering_pre": dc_.get("pre"), "decentering_post": dc_.get("post"), "decentering_delta": dc_.get("delta"),
             "delta_valence": f.get("delta_valence"), "delta_arousal": f.get("delta_arousal"),
-            "reflection": r2.get("reflection"), "rumination": r2.get("rumination"), "insight": sv_.get("tsri_insight")}
+            "reflection": r2.get("reflection"), "rumination": r2.get("rumination"), "thinking": r2.get("thinking"),
+            "insight": sv_.get("tsri_insight"),
+            "spiral_shown": mech["spiral"]["shown"], "spiral_kept": mech["spiral"]["kept"],
+            "heal_shown": mech["heal"]["shown"], "heal_kept": mech["heal"]["kept"],
+            "filtered": mech["spiral"]["filtered"] + mech["heal"]["filtered"],
+            "slots": mech["spiral"]["shown"] + mech["heal"]["shown"] + mech["spiral"]["filtered"] + mech["heal"]["filtered"],
+            "legible": mech["legible"], "colloquial": mech["colloquial"], "novelty": mech["novelty"],
+            "cost": mech["cost"], "tokens": mech["tokens"], "first_card_seconds": mech["first_card_seconds"],
+            "imagine_seconds": mech.get("imagine_seconds"), "session_seconds": mech.get("session_seconds")}
 
 
 @app.get("/admin")
@@ -518,19 +673,71 @@ def admin_page(request: Request):
 @app.get("/api/admin/sessions")
 def admin_sessions(request: Request):
     admin_only(request)
-    out = []
-    for f in sorted(RUNS.glob("*.json"), reverse=True):
-        try:
-            out.append(overview(f.name, json.loads(f.read_text())))
-        except (json.JSONDecodeError, AttributeError):
-            continue
-    return out
+    return [overview(f"{name}.json", d) for name, d in store.runs()
+            if not d.get("internal")                          # our own test sessions: kept, not shown
+            and "deleted" not in d]                           # soft deleted by invite code: kept, not shown
 
 
 @app.get("/api/admin/sessions/{name}")
 def admin_session(name: str, request: Request):
     admin_only(request)
-    f = RUNS / name
-    if not RUN_FILE.match(name) or not f.is_file():
+    d = store.load_run(name.removesuffix(".json")) if RUN_FILE.match(name) else None
+    if d is None:
         raise HTTPException(404, "No such session.")
-    return fresh(json.loads(f.read_text()))
+    d = fresh(d)
+    d["mechanics_view"] = mechanics_of(d)
+    return d
+
+
+class NewInvite(BaseModel):
+    label: str = ""
+    arm: str = "random"              # random | A | B
+
+
+@app.get("/api/admin/invites")
+def admin_invites(request: Request):
+    admin_only(request)
+    done = {}
+    for code, arm, deleted in store.run_arms():
+        if code:
+            x = done.setdefault(code, {"saved": 0, "A": 0, "B": 0, "deleted": 0})
+            if deleted:
+                x["deleted"] += 1
+            else:
+                x["saved"] += 1
+                x[arm or "A"] = x.get(arm or "A", 0) + 1
+    return [{**inv, "saved": done.get(inv["code"], {})} for inv in store.invites()]
+
+
+@app.post("/api/admin/invites")
+def admin_new_invite(body: NewInvite, request: Request):
+    admin_only(request)
+    if body.arm not in ("random", "A", "B"):
+        raise HTTPException(400, "arm is random, A or B")
+    while True:                                               # a new random code; retry on the rare clash
+        code = "".join(random.SystemRandom().choice(CODE_CHARS) for _ in range(6))
+        inv = store.new_invite(code, body.label.strip()[:80], body.arm)
+        if inv:
+            return inv
+
+
+class DeleteRuns(BaseModel):
+    deleted: bool = True             # false: restore
+
+
+@app.post("/api/admin/invites/{code}/delete-results")
+def admin_delete_invite_runs(code: str, body: DeleteRuns, request: Request):
+    """Soft delete (or restore) the saved sessions from one invite code."""
+    admin_only(request)
+    if not store.invite(code):
+        raise HTTPException(404, "No such invite.")
+    return {"changed": store.delete_invite_runs(code, body.deleted)}
+
+
+@app.post("/api/admin/invites/{code}/toggle")
+def admin_toggle_invite(code: str, request: Request):
+    admin_only(request)
+    inv = store.toggle_invite(code)
+    if not inv:
+        raise HTTPException(404, "No such invite.")
+    return inv

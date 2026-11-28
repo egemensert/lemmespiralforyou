@@ -63,6 +63,7 @@ class Psyche:
     reflections: list = field(default_factory=list)  # [{feeling, thoughts, reply, judged}] the last chapter
     surveys: list = field(default_factory=list)    # [{when, instrument, answers, score}] the questionnaires (surveys.py)
     swipes: list = field(default_factory=list)     # [{step, card, keep, undo, edited, index, ms}] every swipe, as it happened
+    control: dict = field(default_factory=dict)    # arm B: what they opened on the content page, and how long they stayed
 
 
 class Environment:

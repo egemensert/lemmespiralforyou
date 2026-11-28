@@ -7,7 +7,7 @@
 
 Without --persona, it asks for one sentence about the person.
 
-Each session is saved to runs/<id>.json with its metrics (metrics.py), and traced to Langfuse when
+Each session is saved (store.py: Supabase, or runs/<id>.json) with its metrics (metrics.py), and traced to Langfuse when
 its keys are set (tracing.py; TRACE=0 turns it off). At the terminal (--human), the reflection
 chapter and a last "how do you feel?" follow the look-back. A simulated person skips both unless
 --reflect: it isn't calibrated on real sessions yet, so its reflections are placeholders.
@@ -26,6 +26,8 @@ import tracing
 from agent import Agent, summary
 from env import Environment
 from dotenv import load_dotenv
+
+import store
 
 load_dotenv()
 
@@ -53,19 +55,18 @@ def new_id():
 PRIVACY = ("full", "limited", "none")
 
 
-def save(env, agent, total, out=None, privacy="full", source="terminal", sid=None):
+def save(env, agent, total, name=None, privacy="full", source="terminal", sid=None, mechanics=None, arm="A", invite=None):
     """Write the session (again, to the same file, once the reflection chapter is done), as much of
     it as the person agreed to share:
     - full:    everything (who they are, the thought, surveys, cards, the agent's log)
     - limited: who they are, the thought, how it felt at the start and end, and the surveys
-    - none:    nothing; returns None"""
+    - none:    nothing; returns None
+    Written through store.py (Supabase, or runs/<name>.json); returns the name."""
     if privacy == "none":
         return None
-    RUNS.mkdir(exist_ok=True)
-    out = out or RUNS / f"{new_id()}.json"
     m, p = metrics.compute(env.psyche, total), env.psyche
     if privacy == "limited":
-        record = {"psyche": {"persona": p.persona, "initial_thought": p.initial_thought, "surveys": p.surveys,
+        record = {"psyche": {"persona": p.persona, "initial_thought": p.initial_thought, "surveys": p.surveys, "control": p.control,
                              "emotions": p.emotions},     # what they named: start, after each stage
                   "metrics": {"feeling": {k: v for k, v in m["feeling"].items() if not k.startswith("hidden")},
                               "surveys": m["surveys"]}}
@@ -73,9 +74,10 @@ def save(env, agent, total, out=None, privacy="full", source="terminal", sid=Non
         record = {"psyche": asdict(p), "agent": asdict(agent), "reward": total,
                   "summary": summary(agent, p.initial_thought), "metrics": m,
                   "trace": tracing.url(sid) if sid else None}
-    out.write_text(json.dumps({"id": sid, "source": source, "privacy": privacy,
-                               "saved_at": time.strftime("%Y-%m-%dT%H:%M:%S"), **record}, indent=2))
-    return out
+    if mechanics:                                     # usage, cost, timing: numbers only, kept for "limited" too
+        record["mechanics"] = mechanics
+    return store.save_run(name or new_id(), {"id": sid, "source": source, "privacy": privacy, "arm": arm, "invite": invite,
+                                             "saved_at": time.strftime("%Y-%m-%dT%H:%M:%S"), **record})
 
 
 def log_state(o, env, agent, total, reward):
@@ -142,7 +144,7 @@ def main():
 
     persona = args.persona or ask_persona()
     sid = new_id()
-    env, agent = Environment(persona, args.thought, human=args.human), Agent(file=str(RUNS / "imagination" / f"{sid}.json"))
+    env, agent = Environment(persona, args.thought, human=args.human), Agent(file=sid)
     with tracing.step(sid, "session.start", input={"persona": persona, "thought": args.thought}) as o:
         obs = env.reset()
         agent.start(obs)
@@ -176,7 +178,7 @@ def main():
         reflection_chapter(sid, env, reflect=True if args.reflect else None)
     m = metrics.compute(env.psyche, total)
     print(json.dumps(m, indent=2))
-    print(f"saved {save(env, agent, total, RUNS / f'{sid}.json', source='human' if args.human else 'sim', sid=sid)}")
+    print(f"saved {save(env, agent, total, sid, source='human' if args.human else 'sim', sid=sid)}")
     tracing.score_session(sid, m)
     if tracing.ON:
         print(f"trace {tracing.url(sid)}")

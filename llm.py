@@ -16,6 +16,7 @@ if ENV.exists():
         if sep and not key.startswith("#"):
             os.environ.setdefault(key.strip(), value.strip().strip("'\""))
 
+import meter  # noqa: E402
 import tracing  # noqa: E402  (after .env is loaded)
 
 MODEL = os.getenv("MODEL_ID", "qwen/qwen4-max")
@@ -78,6 +79,8 @@ def llm_json(system, user, schema, max_tokens=8000):
         for attempt in range(2):   # a reply that isn't the schema's JSON gets one more try
             response = _post(body)
             usage = response.get("usage") or {}
+            meter.add(writer_calls=1, writer_tokens_in=usage.get("prompt_tokens"), writer_tokens_out=usage.get("completion_tokens"),
+                      writer_cost=usage.get("cost"))
             if gen:
                 gen.update(model=response.get("model"),
                            usage_details={"input": usage.get("prompt_tokens", 0), "output": usage.get("completion_tokens", 0)},

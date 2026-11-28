@@ -3,7 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>lemmespiralforyou</title>
+<title>lemmespiralforyou ❤</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="description" content="have a thought that keeps you away from being present? lemme spiral for you.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="lemmespiralforyou ❤">
+<meta property="og:description" content="have a thought that keeps you away from being present? lemme spiral for you.">
+<meta property="og:image" content="{{BASE}}/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="lemmespiralforyou ❤">
+<meta name="twitter:description" content="have a thought that keeps you away from being present? lemme spiral for you.">
+<meta name="twitter:image" content="{{BASE}}/og.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;900&family=VT323&family=Share+Tech+Mono&display=swap" rel="stylesheet">
@@ -55,12 +69,20 @@ input, textarea { width: 100%; background: rgba(0, 0, 0, .25); color: var(--ink)
 body.clear input, body.clear textarea { background: rgba(255, 255, 255, .6); }
 input::placeholder, textarea::placeholder { color: var(--dim); }
 textarea { min-height: 120px; resize: vertical; }
-textarea.oneline { min-height: 0; resize: none; overflow: hidden; }   /* "Your background": one sentence */
+textarea.oneline { min-height: 96px; resize: none; overflow: hidden; }   /* "Your background": one sentence, room for
+                                                                        the hint's 2–3 lines on a phone; grows as typed */
 input:focus, textarea:focus { outline: none; border-color: var(--accent); }
 button { font: 14px 'Share Tech Mono', monospace; letter-spacing: 2px; background: transparent; color: var(--accent);
   border: 2px solid var(--accent); padding: 9px 16px; cursor: pointer; border-radius: 999px; touch-action: manipulation; }
 @media (hover: hover) { button:hover:not(:disabled) { background: var(--accent); color: var(--sky-top); } }
 button:disabled { opacity: .35; cursor: default; }
+.toggles details { border: 2px solid var(--line, var(--cloud)); border-radius: 14px; margin: 8px 0; background: var(--panel); }
+.toggles summary { cursor: pointer; padding: 10px 16px; font-size: 22px; list-style: none; }
+.toggles summary::-webkit-details-marker { display: none; }
+.toggles summary::before { content: "▸ "; color: var(--dim); }
+.toggles details[open] summary::before { content: "▾ "; }
+.toggles .tbody { padding: 0 16px 12px 36px; font-size: 20px; line-height: 1.2; }
+.toggles .tbody .src { color: var(--dim); font-size: 16px; margin-top: 6px; }
 .privacy { border: none; padding: 0; margin: 22px 0 0; min-width: 0; }
 .privacy legend { padding: 0; margin-bottom: 8px; }
 .privacy .opt { display: flex; gap: 12px; align-items: flex-start; margin: 0 0 8px; padding: 10px 14px; cursor: pointer;
@@ -156,7 +178,7 @@ span.chip { display: inline-block; font-size: 18px; padding: 1px 10px; vertical-
 .item { background: var(--cloud); color: var(--cloud-text); border-radius: 28px; padding: 30px 36px; margin: 26px 0 22px;
   min-height: 170px; display: flex; align-items: center; justify-content: center; text-align: center;
   font-size: clamp(25px, 4.6vw, 32px); line-height: 1.1; box-shadow: inset 0 -6px 0 var(--cloud-edge), 0 8px 22px rgba(0, 0, 0, .08); }
-.flag { margin: 20px 0 -8px; padding: 10px 14px; border: 2px solid #b7791f; border-radius: 14px; background: #fdf3e1; color: #5c3d07; font-size: 19px; line-height: 1.15; }
+.flag { margin: -6px 0 18px; padding: 10px 14px; border: 2px solid #b7791f; border-radius: 14px; background: #fdf3e1; color: #5c3d07; font-size: 19px; line-height: 1.15; }
 .item.long { font-size: clamp(21px, 3.6vw, 25px); text-align: left; min-height: 0; }
 .scale { display: grid; gap: 10px; grid-template-columns: 1fr; }
 .scale.likert { grid-template-columns: repeat(var(--n), minmax(0, 1fr)); }
@@ -199,7 +221,7 @@ h2[id] { scroll-margin-top: 16px; }
 <div class="flash"></div>
 <header>
   <div class="brand">lemmespiralforyou ❤︎</div>
-  <div class="stages"><span data-s="storm">spiral</span><span data-s="clearing">heal</span><span data-s="done">look back</span><span data-s="yours" data-your-turn>your turn</span></div>
+  <div class="stages" style="visibility: hidden"><span data-s="storm">spiral</span><span data-s="clearing">heal</span><span data-s="done">look back</span><span data-s="yours" data-your-turn>your turn</span></div>
 </header>
 <main>
   <section class="screen" id="start">
@@ -221,6 +243,11 @@ h2[id] { scroll-margin-top: 16px; }
     <div class="row"><button class="primary" id="begin">BEGIN</button><span class="dim" id="beginNote"></span></div>
   </section>
 
+  <section class="screen" id="gate">
+    <h1>This is an internal study</h1>
+    <p class="lead">To take part, you need a sign-in link from the research team. Please open the link you were sent.</p>
+  </section>
+
   <section class="screen" id="wait"><div class="wait"><span id="waitText"></span><span class="cursor">_</span></div></section>
 
   <section class="screen" id="deckScreen">
@@ -239,8 +266,8 @@ h2[id] { scroll-margin-top: 16px; }
     <h1 id="svTitle"></h1>
     <p class="lead" id="svLead"></p>
     <div class="progress"><span id="svCount"></span><div class="ticks" id="svSegs"></div></div>
-    <div class="flag" id="svFlag" hidden></div>
     <div class="item" id="svItem"></div>
+    <div class="flag" id="svFlag" hidden></div>
     <div class="scale" id="svOpts"></div>
     <div class="keys"><span id="svKeys"></span> <button class="ghost" id="svBack">← back</button></div>
   </section>
@@ -268,6 +295,19 @@ h2[id] { scroll-margin-top: 16px; }
     <div class="row"><button class="primary" id="noteGo"></button></div>
   </section>
 
+  <section class="screen" id="controlScreen">
+    <h1>Psychological content for your thought</h1>
+    <p class="lead">This system uses AI to find psychological content relevant to the thought you shared.</p>
+    <p class="dim">You shared</p><div class="quote" id="ctlThought"></div>
+    <h2>Rumination patterns</h2>
+    <p class="dim">Ways a mind can keep turning a thought over. Open any to read more.</p>
+    <div class="toggles" id="ctlRumination"></div>
+    <h2>Reappraisal strategies</h2>
+    <p class="dim">Ways to see a thought differently. Open any to read more.</p>
+    <div class="toggles" id="ctlReappraisal"></div>
+    <div class="row"><button class="primary" id="ctlNext" hidden>NEXT →</button><span class="dim" id="ctlWait">Take a moment to look through these.</span></div>
+  </section>
+
   <section class="screen" id="continueScreen">
     <h1>Keep healing?</h1>
     <p class="lead">You can see a few more ways to look at the thoughts that are still open, or stop here and look back at the session.</p>
@@ -285,8 +325,12 @@ let cfg, run, chipOrder, cards = [], at = 0, kept = new Set(), edits = {}, histo
 let skipping = false, sent = false, sv = null, seen = new Set(), noteKey = null, deckKey = null;   // skip to the next stage after this deck; this deck is sent; the questionnaire being asked; the step the deck on screen belongs to
 
 function show(id) {
+  // the stage names only once the arm is drawn (at BEGIN) and it is A: before that, everyone sees the
+  // same neutral start page, and B never sees them
+  document.querySelector(".stages").style.visibility = run?.arm === "A" ? "" : "hidden";
   document.querySelectorAll(".screen").forEach((s) => s.classList.toggle("on", s.id === id));
-  const survey = id === "surveyScreen" || (id === "noteScreen" && noteKey?.startsWith("survey-"));
+  const survey = id === "surveyScreen" || id === "controlScreen" || (id === "noteScreen" && noteKey?.startsWith("survey-"))
+    || (run?.arm === "B" && id === "chipScreen" && run.id);
   const stage = survey ? null : closing || run?.closed || id === "reflectScreen" ? (cfg?.your_turn ? "yours" : "done") : run?.stage;
   document.querySelectorAll(".stages span").forEach((s) => s.classList.toggle("on", s.dataset.s === stage));
   document.body.classList.toggle("clear", !survey && (run?.stage === "clearing" || run?.stage === "done"));   // the sky clears
@@ -319,6 +363,11 @@ function render() {
     if (sv?.when === due.when && sv?.id === due.instrument) return show("surveyScreen");
     if (due.first && !seen.has("survey-" + due.when)) return intro("survey-" + due.when, render);
     return startSurvey(due);
+  }
+  if (run.arm === "B") {                            // control: the content page, a feeling check, the post-survey
+    if (run.closed) return renderEnd();
+    if (run.busy) { $("waitText").textContent = "Finding content for your thought…"; show("wait"); return setTimeout(poll, 1000); }
+    return controlPage();
   }
   if (run.phase !== "done" && !seen.has(run.stage)) return intro(run.stage, render);   // a new stage: say what it is
   if (run.cards?.length) {                         // a deck, maybe still arriving
@@ -502,6 +551,7 @@ $("chipsDone").onclick = () => {
   const emotions = [...$("chips").querySelectorAll('[aria-pressed="true"]')].map((b) => b.textContent);
   if (closing) return close(emotions);             // after the last chapter
   if (!run) return;                                // BEGIN hasn't come back yet
+  if (run.arm === "B" && ctl?.done) return controlDone(emotions);   // control: after the content page
   run.feeling_due ? feel(emotions) : submit(emotions);   // the first one: how the thought feels
 };
 async function submit(emotions) {
@@ -535,6 +585,39 @@ function intro(key, next) {
   $("noteGo").textContent = button;
   $("noteGo").onclick = () => { seen.add(key); next(); };
   show("noteScreen");
+}
+
+// ------------------------------------------------------------ arm B: the content page
+let ctl = null;                                     // {start, opened, done}: time on the page and the toggles opened
+function controlPage() {
+  if (ctl?.done) return;
+  if (!ctl) {
+    ctl = {start: performance.now(), opened: [], done: false};
+    $("ctlThought").textContent = $("thought").value.trim();
+    for (const [box, items] of [["ctlRumination", cfg.control.rumination], ["ctlReappraisal", cfg.control.reappraisal]]) {
+      $(box).innerHTML = "";
+      for (const it of items) {
+        const d = document.createElement("details");
+        d.innerHTML = `<summary></summary><div class="tbody"><div class="t"></div>${it.example ? '<div class="ex"></div>' : ""}<div class="src"></div></div>`;
+        d.querySelector("summary").textContent = it.title;
+        d.querySelector(".t").textContent = it.text;
+        if (it.example) d.querySelector(".ex").textContent = `It can sound like: “${it.example}”`;
+        d.querySelector(".src").textContent = it.source;
+        d.addEventListener("toggle", () => { if (d.open) ctl.opened.push(it.id); });
+        $(box).appendChild(d);
+      }
+    }
+    $("ctlNext").hidden = true; $("ctlWait").hidden = false;
+    setTimeout(() => { $("ctlNext").hidden = false; $("ctlWait").hidden = true; }, 10000);   // next appears after 10 s
+  }
+  show("controlScreen");
+}
+$("ctlNext").onclick = () => { ctl.done = true; showChips(); };
+async function controlDone(emotions) {
+  try {
+    run = await api(`/api/sessions/${run.id}/control`, {emotions, seconds: Math.round((performance.now() - ctl.start) / 1000), opened: ctl.opened});
+    render();
+  } catch (e) { $("errText").textContent = e.message; show("err"); }
 }
 
 // ------------------------------------------------------------ the questionnaires (surveys.py), one item at a time
@@ -729,6 +812,11 @@ async function close(emotions) {
 // ------------------------------------------------------------ where you ended up
 function renderEnd() {
   const el = $("end");
+  if (run.arm === "B") {
+    el.innerHTML = `<h1>Thank you</h1><p class="lead">Thank you for participating in our internal user study.</p><div class="row"><button class="primary" id="again">START AGAIN</button></div>`;
+    $("again").onclick = () => location.reload();
+    return show("end");
+  }
   el.innerHTML = `<h1>Thank you</h1><p class="lead">Thank you for participating in our internal user study. Here is the whole look-back.</p>`;
   lookback(el, true);
   toc(el);
@@ -777,15 +865,21 @@ $("begin").onclick = () => { if (!missing().length) begin(); };
 // feeling and do the pre-survey; the feeling follows with /feeling.
 async function begin() {
   $("begin").disabled = true;
-  try { run = await api("/api/sessions", {persona: $("persona").value.trim(), thought: $("thought").value.trim(), privacy: privacy()}); showChips(); }
+  try { run = await api("/api/sessions", {persona: $("persona").value.trim(), thought: $("thought").value.trim(), privacy: privacy(), invite: INVITE}); showChips(); }
   catch (e) { $("errText").textContent = e.message; show("err"); }
 }
 async function feel(emotions) {
   try { run = await api(`/api/sessions/${run.id}/feeling`, {emotions}); render(); }
   catch (e) { $("errText").textContent = e.message; show("err"); }
 }
+const INVITE = (new URLSearchParams(location.search).get("invite") || "").trim();
 (async () => {
   cfg = await api("/api/config");
+  let valid = !!INVITE;                              // an internal study: no link, no session
+  if (valid) { try { await api(`/api/invite/${encodeURIComponent(INVITE)}`); } catch { valid = false; } }
+  if (!valid) {
+    return show("gate");
+  }
   chipOrder = Object.keys(cfg.words).sort((a, b) => a.localeCompare(b));   // alphabetical
   $("persona").placeholder = cfg.placeholder;
   $("persona").addEventListener("keydown", (e) => {   // one sentence: Enter moves on to what we may keep

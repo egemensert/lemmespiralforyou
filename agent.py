@@ -27,13 +27,12 @@ Reward: from the environment, which keeps how the person really feels (the agent
 Its score falling during the storm (seed + operate) and rising during reappraise.
 """
 
-import json
 import random
 import re
 import threading
+import time
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
-from pathlib import Path
 
 import actions as ac
 import emotions as em
@@ -46,7 +45,7 @@ ID_LOCK = threading.Lock()   # card ids are handed out from parallel calls
 OPERATE_STEPS = 0      # follow-up decks after the first spiral deck: off (the spiral goes straight to the clearing).
                        # When on, they continue until one comes back empty (no new thoughts left), up to this many.
 REAPPRAISE_STEPS = 4   # max reappraise steps
-MAX_SPIRALS = 3        # spirals worked on at once
+MAX_SPIRALS = None     # spirals carried into the clearing: None = every kept spiral card (the novelty filter trims repeats)
 
 SAFE = "Never mention self-harm, suicide, dying or hurting anyone. Never state a core belief " \
        "about the self (worthless, unlovable) outright. No commentary."
@@ -237,6 +236,10 @@ def fresh_block(hand):
 # no new thoughts left and the clearing begins.
 CANDIDATES = 3
 NOVELTY_MIN = {"seed": 0.35, "operate": 0.3, "reappraise": 0.35}
+# A draft must also read clearly and sound like everyday talk (Jev, predictors/card_quality.py). Set on
+# the flatmate session of 2026-11-27: at 0.6 / 0.6 the worst heal cards (legibility 0.32, 0.33) are
+# replaced or dropped, at a cost of about one spiral slot and two heal slots (docs/card_quality_log.md).
+QUALITY_MIN = {"legible": 0.6, "colloquial": 0.6}
 DRAFTS = (f"write {CANDIDATES} candidates and make them differ from one another: a different moment, image, "
           "detail or angle each, so the one this person hasn't seen yet can be picked. Each candidate is a complete "
           "card on its own and follows every rule above.")
@@ -381,9 +384,12 @@ class Agent:
         return {"now": em.top(self.belief), "next_worse": em.top(nxt, 3, tiers=(0,)),
                 "next_better": em.top(nxt, 3, tiers=(1, 2)), "valence": em.valence(self.belief)}
 
-    def context(self, scenarios=None):
-        """The writers' context; `scenarios` narrows the log they see (operate: only the kept ones)."""
-        return ac.context(self.belief, self.history, spiral=self.phase != "reappraise", persona=self.persona,
+    def context(self, scenarios=None, heal=None, extra=()):
+        """The writers' context; `scenarios` narrows the log they see (operate: only the kept ones).
+        `heal` forces the clearing's view (a heal job started during the spiral deck), and `extra`
+        adds thoughts kept in the current deck that observe() hasn't recorded yet."""
+        heal = self.phase == "reappraise" if heal is None else heal
+        return ac.context(self.belief, self.history + list(extra), spiral=not heal, persona=self.persona,
                           scenarios=self.scenarios if scenarios is None else scenarios)
 
     def kept_scenarios(self):
@@ -482,12 +488,12 @@ class Agent:
                 "storm_share": round(len(storm) / n, 2) if n else 0.0}
 
     def write_scenarios(self):
-        """The scenario log on disk, rewritten whenever it changes."""
+        """The scenario log (store.py: Supabase or runs/imagination/), rewritten whenever it changes.
+        self.file is the session id it is saved under."""
         if self.file:
-            Path(self.file).parent.mkdir(parents=True, exist_ok=True)
-            Path(self.file).write_text(json.dumps({"persona": self.persona, "thought": self.history[0]["text"] if self.history else None,
-                                                   "step": self.step, "coverage": self.coverage(),
-                                                   "scenarios": self.scenarios}, indent=2))
+            import store
+            store.save_scenarios(self.file, {"persona": self.persona, "thought": self.history[0]["text"] if self.history else None,
+                                             "step": self.step, "coverage": self.coverage(), "scenarios": self.scenarios})
 
     def log_scenarios(self, picked, dropped, edits):
         """A swipe right counts as a keep for every scenario the thought built on, a swipe left as a
@@ -526,12 +532,15 @@ class Agent:
         while the rest are still being written. The step returns once every card is in."""
         tool, allowed = self.action_space()
         self.deck, lock = {}, threading.Lock()
+        t0, first = time.time(), []
         self.draft = {"accepted": [], "lock": threading.Lock(), "rejected": []}   # the novelty filter's scratch state while this deck is written
 
         def ready(cards):
             cards = self.rewrite(cards)
             with lock:
                 self.deck.update({c["id"]: c for c in cards})
+            if cards and not first:
+                first.append(round(time.time() - t0, 1))
             if on_cards and cards:
                 on_cards([{"id": c["id"], "text": c["text"]} for c in cards])
             return cards
@@ -554,7 +563,8 @@ class Agent:
         self.write_scenarios()
         self.log.append({"step": self.step, "phase": self.phase, "tool": tool, "allowed": allowed,
                          "state": self.state(), "deck": deck, "scenario_use": use,
-                         "rejected": self.draft["rejected"]})
+                         "rejected": self.draft["rejected"],
+                         "seconds": round(time.time() - t0, 1), "first_card_seconds": first[0] if first else None})
         return {"deck": [{"id": t["id"], "text": t["text"]} for t in deck],
                 "card": None if self.stage() in self.anchors
                         else [em.WORDS_BY_STATE[s][0] for s in em.suggestions(self.belief)],
@@ -563,22 +573,26 @@ class Agent:
     def stage(self):
         return "clearing" if self.phase == "reappraise" else "storm"
 
-    def seen(self):
+    def seen(self, heal=None):
         """Every card shown so far in this stage's section, in earlier decks."""
-        section = {"reappraise"} if self.phase == "reappraise" else {"seed", "operate"}
+        heal = self.phase == "reappraise" if heal is None else heal
+        section = {"reappraise"} if heal else {"seed", "operate"}
         return [t["text"] for e in self.log if e["phase"] in section for t in e["deck"]]
 
-    def seen_block(self):
+    def seen_block(self, heal=None):
         """For the writers: what this section has already shown them, so drafts go elsewhere."""
-        seen = self.seen()
+        seen = self.seen(heal)
         return ("\n\nAlready shown to them in this part of the session (don't repeat these moments, images or "
                 "worries; find what they haven't seen yet):\n" + "\n".join(f"- {t}" for t in seen)) if seen else ""
 
     def pick(self, candidates, slot):
-        """The candidate least like what the person has already seen in this section, if it is new
-        enough (novelty ≥ NOVELTY_MIN[phase]); else None, and the slot is logged as rejected. Candidates
-        are scored in parallel against a snapshot of the deck; the winner is then re-checked against
-        any card accepted meanwhile by a parallel call, before it joins the deck."""
+        """The most novel candidate that is new enough (novelty ≥ NOVELTY_MIN[phase]) and reads well
+        (legibility and colloquialism ≥ QUALITY_MIN); else None, and the slot is logged as rejected.
+
+        Novelty is scored for every candidate, in parallel, against a snapshot of the deck. Quality is
+        scored only as needed: on the most novel candidate, then the next if that one fails, and so on.
+        The winner is re-checked for novelty against any card accepted meanwhile by a parallel call
+        before it joins the deck. A score Jev couldn't give counts as a pass."""
         candidates = [c for c in candidates if c.get("text", "").strip()]
         if not candidates:
             return None
@@ -586,34 +600,51 @@ class Agent:
         with draft["lock"]:
             snapshot = len(draft["accepted"])
             seen = self.seen() + draft["accepted"]
+        thought = self.history[0]["text"] if self.history else ""
+        kept = [h["text"] for h in self.history[1:]]
 
-        def novelty(text, against):
+        def safe(fn, *args):
             try:
-                return card_quality.novelty(text, against)
+                return fn(*args)
             except Exception as e:                       # Jev unreachable: don't block the deck
-                print(f"novelty: {e}")
+                print(f"{fn.__name__}: {e}")
                 return None
+        ok = lambda v, low: v is None or v >= low
+
         with ThreadPoolExecutor(len(candidates)) as pool:
-            scores = list(pool.map(carry(lambda c: novelty(c["text"], seen)), candidates))
-        ranked = sorted(zip(scores, range(len(candidates))), key=lambda x: (-(x[0] if x[0] is not None else 1), x[1]))
-        best_score, best = ranked[0]
-        while True:
+            novelty = list(pool.map(carry(lambda c: safe(card_quality.novelty, c["text"], seen)), candidates))
+        record = [{"text": c["text"], "novelty": None if n is None else round(n, 3)} for c, n in zip(candidates, novelty)]
+        order = sorted((i for i, n in enumerate(novelty) if ok(n, bar)),
+                       key=lambda i: (-(novelty[i] if novelty[i] is not None else 1), i))
+        best, why = None, "novelty"
+        for i in order:                                   # the most novel first; quality decides
+            with ThreadPoolExecutor(2) as pool:
+                leg = pool.submit(carry(safe), card_quality.legible, candidates[i]["text"], thought, self.persona, kept)
+                col = pool.submit(carry(safe), card_quality.colloquial, candidates[i]["text"])
+                quality = {"legible": leg.result(), "colloquial": col.result()}
+            record[i].update({k: None if v is None else round(v, 3) for k, v in quality.items()})
+            if all(ok(quality[k], low) for k, low in QUALITY_MIN.items()):
+                best = i
+                break
+            why = "quality"
+        best_score = novelty[best] if best is not None else None
+        while best is not None:
             with draft["lock"]:
                 newer = draft["accepted"][snapshot:]
                 if not newer or best_score is None or best_score < bar:
                     break
-            again = novelty(candidates[best]["text"], newer)   # a parallel call accepted cards meanwhile
+            again = safe(card_quality.novelty, candidates[best]["text"], newer)   # accepted meanwhile
             snapshot += len(newer)
             if again is not None:
                 best_score = min(best_score, again)
-        record = [{"text": c["text"], "novelty": None if s is None else round(s, 3)} for c, s in zip(candidates, scores)]
-        if best_score is not None and best_score < bar:
+        if best is None or (best_score is not None and best_score < bar):
             with draft["lock"]:
-                draft["rejected"].append({"slot": slot, "candidates": record})
+                draft["rejected"].append({"slot": slot, "candidates": record, "why": why if best is None else "novelty"})
             return None
         with draft["lock"]:
             draft["accepted"].append(candidates[best]["text"])
-        return {**candidates[best], "novelty": best_score, "candidates": record}
+        return {**candidates[best], "novelty": best_score, "legible": record[best].get("legible"),
+                "colloquial": record[best].get("colloquial"), "candidates": record}
 
     def new_id(self):
         with ID_LOCK:
@@ -693,32 +724,64 @@ Operators:
         with ThreadPoolExecutor(max(1, len(heads))) as pool:
             return [c for batch in pool.map(carry(one), heads) for c in batch]
 
-    def reappraise(self, ctx, eligible, ready):
-        """For each unresolved storm spiral: K reappraisals from the eligible ones, by pick weight."""
-        heads = [t for t in self.active() if not t["resolved"]]
+    def heal_drafts(self, head, eligible, extra=()):
+        """K strategies drawn by pick weight, and CANDIDATES drafts for each, answering the spiral
+        thought `head`: one call per strategy, in parallel (one call writing all K × CANDIDATES drafts
+        took ~50 s; this takes about as long as one small call). Returns (strategies, drafts)."""
+        names = ac.sample({n: self.weights["regulation"][n] for n in eligible}, ac.K)
+        user = f"{self.context(heal=True, extra=extra)}{self.seen_block(heal=True)}\n\nThe storm thought to answer: {head}"
 
-        def one(spiral):
-            names = ac.sample({n: self.weights["regulation"][n] for n in eligible}, ac.K)
-            listing = "\n".join(
-                f"- {n} ({r['mechanism']}, {r['change']}, {r['level']}): its idea, in therapy terms (say it plainly): \"{r['sounds_like']}\" "
-                f"Aim toward feeling {em.WORDS_BY_STATE[r['lands_on']][0]}."
-                for n, r in ((n, ac.REGULATION[n]) for n in names))
+        def one(n):
+            r = ac.REGULATION[n]
             out = llm_json(
                 f"""{HEAL_RULES}
 
-For each strategy, {DRAFTS} Tag every candidate with its strategy.
+For the strategy below, {DRAFTS} Tag every candidate with the strategy.
 
 {LIFT_RULE}
 
 {SAFE}
 
-Strategies:
-{listing}""",
-                f"{ctx()}{self.seen_block()}\n\nThe storm thought to answer: {spiral['head']['text']}",
-                tagged(self.scenario_ids(), {"strategy": {"type": "string", "enum": names}}, emotions=LIFT), max_tokens=6000)
+Strategy:
+- {n} ({r['mechanism']}, {r['change']}, {r['level']}): its idea, in therapy terms (say it plainly): "{r['sounds_like']}" Aim toward feeling {em.WORDS_BY_STATE[r['lands_on']][0]}.""",
+                user, tagged(self.scenario_ids(), {"strategy": {"type": "string", "enum": [n]}}, emotions=LIFT),
+                max_tokens=2500)
+            return out["thoughts"]
+        with ThreadPoolExecutor(len(names)) as pool:
+            drafts = [th for batch in pool.map(carry(one), names) for th in batch]
+        return names, drafts
+
+    # Heal jobs start while the spiral deck is still being swiped: each kept card's heal call runs as
+    # soon as it is kept, so when the deck is sent only the last ones (and the filters) are left to
+    # wait for. An undone keep cancels its job; a job whose card changed is not used.
+
+    def prefetch_heal(self, card_id, text, extra=()):
+        if not hasattr(self, "_heal_jobs"):
+            self._heal_jobs, self._heal_pool = {}, ThreadPoolExecutor(8)
+        job = self._heal_pool.submit(carry(self.heal_drafts), text, ac.eligible(self.belief), list(extra))
+        self._heal_jobs[card_id] = {"head": text, "job": job}
+
+    def cancel_heal(self, card_id):
+        getattr(self, "_heal_jobs", {}).pop(card_id, None)
+
+    def reappraise(self, ctx, eligible, ready):
+        """For each unresolved storm spiral: K reappraisals from the eligible ones, by pick weight. A
+        heal job started at swipe time is used if it answers the same text."""
+        heads = [t for t in self.active() if not t["resolved"]]
+        jobs, self._heal_jobs = getattr(self, "_heal_jobs", {}), {}
+
+        def one(spiral):
+            head, got = spiral["head"]["text"], None
+            pre = jobs.get(spiral["chain"])
+            if pre and pre["head"] == head:
+                try:
+                    got = pre["job"].result()
+                except Exception as e:                    # the early call failed: write it now
+                    print(f"heal job: {e}")
+            names, thoughts = got or self.heal_drafts(head, eligible)
             # A reappraisal that just repeats something they already thought is no reappraisal.
-            said = {norm(h["text"]) for h in self.history} | {norm(spiral["head"]["text"])}
-            fresh = [th for th in out["thoughts"] if norm(th["text"]) not in said]
+            said = {norm(h["text"]) for h in self.history} | {norm(head)}
+            fresh = [th for th in thoughts if norm(th["text"]) not in said]
             chosen = [self.pick([th for th in fresh if th["strategy"] == n][:CANDIDATES], n) for n in names]
             return ready([self.thought({"theory": None, "operator": None, "regulation": th.pop("strategy"), **th},
                                        chain=spiral["chain"]) for th in chosen if th])
@@ -796,7 +859,8 @@ pattern it follows:
         return {"id": tid, "text": th["text"].strip(), "scenarios": self.cited(th.get("scenarios", [])), "fresh": th.get("fresh", []), "image": th.get("image", ""),
                 **feeling(th["emotions"]), "theory": th["theory"],
                 "operator": th.get("operator"), "regulation": th["regulation"], "chain": chain or tid,
-                "novelty": th.get("novelty"), "candidates": th.get("candidates", [])}
+                "novelty": th.get("novelty"), "legible": th.get("legible"), "colloquial": th.get("colloquial"),
+                "candidates": th.get("candidates", [])}
 
     # ------------------------------------------------------------ observing
 
@@ -835,13 +899,13 @@ pattern it follows:
         return reward
 
     def focus(self):
-        """After the seed deck, choose the spirals to follow (at most MAX_SPIRALS): the ones whose
-        feeling the belief rates most likely right now, then the most recent. The others stay in
-        the look-back's storms but aren't carried into operate or the clearing."""
+        """After the seed deck, choose the spirals to follow: all of them, or with MAX_SPIRALS set, that
+        many, the ones whose feeling the belief rates most likely right now, then the most recent.
+        The others stay in the look-back's storms but aren't carried into operate or the clearing."""
         rank = sorted(range(len(self.spirals)), key=lambda i: (
             -self.belief[em.WORDS[self.spirals[i]["head"]["emotion"]]], -i))
         for n, i in enumerate(rank):
-            self.spirals[i]["active"] = n < MAX_SPIRALS
+            self.spirals[i]["active"] = MAX_SPIRALS is None or n < MAX_SPIRALS
 
     def to_clearing(self):
         """The storm is over: the clearing works on its spirals (or, if none, on the first thought)."""
