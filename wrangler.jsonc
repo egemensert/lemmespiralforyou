@@ -1,0 +1,26 @@
+// Cloudflare: a Worker that sends every request to ONE container running server.py.
+// One instance on purpose: live sessions (and their background model calls) are kept in memory.
+//   npx wrangler deploy        build the image (Docker must be running), push it, update the Worker
+// Secrets: npx wrangler secret put NAME (see README, "Deploying"). Storage is Supabase (store.py).
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "lemmespiralforyou",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-11-13",
+  "observability": { "enabled": true },
+  // not secret: passed into the container's environment (worker/index.ts). Claude writes the cards,
+  // Qwen on OpenRouter writes any call Claude refuses or fails (llm.py).
+  "vars": { "MODEL_ID": "claude-opus-5-5", "WRITER_EFFORT": "low", "FALLBACK_MODEL": "qwen/qwen4-max" },
+  "containers": [
+    {
+      "class_name": "App",
+      "image": "./Dockerfile",
+      "max_instances": 1,
+      "instance_type": "basic"           // 1/4 vCPU, 1 GiB: the server uses ~100 MB
+    }
+  ],
+  "durable_objects": {
+    "bindings": [{ "name": "APP", "class_name": "App" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["App"] }]
+}

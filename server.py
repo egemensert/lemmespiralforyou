@@ -23,6 +23,7 @@ to the next stage.
 """
 
 import os
+import html
 import random
 import re
 import threading
@@ -231,9 +232,18 @@ class Close(BaseModel):
 
 @app.api_route("/", methods=["GET", "HEAD"])
 def index(request: Request):
-    """The page, with its link-preview tags pointing at this server's own address."""
-    base = str(request.base_url).rstrip("/")
-    return HTMLResponse((HERE / "static" / "index.html").read_text().replace("{{BASE}}", base))
+    """The page, with its link-preview tags pointing at this server's public address: behind the
+    Cloudflare Worker that is the x-forwarded-host / -proto it sets, else the address asked for."""
+    host = request.headers.get("x-forwarded-host")
+    base = (f"{request.headers.get('x-forwarded-proto', 'https')}://{host}" if host
+            else str(request.base_url).rstrip("/"))
+    return HTMLResponse((HERE / "static" / "index.html").read_text().replace("{{BASE}}", html.escape(base)))
+
+
+@app.get("/health", include_in_schema=False)
+def health():
+    """For the container platform: the server is up (no database or model call)."""
+    return {"ok": True}
 
 
 ICONS = {"favicon.svg": "image/svg+xml", "favicon.png": "image/png", "apple-touch-icon.png": "image/png",
@@ -284,6 +294,10 @@ def config():
     """What the page needs to draw chips: each word's emotion state, and each state's family and
     valence (for colour)."""
     return {"placeholder": PERSONA_HINT,
+            # where what they write goes, for the consent text on the start page
+            "writer": (f"AI models (Claude by Anthropic, with {llm.FALLBACK.split('/')[0].title()} "
+                       f"via OpenRouter as a backup)") if llm.CLAUDE else
+                      f"an AI model ({llm.MODEL.split('/')[0].title()}, via OpenRouter)",
             "your_turn": YOUR_TURN,                       # the "Your turn" chapter after the look-back (off by default)
             "surveys": sv.INSTRUMENTS,                   # the questionnaires, asked before and after
             "control": {                                 # arm B's content page: the patterns the agent works with
@@ -635,7 +649,11 @@ def mechanics_of(d):
         pairs = [(x[k], x["shown"]) for x in decks if x.get(k) is not None and x["shown"]]
         return round(sum(v * n for v, n in pairs) / sum(n for _, n in pairs), 3) if pairs else None
     has_usage = bool(usage)
+    # calls per model (writer and Jev), recorded from 2026-11-28; refusals/fallbacks: Claude → Qwen
+    models = {k.removeprefix("model:"): v for k, v in usage.items() if k.startswith("model:")}
     return {**mech, "spiral": stage({"seed", "operate"}), "heal": stage({"reappraise"}),
+            "models": models or None, "writer_refusals": usage.get("writer_refusals", 0) if has_usage else None,
+            "writer_fallbacks": usage.get("writer_fallbacks", 0) if has_usage else None,
             **{k: weighted(k) for k in ("legible", "colloquial", "novelty")},
             "cost": round(usage.get("writer_cost", 0) + usage.get("jev_cost", 0), 4) if has_usage else None,
             "tokens": sum(usage.get(k, 0) for k in ("writer_tokens_in", "writer_tokens_out", "jev_tokens_in", "jev_tokens_out")) if has_usage else None,
@@ -661,6 +679,7 @@ def overview(name, d):
             "slots": mech["spiral"]["shown"] + mech["heal"]["shown"] + mech["spiral"]["filtered"] + mech["heal"]["filtered"],
             "legible": mech["legible"], "colloquial": mech["colloquial"], "novelty": mech["novelty"],
             "cost": mech["cost"], "tokens": mech["tokens"], "first_card_seconds": mech["first_card_seconds"],
+            "models": mech["models"], "writer_fallbacks": mech["writer_fallbacks"], "writer_refusals": mech["writer_refusals"],
             "imagine_seconds": mech.get("imagine_seconds"), "session_seconds": mech.get("session_seconds")}
 
 

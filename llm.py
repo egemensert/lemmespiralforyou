@@ -34,6 +34,17 @@ PROVIDER = ({"zdr": True, "data_collection": "deny", "require_parameters": True,
 # Reasoning tokens count against max_tokens here (unlike Claude's effort), so they get their own room.
 REASONING_ROOM = int(os.getenv("REASONING_ROOM", "4000"))
 
+# Claude as the writer: MODEL_ID=claude-opus-5-5 (or claude-sonnet-5-5) sends the calls to the Anthropic
+# API (ANTHROPIC_API_KEY) with structured JSON output. A call Claude refuses (its guardrails can decline
+# a spiral about someone's dark thought) or that fails is written by the fallback model on OpenRouter
+# instead, so a person never waits on an empty card; both are counted (meter: writer_refusals,
+# writer_fallbacks). Opus 5.5 always thinks; WRITER_EFFORT (default low) sets how much.
+CLAUDE = MODEL.startswith("claude-")
+FALLBACK = os.getenv("FALLBACK_MODEL", "qwen/qwen4-max")
+WRITER_EFFORT = os.getenv("WRITER_EFFORT", "low")   # not CLAUDE_EFFORT: Claude Code sets that one in its shells
+# $ per million tokens: input, output, cache read, 5-minute cache write (1.25x input).
+PRICES = {"claude-opus-5-5": (4.0, 20.0, 0.20, 5.0), "claude-sonnet-5-5": (2.0, 10.0, 0.10, 2.5)}
+
 
 class AuthError(Exception):
     pass
@@ -64,9 +75,71 @@ def prose(text):
 
 
 def llm_json(system, user, schema, max_tokens=8000):
+    """One writer call: JSON matching `schema`. Claude first if MODEL_ID is a Claude model (falling
+    back to FALLBACK on a refusal or an error), else OpenRouter."""
     system = prose(system)
+    if CLAUDE:
+        try:
+            return _claude_json(system, user, schema, max_tokens)
+        except Exception as e:                               # refusal, bad JSON, API error: Qwen writes it
+            meter.add(writer_fallbacks=1, writer_refusals=int(isinstance(e, Refused)))
+            print(f"writer: {MODEL} → {FALLBACK} ({type(e).__name__}: {str(e)[:160]})")
+            return _openrouter_json(system, user, schema, max_tokens, FALLBACK)
+    return _openrouter_json(system, user, schema, max_tokens, MODEL)
+
+
+_client = None
+
+
+def _anthropic():
+    global _client
+    if _client is None:
+        import anthropic
+        _client = anthropic.Anthropic(max_retries=3, timeout=300)    # ANTHROPIC_API_KEY from the environment
+    return _client
+
+
+def _claude_json(system, user, schema, max_tokens):
+    """The call on the Anthropic API. The system prompt is cached (the same rules go to every tool of
+    a deck); thinking is on (Opus 5.5 can't turn it off), so it gets the same extra room as Qwen's
+    reasoning."""
+    with tracing.generation("llm", model=MODEL, input={"system": system, "user": user},
+                            model_parameters={"effort": WRITER_EFFORT, "max_tokens": max_tokens}) as gen:
+        r = _anthropic().messages.create(
+            model=MODEL, max_tokens=max_tokens + REASONING_ROOM,
+            system=[{"type": "text", "text": system, "cache_control": {"type": "ephemeral"}}],
+            messages=[{"role": "user", "content": user}],
+            output_config={"effort": WRITER_EFFORT, "format": {"type": "json_schema", "schema": schema}})
+        u = r.usage
+        read, wrote = u.cache_read_input_tokens or 0, u.cache_creation_input_tokens or 0
+        p_in, p_out, p_read, p_write = PRICES.get(MODEL, (0, 0, 0, 0))
+        cost = (u.input_tokens * p_in + u.output_tokens * p_out + read * p_read + wrote * p_write) / 1e6
+        meter.add(writer_calls=1, writer_tokens_in=u.input_tokens + read + wrote, writer_tokens_out=u.output_tokens,
+                  writer_cost=round(cost, 6), writer_cache_read=read)
+        if gen:
+            gen.update(usage_details={"input": u.input_tokens + read + wrote, "output": u.output_tokens},
+                       cost_details={"total": cost}, metadata={"stop_reason": r.stop_reason, "cache_read": read})
+        if r.stop_reason == "refusal":
+            d = getattr(r, "stop_details", None)
+            if gen:
+                gen.update(level="WARNING", status_message="refused")
+            raise Refused(f"{getattr(d, 'category', None)}: {getattr(d, 'explanation', None)}")
+        text = next((b.text for b in r.content if b.type == "text"), "")
+        try:
+            out = json.loads(text)
+        except json.JSONDecodeError:
+            out = None
+        if out is None or not fits(out, schema):
+            raise RuntimeError(f"{MODEL} sent no JSON matching the schema (stop_reason={r.stop_reason}): {text[:200]!r}")
+        meter.add(**{f"model:{MODEL}": 1})                  # which model wrote it (admin panel)
+        if gen:
+            gen.update(output=out)
+        return out
+
+
+def _openrouter_json(system, user, schema, max_tokens, model):
     body = {
-        "model": MODEL,
+        "model": model,
         "max_tokens": max_tokens + REASONING_ROOM,
         "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
         "reasoning": {"effort": EFFORT},
@@ -74,7 +147,7 @@ def llm_json(system, user, schema, max_tokens=8000):
                             "json_schema": {"name": "out", "strict": True, "schema": schema}},
         "provider": PROVIDER,
     }
-    with tracing.generation("llm", model=MODEL, input={"system": system, "user": user},
+    with tracing.generation("llm", model=model, input={"system": system, "user": user},
                             model_parameters={"effort": EFFORT, "max_tokens": max_tokens}) as gen:
         for attempt in range(2):   # a reply that isn't the schema's JSON gets one more try
             response = _post(body)
@@ -105,6 +178,7 @@ def llm_json(system, user, schema, max_tokens=8000):
                    f"{choice.get('finish_reason')}): {(message.get('content') or '')[:200]!r}")
         else:
             raise RuntimeError(bad)
+        meter.add(**{f"model:{model}": 1})
         if gen:
             gen.update(output=out)
         return out

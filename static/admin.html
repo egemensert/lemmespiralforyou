@@ -97,6 +97,10 @@ const esc = (t) => String(t ?? "").replace(/[&<>"]/g, (c) => ({"&": "&amp;", "<"
 const num = (x, d = 2) => (x == null ? "–" : (+x).toFixed(d).replace(/\.?0+$/, "") || "0");
 const signed = (x, d = 2) => (x == null ? "–" : (x > 0 ? "+" : "") + num(x, d));
 const tone = (x, good = 1) => (x == null || x === 0 ? "" : x * good > 0 ? "up" : "down");
+// model ids → short names: "claude-opus-5-5" → "claude-opus-5-5", "qwen/qwen4-max" → "qwen4-max"
+const short = (m) => m.split("/").pop();
+const isJev = (m) => m.startsWith("typesafe/");
+const modelList = (models) => Object.entries(models || {}).sort((a, b) => b[1] - a[1]);
 const mean = (xs) => { xs = xs.filter((x) => x != null); return xs.length ? {m: xs.reduce((a, b) => a + b, 0) / xs.length, n: xs.length} : null; };
 
 async function get(path) {
@@ -139,6 +143,16 @@ function draw() {
     + tile("Tokens per session", tok ? `${Math.round(tok.m / 1000)}k` : "–", tok ? `mean, n=${tok.n}` : "recorded from now on")
     + tile("First card", first ? `${first.m.toFixed(0)} s` : "–", first ? `after the spiral deck starts, mean, n=${first.n}` : "recorded from now on")
     + tile("Session length", len ? `${(len.m / 60).toFixed(1)} min` : "–", len ? `mean, n=${len.n}` : "recorded from now on");
+  // which models did the work, summed over the shown sessions (recorded from 28 Nov)
+  const calls = {};
+  shown.forEach((s) => modelList(s.models).forEach(([m, n]) => (calls[m] = (calls[m] || 0) + n)));
+  const writers = modelList(calls).filter(([m]) => !isJev(m)), jevs = modelList(calls).filter(([m]) => isJev(m));
+  const fell = sum("writer_fallbacks"), refused = sum("writer_refusals");
+  $("mech").innerHTML +=
+    tile("Writer models", writers.length ? writers.map(([m]) => short(m)).join(" + ") : "–",
+         writers.length ? writers.map(([m, n]) => `${short(m)}: ${n} calls`).join(" · ") + ` · ${fell} fell back (${refused} refused)` : "recorded from 28 Nov")
+    + tile("Predictor model", jevs.length ? jevs.map(([m]) => short(m)).join(" + ") : "–",
+           jevs.length ? jevs.map(([m, n]) => `${short(m)}: ${n} calls`).join(" · ") : "recorded from 28 Nov");
   $("list").innerHTML = shown.length ? "" : `<p class="note">No sessions from invite links yet.</p>`;
   for (const s of shown) {
     const el = document.createElement("details");
@@ -148,7 +162,7 @@ function draw() {
     el.innerHTML = `<summary>
       <div class="top"><span class="badge">${s.arm === "B" ? "B · control" : "A · treatment"}</span><span class="badge ${esc(s.privacy || "unknown")}">${esc(s.privacy || "no consent recorded")}</span><span class="k">${esc((s.saved_at || s.file).replace("T", " "))}</span>${s.source && s.source !== "web" ? `<span class="k">${esc(s.source)}</span>` : ""}${s.invite ? `<span class="k">invite ${esc(s.invite)}${(invites.find((v) => v.code === s.invite) || {}).label ? " · " + esc(invites.find((v) => v.code === s.invite).label) : ""}</span>` : ""}</div>
       <div class="thought">${esc(s.thought)}</div>
-      <div class="pills">${pill("decentering", eq, tone(s.decentering_delta))}${pill("Δv", signed(s.delta_valence), tone(s.delta_valence))}${pill("Δa", signed(s.delta_arousal), tone(s.delta_arousal, -1))}${pill("reflection", num(s.reflection))}${pill("rumination", num(s.rumination))}${s.spiral_shown ? pill("kept", `${s.spiral_kept ?? "–"}/${s.spiral_shown} · ${s.heal_kept ?? "–"}/${s.heal_shown}`) : ""}${s.cost != null ? pill("cost", `$${s.cost.toFixed(3)}`) : ""}</div>
+      <div class="pills">${pill("decentering", eq, tone(s.decentering_delta))}${pill("Δv", signed(s.delta_valence), tone(s.delta_valence))}${pill("Δa", signed(s.delta_arousal), tone(s.delta_arousal, -1))}${pill("reflection", num(s.reflection))}${pill("rumination", num(s.rumination))}${s.spiral_shown ? pill("kept", `${s.spiral_kept ?? "–"}/${s.spiral_shown} · ${s.heal_kept ?? "–"}/${s.heal_shown}`) : ""}${s.cost != null ? pill("cost", `$${s.cost.toFixed(3)}`) : ""}${modelList(s.models).filter(([m]) => !isJev(m)).length ? pill("writer", modelList(s.models).filter(([m]) => !isJev(m)).map(([m]) => short(m)).join(" + ")) : ""}</div>
     </summary><div class="body"><p class="note">Loading…</p></div>`;
     el.addEventListener("toggle", () => el.open && !el.dataset.loaded && breakdown(el, s));
     $("list").appendChild(el);
@@ -221,6 +235,8 @@ async function breakdown(el, s) {
         <td class="n">${x.filtered_novelty} / ${x.filtered_quality}</td><td class="n">${num(x.legible)}</td><td class="n">${num(x.colloquial)}</td><td class="n">${num(x.novelty)}</td>
         <td class="n">${x.first_card_seconds != null ? x.first_card_seconds + " s" : "–"}</td><td class="n">${x.seconds != null ? x.seconds + " s" : "–"}</td></tr>`).join("")}</table></div>`;
     h += `<dl class="meta">
+      <dt>models</dt><dd>${modelList(mv.models).length ? modelList(mv.models).map(([m, n]) => `${esc(m)}: ${n} calls`).join(" · ")
+        + (mv.writer_fallbacks ? ` · ${mv.writer_fallbacks} writer calls fell back to Qwen (${mv.writer_refusals} refused by Claude)` : "") : "not recorded for this run"}</dd>
       <dt>writer model</dt><dd>${u.writer_calls != null ? `${u.writer_calls} calls · ${Math.round(((u.writer_tokens_in || 0) + (u.writer_tokens_out || 0)) / 1000)}k tokens (${Math.round((u.writer_tokens_in || 0) / 1000)}k in, ${Math.round((u.writer_tokens_out || 0) / 1000)}k out) · $${(u.writer_cost || 0).toFixed(3)}` : "not recorded for this run"}</dd>
       <dt>Jev</dt><dd>${u.jev_calls != null || u.jev_cached != null ? `${u.jev_calls || 0} calls (+${u.jev_cached || 0} cached) · $${(u.jev_cost || 0).toFixed(3)}` : "not recorded for this run"}</dd>
       <dt>timing</dt><dd>${mv.imagine_seconds != null ? `imagination ${mv.imagine_seconds} s · ` : ""}${mv.session_seconds != null ? `session ${(mv.session_seconds / 60).toFixed(1)} min` : "not recorded for this run"}</dd>

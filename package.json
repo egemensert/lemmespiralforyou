@@ -1,0 +1,16 @@
+{
+  "name": "lemmespiralforyou-cloudflare",
+  "private": true,
+  "description": "Cloudflare Worker + Container for the study server (see wrangler.jsonc)",
+  "scripts": {
+    "deploy": "wrangler deploy",
+    "logs": "wrangler tail"
+  },
+  "dependencies": {
+    "@cloudflare/containers": "0.3.7"
+  },
+  "devDependencies": {
+    "wrangler": "4.161.0",
+    "@cloudflare/workers-types": "5.20261112.1"
+  }
+}

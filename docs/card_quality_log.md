@@ -238,3 +238,34 @@ The admin panel shows only sessions started from an invite link (a checkbox brin
 ones). Each invite row has "delete N" / "restore N": a soft delete that stamps the link's saved
 sessions with `deleted` (the rows stay in Supabase) and leaves them out of every tile, the A vs B
 table and the list. `store.py pull` copies the stamp too, so offline scripts can skip those runs.
+
+## 2026-11-27 · deployed on Cloudflare Containers
+
+Live at https://lemmespiralforyou.goofball.workers.dev (first deployed at the egemensert subdomain, renamed the same day). A Worker (`worker/index.ts`) routes every
+request to one container (`Dockerfile`, basic: 1/4 vCPU, 1 GiB; `max_instances: 1`, since live
+sessions are in memory), which sleeps after 2 h without requests. Secrets are Worker secrets passed
+into the container's environment; storage is the same Supabase database as the local server. New
+ADMIN_TOKEN for both. Checked live: invite gate, start page, icons, link previews (og:image on the
+public address), admin panel reading all sessions from Supabase. Redeploy: `npx wrangler deploy`
+(Docker running); it restarts the container, so not while someone is mid-session.
+
+## 2026-11-27 · Claude Opus 5.5 writes the cards (Qwen fallback)
+
+`llm.py`: with `MODEL_ID=claude-opus-5-5` the writer calls go to the Anthropic API (structured JSON
+output, effort low via `WRITER_EFFORT`, cached system prompt); a refusal or error falls back to
+`qwen/qwen4-max` for that call, counted as `writer_refusals` / `writer_fallbacks`. Every call also
+counts per model (`model:<id>` in the session's usage), shown in the admin panel.
+
+Replay (`experiments/claude_writer_test.py`): 3 real thoughts from full-disclosure sessions and one
+synthetic ("I'm a failure and I'll never be good enough for anyone."); imagination, spiral deck,
+first three kept, heal deck.
+- effort high (by accident: Claude Code sets CLAUDE_EFFORT in its shells, hence WRITER_EFFORT):
+  163 calls, 0 refused; $0.87–1.16 per session; 73–94 s.
+- effort low: 162 calls, 0 refused, 0 errors; **$0.45–0.53 per session** (≈140k in / 10k out);
+  76–82 s. Spiral decks were short: **5–7 of 16 cards**; the novelty filter dropped 9–11 slots per
+  deck (Qwen, same filter: ~12 of 16 shown). Heal decks were full (8–9 cards, 0–1 dropped).
+  Opus stays very close to the thought's own words, so its candidates repeat the same moment.
+
+Deployed: Opus is the live writer (start page: "AI models (Claude by Anthropic, with Qwen via
+OpenRouter as a backup)"); first live deck: 9 spiral cards. Worker `POST /__restart?token=…` restarts
+the container so changed vars/secrets apply (a rollout keeps the old environment).

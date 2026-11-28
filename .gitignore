@@ -8,3 +8,7 @@ data/nrc_vad/
 .gstack/
 data/card_quality.jsonl
 data/prompt_opt/
+node_modules/
+.wrangler/
+.dev.vars
+data/claude_writer_test/

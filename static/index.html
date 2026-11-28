@@ -238,7 +238,7 @@ h2[id] { scroll-margin-top: 16px; }
       <label class="opt"><input type="radio" name="privacy" value="limited"><span><b>Limited</b> Your background sentence, your thought and your survey answers. No cards, no logs.</span></label>
       <label class="opt"><input type="radio" name="privacy" value="none"><span><b>Don't share</b> Nothing is kept once the session ends.</span></label>
       <div class="hint">Your background is only the one sentence you write above. We never ask for your name or email, and we don't link that sentence to you.</div>
-      <div class="hint">Whatever you choose, what you write is sent to an AI model (Qwen, via OpenRouter) so it can write the cards.</div>
+      <div class="hint">Whatever you choose, what you write is sent to <span id="writerNote">an AI model</span> so it can write the cards.</div>
     </fieldset>
     <div class="row"><button class="primary" id="begin">BEGIN</button><span class="dim" id="beginNote"></span></div>
   </section>
@@ -882,6 +882,7 @@ const INVITE = (new URLSearchParams(location.search).get("invite") || "").trim()
   }
   chipOrder = Object.keys(cfg.words).sort((a, b) => a.localeCompare(b));   // alphabetical
   $("persona").placeholder = cfg.placeholder;
+  if (cfg.writer) $("writerNote").textContent = cfg.writer;   // which model(s) the cards are written by
   $("persona").addEventListener("keydown", (e) => {   // one sentence: Enter moves on to what we may keep
     if (e.key === "Enter") { e.preventDefault(); (document.querySelector('input[name="privacy"]:checked') || document.querySelector('input[name="privacy"]')).focus(); }
   });

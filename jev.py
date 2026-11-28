@@ -65,7 +65,8 @@ def decide(state, questions, cache=True):
     with tracing.generation("jev", model=MODEL, input=state, metadata={"questions": list(questions)}) as gen:
         answers = _call(body, key, cache)
         u = answers.get("usage", {})
-        meter.add(jev_calls=1, jev_tokens_in=u.get("input_tokens"), jev_tokens_out=u.get("output_tokens"), jev_cost=u.get("cost"))
+        meter.add(jev_calls=1, jev_tokens_in=u.get("input_tokens"), jev_tokens_out=u.get("output_tokens"), jev_cost=u.get("cost"),
+                  **{f"model:{MODEL}": 1})
         if gen:
             gen.update(output=answers["answers"], model=answers.get("model"),
                        usage_details={"input": answers["usage"]["input_tokens"], "output": answers["usage"]["output_tokens"]},
