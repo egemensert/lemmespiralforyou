@@ -5,3 +5,6 @@ runs/
 .jev_cache.jsonl
 data/predictors/
 data/nrc_vad/
+.gstack/
+data/card_quality.jsonl
+data/prompt_opt/

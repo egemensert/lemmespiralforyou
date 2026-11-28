@@ -3,7 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>lemmespiralforyou</title>
+<title>lemmespiralforyou ❤</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="description" content="have a thought that keeps you away from being present? lemme spiral for you.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="lemmespiralforyou ❤">
+<meta property="og:description" content="have a thought that keeps you away from being present? lemme spiral for you.">
+<meta property="og:image" content="{{BASE}}/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="lemmespiralforyou ❤">
+<meta name="twitter:description" content="have a thought that keeps you away from being present? lemme spiral for you.">
+<meta name="twitter:image" content="{{BASE}}/og.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;900&family=VT323&family=Share+Tech+Mono&display=swap" rel="stylesheet">
@@ -19,18 +33,26 @@ body.clear {
   --picked: #ff9f1c; --ink: #26242e; --dim: #4f5b72; --accent: #d26a00; --panel: rgba(255, 255, 255, .7);
   --keep: #1f7a46; --drop: #c0392b;
 }
+/* the questionnaires: plain and neutral, so neither sky colours the answers */
+body.survey {
+  --sky-top: #ecebe8; --sky-bottom: #e4e3df; --cloud: #ffffff; --cloud-edge: #dddbd6; --cloud-text: #1f1f22;
+  --picked: #1f1f22; --ink: #1f1f22; --dim: #5d5d63; --accent: #1f1f22; --panel: rgba(255, 255, 255, .8);
+  --line: #b9b7b0;
+}
 * { box-sizing: border-box; }
-html { background: #07070c; }
+html { background: #07070c; overflow-x: hidden; }
 html:has(body.clear) { background: #f7d9c4; }
-body { margin: 0; min-height: 100vh; color: var(--ink); font: 21px/1.15 'VT323', 'Courier New', monospace;
+html:has(body.survey) { background: #ecebe8; }
+body { margin: 0; min-height: 100vh; overflow-x: hidden; -webkit-tap-highlight-color: transparent; color: var(--ink); font: 21px/1.15 'VT323', 'Courier New', monospace;
   background: linear-gradient(to bottom, var(--sky-top), var(--sky-bottom)) fixed; transition: color 1.2s; }
 .flash { position: fixed; inset: 0; pointer-events: none; z-index: 0; background: #b9b3ff; opacity: 0; }
-body:not(.clear) .flash { animation: lightning 11s infinite; }
+body:not(.clear):not(.survey) .flash { animation: lightning 11s infinite; }
 @keyframes lightning { 0%, 92%, 100% { opacity: 0; } 93% { opacity: .10; } 94% { opacity: 0; } 95.5% { opacity: .06; } 96.5% { opacity: 0; } }
 header, main { position: relative; z-index: 1; }
 header { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap;
   max-width: 820px; width: 100%; margin: 0 auto; padding: 18px 16px 0; }
 .brand { font: 900 22px 'Orbitron', sans-serif; color: var(--accent); text-shadow: 0 0 12px rgba(255, 176, 0, .35); }
+body.survey .brand { text-shadow: none; }
 .stages { display: flex; gap: 14px; font: 13px 'Share Tech Mono', monospace; letter-spacing: 2px; text-transform: uppercase; color: var(--dim); }
 .stages span.on { color: var(--accent); }
 main { max-width: 820px; width: 100%; margin: 0 auto; padding: 8px 16px 56px; }
@@ -47,14 +69,31 @@ input, textarea { width: 100%; background: rgba(0, 0, 0, .25); color: var(--ink)
 body.clear input, body.clear textarea { background: rgba(255, 255, 255, .6); }
 input::placeholder, textarea::placeholder { color: var(--dim); }
 textarea { min-height: 120px; resize: vertical; }
+textarea.oneline { min-height: 96px; resize: none; overflow: hidden; }   /* "Your background": one sentence, room for
+                                                                        the hint's 2–3 lines on a phone; grows as typed */
 input:focus, textarea:focus { outline: none; border-color: var(--accent); }
 button { font: 14px 'Share Tech Mono', monospace; letter-spacing: 2px; background: transparent; color: var(--accent);
-  border: 2px solid var(--accent); padding: 9px 16px; cursor: pointer; border-radius: 999px; }
-button:hover:not(:disabled) { background: var(--accent); color: var(--sky-top); }
+  border: 2px solid var(--accent); padding: 9px 16px; cursor: pointer; border-radius: 999px; touch-action: manipulation; }
+@media (hover: hover) { button:hover:not(:disabled) { background: var(--accent); color: var(--sky-top); } }
 button:disabled { opacity: .35; cursor: default; }
+.toggles details { border: 2px solid var(--line, var(--cloud)); border-radius: 14px; margin: 8px 0; background: var(--panel); }
+.toggles summary { cursor: pointer; padding: 10px 16px; font-size: 22px; list-style: none; }
+.toggles summary::-webkit-details-marker { display: none; }
+.toggles summary::before { content: "▸ "; color: var(--dim); }
+.toggles details[open] summary::before { content: "▾ "; }
+.toggles .tbody { padding: 0 16px 12px 36px; font-size: 20px; line-height: 1.2; }
+.toggles .tbody .src { color: var(--dim); font-size: 16px; margin-top: 6px; }
+.privacy { border: none; padding: 0; margin: 22px 0 0; min-width: 0; }
+.privacy legend { padding: 0; margin-bottom: 8px; }
+.privacy .opt { display: flex; gap: 12px; align-items: flex-start; margin: 0 0 8px; padding: 10px 14px; cursor: pointer;
+  border: 2px solid var(--cloud); border-radius: 18px; font: 20px/1.15 'VT323', monospace; letter-spacing: 0; text-transform: none; color: var(--ink); }
+.privacy .opt:has(input:checked) { border-color: var(--accent); }
+.privacy .opt b { color: var(--accent); font-weight: normal; margin-right: 6px; }
+.privacy input { width: 18px; height: 18px; flex: none; margin: 1px 0 0; padding: 0; border: none; background: none; accent-color: var(--accent); }
+.privacy .hint { margin-top: 4px; }
 .row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-top: 22px; }
 .ghost { border: none; color: var(--dim); padding: 4px 8px; font-size: 12px; }
-.ghost:hover:not(:disabled) { background: none; color: var(--accent); }
+@media (hover: hover) { .ghost:hover:not(:disabled) { background: none; color: var(--accent); } }
 
 /* waiting */
 .wait { text-align: center; padding: 22vh 0; color: var(--dim); font-size: 24px; }
@@ -66,24 +105,25 @@ button:disabled { opacity: .35; cursor: default; }
 .ticks { flex: 1; display: flex; gap: 4px; }
 .ticks i { flex: 1; height: 6px; border-radius: 3px; background: var(--cloud); opacity: .55; }
 .ticks i.done { background: var(--dim); opacity: .6; }
+.ticks i.pending { opacity: .2; }
 .ticks i.kept { background: var(--picked); opacity: 1; }
 .ticks i.here { opacity: 1; outline: 2px solid var(--accent); outline-offset: 1px; }
-.deck { position: relative; height: clamp(300px, 46vh, 360px); margin: 62px 0 34px; }
-.card { position: absolute; inset: 0; background: var(--cloud); color: var(--cloud-text); border-radius: 64px;
+.deck { position: relative; height: clamp(300px, 46vh, 360px); margin: 28px 0 34px; }
+.card { position: absolute; inset: 0; background: var(--cloud); color: var(--cloud-text); border-radius: 28px;
   padding: 34px 40px 20px; display: flex; flex-direction: column; isolation: isolate;
   box-shadow: inset 0 -10px 0 var(--cloud-edge), 0 14px 34px rgba(0, 0, 0, .38);
   transform-origin: 50% 140%; touch-action: none; user-select: none; transition: background-color 1.2s; }
 body.clear .card { box-shadow: inset 0 -10px 0 var(--cloud-edge), 0 14px 30px rgba(70, 90, 130, .2); }
-.card::before, .card::after { content: ''; position: absolute; z-index: -1; background: var(--cloud); border-radius: 50%; transition: background-color 1.2s; }
-.card::before { width: 84px; height: 84px; top: -32px; left: 18%; }
-.card::after { width: 116px; height: 116px; top: -46px; right: 16%; }
 .card.under { transform: translateY(12px) scale(.96); opacity: .55; }
 .card.under2 { transform: translateY(24px) scale(.92); opacity: .3; }
 .card.under > *, .card.under2 > * { visibility: hidden; }
+.card.waiting { align-items: center; justify-content: center; text-align: center; opacity: .6; }
+.card.waiting .text { font-size: 20px; animation: breathe 1.6s ease-in-out infinite; }
+@keyframes breathe { 50% { opacity: .35; } }
 .card.fly { transition: transform .35s ease-in, opacity .35s ease-in; }
 .card.back { transition: transform .25s cubic-bezier(.2, .9, .3, 1.3); }
 .card .text { flex: 1; display: flex; align-items: center; justify-content: center; text-align: center;
-  font-size: clamp(27px, 5vw, 36px); line-height: 1.05; overflow: auto; cursor: text; }
+  font-size: clamp(27px, 5vw, 36px); line-height: 1.05; overflow: auto; cursor: text; touch-action: none; }
 .card textarea { flex: 1; min-height: 0; text-align: center; font-size: clamp(25px, 4.6vw, 32px); line-height: 1.05;
   background: rgba(0, 0, 0, .18); color: var(--cloud-text); border-color: var(--accent); }
 body.clear .card textarea { background: rgba(255, 255, 255, .7); }
@@ -96,14 +136,16 @@ body.clear .card textarea { background: rgba(255, 255, 255, .7); }
 .choices { display: flex; justify-content: center; gap: 14px; }
 .choices button { min-width: 170px; }
 .choices .drop { color: var(--drop); border-color: var(--drop); }
-.choices .drop:hover { background: var(--drop); color: var(--sky-top); }
+@media (hover: hover) { .choices .drop:hover:not(:disabled) { background: var(--drop); color: var(--sky-top); } }
 .keys { text-align: center; font-size: 17px; color: var(--dim); margin-top: 14px; }
+.touch { display: none; }
+@media (pointer: coarse) { .touch { display: inline; } .fine { display: none; } }
 
 /* chips: hollow pills; picked ones glow like a picked cloud */
 .chips { display: flex; flex-wrap: wrap; gap: 10px; margin: 22px 0; }
 .chip { font: 20px 'VT323', monospace; letter-spacing: 0; padding: 4px 14px; border-radius: 999px;
   color: var(--ink); background: transparent; border: 2px solid var(--cloud); }
-button.chip:hover:not(:disabled) { background: transparent; color: var(--ink); border-color: var(--dim); }
+@media (hover: hover) { button.chip:hover:not(:disabled) { background: transparent; color: var(--ink); border-color: var(--dim); } }
 button.chip[aria-pressed="true"], button.chip[aria-pressed="true"]:hover { border-color: var(--picked); color: var(--ink); box-shadow: 0 0 14px var(--picked); }
 span.chip { display: inline-block; font-size: 18px; padding: 1px 10px; vertical-align: 1px; }
 
@@ -112,15 +154,16 @@ span.chip { display: inline-block; font-size: 18px; padding: 1px 10px; vertical-
 .path { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .arrow { opacity: .6; }
 .group { margin: 14px 0; } .group ul { margin: 6px 0 0; padding-left: 22px; } .group li { margin: 3px 0; }
-.thread { border-radius: 24px; overflow: hidden; margin: 18px 0; }
-.thread .half { padding: 16px 22px; }
-.thread .half.storm { background: linear-gradient(to bottom, #07070c, #24202e); color: #e8e2f0; --cloud: #3a3644; }
-.thread .half.clearing { background: linear-gradient(to bottom, #7fb4e6, #f7d9c4); color: #26242e; --cloud: #8f8a80; }
-.thread .k { font: 11px 'Share Tech Mono', monospace; letter-spacing: 2px; text-transform: uppercase; opacity: .7; margin-top: 12px; }
-.thread .k:first-child { margin-top: 0; }
-.thread .t { font-size: 23px; line-height: 1.1; }
-.thread .step { margin: 6px 0 0 14px; opacity: .75; }
-.thread .chip { color: inherit; }
+.arc { margin: 18px 0; }
+.arc .half { padding: 16px 22px; }
+.arc .half:first-child { border-radius: 24px 24px 0 0; } .arc .half:last-child { border-radius: 0 0 24px 24px; }
+.arc .half.storm { background: linear-gradient(to bottom, #07070c, #24202e); color: #e8e2f0; --cloud: #3a3644; }
+.arc .half.clearing { background: linear-gradient(to bottom, #7fb4e6, #f7d9c4); color: #26242e; --cloud: #8f8a80; }
+.arc .k { font: 11px 'Share Tech Mono', monospace; letter-spacing: 2px; text-transform: uppercase; color: color-mix(in srgb, currentColor 70%, transparent); margin-top: 12px; }
+.arc .k:first-child { margin-top: 0; }
+.arc .t { font-size: 23px; line-height: 1.1; }
+.arc .step { margin: 6px 0 0 14px; color: color-mix(in srgb, currentColor 75%, transparent); }
+.arc .chip { color: inherit; }
 .dim { color: var(--dim); font-size: 18px; }
 .error { color: #ff5c7a; margin: 24px 0; font-size: 22px; }
 .storm-box { border-radius: 24px; padding: 16px 22px; margin: 18px 0; background: linear-gradient(to bottom, #07070c, #24202e); color: #e8e2f0; --cloud: #3a3644; }
@@ -130,25 +173,79 @@ span.chip { display: inline-block; font-size: 18px; padding: 1px 10px; vertical-
 .stat { border: 2px solid var(--cloud); border-radius: 18px; padding: 10px 14px; }
 .stat b { display: block; font: 900 22px 'Orbitron', sans-serif; color: var(--accent); }
 .stat span { font-size: 17px; color: var(--dim); }
-@media (max-width: 520px) { .choices button { min-width: 0; flex: 1; } .card { border-radius: 40px; padding: 28px 22px 16px; } }
+
+/* the questionnaires: one item at a time, on a card */
+.item { background: var(--cloud); color: var(--cloud-text); border-radius: 28px; padding: 30px 36px; margin: 26px 0 22px;
+  min-height: 170px; display: flex; align-items: center; justify-content: center; text-align: center;
+  font-size: clamp(25px, 4.6vw, 32px); line-height: 1.1; box-shadow: inset 0 -6px 0 var(--cloud-edge), 0 8px 22px rgba(0, 0, 0, .08); }
+.flag { margin: -6px 0 18px; padding: 10px 14px; border: 2px solid #b7791f; border-radius: 14px; background: #fdf3e1; color: #5c3d07; font-size: 19px; line-height: 1.15; }
+.item.long { font-size: clamp(21px, 3.6vw, 25px); text-align: left; min-height: 0; }
+.scale { display: grid; gap: 10px; grid-template-columns: 1fr; }
+.scale.likert { grid-template-columns: repeat(var(--n), minmax(0, 1fr)); }
+.scale button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 10px 4px;
+  border-radius: 18px; color: var(--ink); border-color: var(--line, var(--cloud)); background: var(--panel); letter-spacing: 1px; }
+.scale button b { font: 900 20px 'Orbitron', sans-serif; }
+.scale button span { font-size: 12px; }
+.scale.list button { flex-direction: row; justify-content: flex-start; text-align: left; padding: 11px 18px; }
+.scale.list button span { font: 21px/1.1 'VT323', monospace; letter-spacing: 0; }
+@media (hover: hover) { .scale button:hover:not(:disabled) { background: var(--panel); color: var(--ink); border-color: var(--ink); } }
+.scale button[aria-pressed="true"], .scale button[aria-pressed="true"]:hover { background: var(--ink); color: var(--sky-top); border-color: var(--ink); }
+.skip { color: var(--accent); }
+.toc { border: 2px solid var(--cloud); border-radius: 18px; padding: 12px 18px; margin: 22px 0 6px; }
+.toc ol { margin: 6px 0 0; padding-left: 24px; } .toc li { margin: 3px 0; }
+.toc a { color: var(--ink); text-decoration: none; border-bottom: 1px dotted var(--dim); } .toc a:hover { color: var(--accent); }
+.toc .k { font: 11px 'Share Tech Mono', monospace; letter-spacing: 2px; text-transform: uppercase; color: var(--dim); }
+h2[id] { scroll-margin-top: 16px; }
+.tip { position: relative; cursor: help; border-bottom: 1px dotted currentColor; outline: none; }
+.tipbox { display: none; position: absolute; left: 0; top: calc(100% + 6px); z-index: 10; width: max-content; max-width: min(340px, 78vw);
+  background: #1b1924; color: #e8e2f0; border: 1px solid #ffb000; border-radius: 12px; padding: 10px 12px;
+  font: 18px/1.15 'VT323', monospace; letter-spacing: 0; text-transform: none; box-shadow: 0 8px 22px rgba(0, 0, 0, .4); }
+.tipbox span { display: block; } .tipbox span + span { margin-top: 5px; } .tipbox span:first-child { color: #ffb000; font-size: 15px; }
+.tip:hover .tipbox, .tip:focus .tipbox { display: block; }
+.note-text { font-size: 23px; line-height: 1.2; margin: 0 0 8px; } .note-text + .note-text { margin-top: 12px; }
+@media (max-width: 600px) {   /* phones: ratings stack, one row per answer, easy to tap */
+  .scale.likert { grid-template-columns: 1fr; gap: 8px; }
+  .scale.likert button { flex-direction: row; justify-content: flex-start; gap: 14px; padding: 9px 18px; }
+  .scale.likert button b { font-size: 17px; min-width: 18px; }
+  .scale.likert button span { font: 21px/1.1 'VT323', monospace; letter-spacing: 0; }
+  .scale.list { gap: 8px; }
+}
+@media (max-width: 520px) {
+  .choices button { min-width: 0; flex: 1; } .item { border-radius: 24px; padding: 22px 22px; margin: 16px 0 16px; min-height: 120px; }
+  .card { border-radius: 24px; padding: 28px 22px 16px; } .deck { margin: 20px 0 26px; }
+  .ghost { padding: 10px 8px; } h1 { margin-top: 20px; }
+}
 </style>
 </head>
 <body>
 <div class="flash"></div>
 <header>
   <div class="brand">lemmespiralforyou ❤︎</div>
-  <div class="stages"><span data-s="storm">storm</span><span data-s="clearing">clearing</span><span data-s="done">look back</span><span data-s="yours">your turn</span></div>
+  <div class="stages" style="visibility: hidden"><span data-s="storm">spiral</span><span data-s="clearing">heal</span><span data-s="done">look back</span><span data-s="yours" data-your-turn>your turn</span></div>
 </header>
 <main>
   <section class="screen" id="start">
     <h1>What's on your mind?</h1>
-    <p class="lead">The agent spirals with you, one thought at a time, so you can see how you spiral. Then it helps you find a way through.</p>
-    <label for="persona">Who are you?</label>
-    <div class="hint">One sentence: role, age, relationship status, gender, where you study or work.</div>
-    <input id="persona" autocomplete="off">
+    <p class="lead">Please briefly share the thought that keeps you from being present, and your background.</p>
     <label for="thought">The thought</label>
-    <textarea id="thought" placeholder="I said something awkward in class today and I can't let it go"></textarea>
-    <div class="row"><button class="primary" id="begin">BEGIN</button></div>
+    <textarea id="thought" placeholder="What is the main thing that keeps you away from being present?"></textarea>
+    <label for="persona">Your background</label>
+    <div class="hint">One sentence: role, age, relationship status, gender, where you study or work.</div>
+    <textarea id="persona" class="oneline" rows="1" autocomplete="off"></textarea>
+    <fieldset class="privacy" id="privacy">
+      <legend class="label">What may we keep?</legend>
+      <label class="opt"><input type="radio" name="privacy" value="full"><span><b>Full</b> Your background sentence, your thought, your survey answers, the cards you kept and the session's logs.</span></label>
+      <label class="opt"><input type="radio" name="privacy" value="limited"><span><b>Limited</b> Your background sentence, your thought and your survey answers. No cards, no logs.</span></label>
+      <label class="opt"><input type="radio" name="privacy" value="none"><span><b>Don't share</b> Nothing is kept once the session ends.</span></label>
+      <div class="hint">Your background is only the one sentence you write above. We never ask for your name or email, and we don't link that sentence to you.</div>
+      <div class="hint">Whatever you choose, what you write is sent to an AI model (Qwen, via OpenRouter) so it can write the cards.</div>
+    </fieldset>
+    <div class="row"><button class="primary" id="begin">BEGIN</button><span class="dim" id="beginNote"></span></div>
+  </section>
+
+  <section class="screen" id="gate">
+    <h1>This is an internal study</h1>
+    <p class="lead">To take part, you need a sign-in link from the research team. Please open the link you were sent.</p>
   </section>
 
   <section class="screen" id="wait"><div class="wait"><span id="waitText"></span><span class="cursor">_</span></div></section>
@@ -162,12 +259,22 @@ span.chip { display: inline-block; font-size: 18px; padding: 1px 10px; vertical-
       <button class="drop" id="dropBtn"></button>
       <button class="keep" id="keepBtn"></button>
     </div>
-    <div class="keys">← / → decide · click the text to edit · Z undo <button class="ghost" id="undoBtn">undo</button> <button class="ghost" id="stopBtn">end session</button></div>
+    <div class="keys"><span class="fine">← / → decide · click the text to edit · Z undo</span><span class="touch">swipe right to keep, left to drop · tap the text to edit</span> <button class="ghost" id="undoBtn">undo</button> <button class="ghost" id="stopBtn">end session</button> <button class="ghost skip" id="skipBtn"></button></div>
+  </section>
+
+  <section class="screen" id="surveyScreen">
+    <h1 id="svTitle"></h1>
+    <p class="lead" id="svLead"></p>
+    <div class="progress"><span id="svCount"></span><div class="ticks" id="svSegs"></div></div>
+    <div class="item" id="svItem"></div>
+    <div class="flag" id="svFlag" hidden></div>
+    <div class="scale" id="svOpts"></div>
+    <div class="keys"><span id="svKeys"></span> <button class="ghost" id="svBack">← back</button></div>
   </section>
 
   <section class="screen" id="reflectScreen">
     <h1>Your turn</h1>
-    <p class="lead">These are the storms you kept, grouped by feeling. For each one, write another way to see it, in your own words. There's no right answer, and you can skip any.</p>
+    <p class="lead">These are the spiraling thoughts you kept, grouped by feeling. For each one, write another way to see it, in your own words. There's no right answer, and you can skip any.</p>
     <div class="progress"><span id="rCount"></span><div class="ticks" id="rSegs"></div></div>
     <div class="storm-box" id="rGroup"></div>
     <label for="reply">Another way to see it</label>
@@ -182,6 +289,31 @@ span.chip { display: inline-block; font-size: 18px; padding: 1px 10px; vertical-
     <div class="row"><button class="primary" id="chipsDone">CONTINUE</button></div>
   </section>
 
+  <section class="screen" id="noteScreen">
+    <h1 id="noteTitle"></h1>
+    <div id="noteBody"></div>
+    <div class="row"><button class="primary" id="noteGo"></button></div>
+  </section>
+
+  <section class="screen" id="controlScreen">
+    <h1>Psychological content for your thought</h1>
+    <p class="lead">This system uses AI to find psychological content relevant to the thought you shared.</p>
+    <p class="dim">You shared</p><div class="quote" id="ctlThought"></div>
+    <h2>Rumination patterns</h2>
+    <p class="dim">Ways a mind can keep turning a thought over. Open any to read more.</p>
+    <div class="toggles" id="ctlRumination"></div>
+    <h2>Reappraisal strategies</h2>
+    <p class="dim">Ways to see a thought differently. Open any to read more.</p>
+    <div class="toggles" id="ctlReappraisal"></div>
+    <div class="row"><button class="primary" id="ctlNext" hidden>NEXT →</button><span class="dim" id="ctlWait">Take a moment to look through these.</span></div>
+  </section>
+
+  <section class="screen" id="continueScreen">
+    <h1>Keep healing?</h1>
+    <p class="lead">You can see a few more ways to look at the thoughts that are still open, or stop here and look back at the session.</p>
+    <div class="row"><button class="ghost" id="stopHealing">END SESSION</button><button class="primary" id="keepHealing">KEEP HEALING</button></div>
+  </section>
+
   <section class="screen" id="done"></section>
   <section class="screen" id="end"></section>
   <section class="screen" id="err"><div class="error" id="errText"></div><button id="restart">Start over</button></section>
@@ -190,13 +322,22 @@ span.chip { display: inline-block; font-size: 18px; padding: 1px 10px; vertical-
 <script>
 const $ = (id) => document.getElementById(id);
 let cfg, run, chipOrder, cards = [], at = 0, kept = new Set(), edits = {}, history = [], editing = false, closing = false;
+let skipping = false, sent = false, sv = null, seen = new Set(), noteKey = null, deckKey = null;   // skip to the next stage after this deck; this deck is sent; the questionnaire being asked; the step the deck on screen belongs to
 
 function show(id) {
+  // the stage names only once the arm is drawn (at BEGIN) and it is A: before that, everyone sees the
+  // same neutral start page, and B never sees them
+  document.querySelector(".stages").style.visibility = run?.arm === "A" ? "" : "hidden";
   document.querySelectorAll(".screen").forEach((s) => s.classList.toggle("on", s.id === id));
-  const stage = closing || run?.closed || id === "reflectScreen" ? "yours" : run?.stage;
+  const survey = id === "surveyScreen" || id === "controlScreen" || (id === "noteScreen" && noteKey?.startsWith("survey-"))
+    || (run?.arm === "B" && id === "chipScreen" && run.id);
+  const stage = survey ? null : closing || run?.closed || id === "reflectScreen" ? (cfg?.your_turn ? "yours" : "done") : run?.stage;
   document.querySelectorAll(".stages span").forEach((s) => s.classList.toggle("on", s.dataset.s === stage));
-  document.body.classList.toggle("clear", run?.stage === "clearing" || run?.stage === "done");   // the sky clears
+  document.body.classList.toggle("clear", !survey && (run?.stage === "clearing" || run?.stage === "done"));   // the sky clears
+  document.body.classList.toggle("survey", survey);   // the questionnaires have their own plain look, so no sky steers the answers
 }
+const TOUCH = matchMedia("(pointer: coarse)").matches;
+const touchy = (t) => (TOUCH ? t.replaceAll("Click", "Tap").replaceAll("click", "tap") : t);   // a phone taps
 function chip(word, tag = "span") {
   const el = document.createElement(tag);
   el.className = "chip";
@@ -217,73 +358,138 @@ async function poll() {
 }
 function render() {
   if (run.error) { $("errText").textContent = run.error; return show("err"); }
+  const due = run.survey_due;                       // the pre-survey (while the first deck is written), the post-survey (at the end)
+  if (due) {
+    if (sv?.when === due.when && sv?.id === due.instrument) return show("surveyScreen");
+    if (due.first && !seen.has("survey-" + due.when)) return intro("survey-" + due.when, render);
+    return startSurvey(due);
+  }
+  if (run.arm === "B") {                            // control: the content page, a feeling check, the post-survey
+    if (run.closed) return renderEnd();
+    if (run.busy) { $("waitText").textContent = "Finding content for your thought…"; show("wait"); return setTimeout(poll, 1000); }
+    return controlPage();
+  }
+  if (run.phase !== "done" && !seen.has(run.stage)) return intro(run.stage, render);   // a new stage: say what it is
+  if (run.cards?.length) {                         // a deck, maybe still arriving
+    const key = `${run.step}:${run.phase}`;
+    if (key === deckKey) mergeCards(); else { deckKey = key; startDeck(); }
+    if (run.more) setTimeout(poll, 1000);
+    return;
+  }
   if (run.busy) { $("waitText").textContent = run.busy; show("wait"); return setTimeout(poll, 1000); }
+  if (run.ask_continue) return show("continueScreen");   // after a clearing deck: the person decides
   if (run.phase === "done") return run.closed ? renderEnd() : renderDone();
-  startDeck();
+}
+async function keepHealing(go) {
+  try { run = await api(`/api/sessions/${run.id}/continue`, {go}); render(); }
+  catch (e) { $("errText").textContent = e.message; show("err"); }
 }
 
 // ------------------------------------------------------------ deck
 const COPY = {
   seed: ["Is this your thinking?", "Each card is a way your mind might keep going. Keep the ones that sound like you; drop the rest. Click a card's text to put it in your own words."],
-  operate: ["Following your threads", "These pick up where your kept thoughts left off."],
-  reappraise: ["Another way to see it", "Keep the ones that land, even a little. Click the text to make one ring true."],
+  operate: ["Following your spirals", "These pick up where your kept thoughts left off."],
+  reappraise: ["Another way to see it", "Keep the ones that land, drop the rest. Click a card's text to edit."],
 };
 function startDeck() {
-  cards = run.cards; at = 0; kept = new Set(); edits = {}; history = []; editing = false;
+  cards = [...run.cards]; at = 0; kept = new Set(); edits = {}; history = []; editing = false; skipping = false; sent = false;
   const [title, lead] = COPY[run.phase];
-  $("deckTitle").textContent = title; $("deckLead").textContent = lead;
+  $("deckTitle").textContent = title; $("deckLead").textContent = touchy(lead);
   const clearing = run.phase === "reappraise";
   $("dropBtn").textContent = clearing ? "✕ DOESN'T LAND" : "✕ NOT MINE";
   $("keepBtn").textContent = clearing ? "✓ LANDS" : "✓ THAT'S ME";
+  $("skipBtn").textContent = clearing ? "skip to look back →" : "skip to heal →";
   show("deckScreen");
   drawDeck();
+}
+// Cards arrive while the person swipes: new ones go to the back of the deck, and the card in
+// hand (maybe mid-drag or mid-edit) isn't redrawn unless they were waiting for one.
+function mergeCards() {
+  const have = new Set(cards.map((c) => c.id)), waiting = at >= cards.length;
+  cards.push(...run.cards.filter((c) => !have.has(c.id)));
+  if (!$("deckScreen").classList.contains("on")) { show("deckScreen"); return drawDeck(); }   // back from a check-in
+  if ((waiting || skipping) && !editing) drawDeck(); else drawCounts();
+}
+// The deck's size is known before its cards are written, so the pills and the stack are drawn at
+// full size from the start; cards fill their slots as they arrive.
+function total() { return run.more ? Math.max(run.total || 0, cards.length) : cards.length; }
+function drawCounts() {
+  const n = total();
+  $("count").textContent = `${Math.min(at + 1, n)}/${n}`;
+  $("segs").innerHTML = Array.from({length: n}, (_, i) => {
+    const c = cards[i];
+    return `<i class="${!c ? "pending" : i < at ? (kept.has(c.id) ? "kept" : "done") : i === at ? "here" : ""}"></i>`;
+  }).join("");
+  $("kept").textContent = `${kept.size} kept`;
+  $("undoBtn").disabled = !history.length;
 }
 function drawDeck() {
   const deck = $("deck");
   deck.innerHTML = "";
-  $("count").textContent = `${Math.min(at + 1, cards.length)}/${cards.length}`;
-  $("segs").innerHTML = cards.map((c, i) => `<i class="${i < at ? (kept.has(c.id) ? "kept" : "done") : i === at ? "here" : ""}"></i>`).join("");
-  $("kept").textContent = `${kept.size} kept`;
-  $("undoBtn").disabled = !history.length;
-  if (at >= cards.length) return afterDeck();
-  for (let k = Math.min(at + 2, cards.length - 1); k >= at; k--) {
+  drawCounts();
+  if ((at >= cards.length || skipping) && !run.more) return afterDeck();
+  if (skipping) {                                  // skipped while cards are still coming: send once they're in
+    deck.innerHTML = `<div class="card waiting"><div class="text">Wrapping up this round…</div></div>`;
+    return;
+  }
+  const n = total();
+  for (let k = Math.min(at + 2, n - 1); k >= at; k--) {
     const c = cards[k], el = document.createElement("div");
     el.className = "card" + (k === at + 1 ? " under" : k === at + 2 ? " under2" : "");
+    if (!c) {                                      // a slot whose card is still being written
+      if (k === at) { el.classList.add("waiting"); el.innerHTML = `<div class="text">Next thought is forming…</div>`; }
+      deck.appendChild(el);
+      continue;
+    }
     el.innerHTML = `<span class="stamp keep">${run.phase === "reappraise" ? "lands" : "mine"}</span><span class="stamp drop">drop</span>
-      <div class="text"></div><div class="foot"><span>${edits[c.id] ? '<span class="tag">edited</span>' : ""}</span><span>click text to edit</span></div>`;
+      <div class="text"></div><div class="foot"><span>${edits[c.id] ? '<span class="tag">edited</span>' : ""}</span><span><span class="fine">click text to edit</span><span class="touch">tap text to edit</span></span></div>`;
     el.querySelector(".text").textContent = edits[c.id] ?? c.text;
-    if (k === at) hinge(el);
+    if (k === at) {
+      hinge(el);
+      if (shownId !== c.id) { shownId = c.id; shownAt = performance.now(); }
+    }
     deck.appendChild(el);
   }
 }
 function hinge(el) {
-  let x0 = null, dx = 0, onText = false;
+  let x0 = null, t0 = 0, dx = 0, moved = 0, onText = false, tap = false;
   el.addEventListener("pointerdown", (e) => {
-    if (editing || e.target.closest("button, textarea")) return;
-    x0 = e.clientX; dx = 0; onText = !!e.target.closest(".text");
+    if (editing || e.target.closest("button, textarea") || (e.pointerType === "mouse" && e.button !== 0)) return;
+    x0 = e.clientX; t0 = performance.now(); dx = 0; moved = 0; onText = !!e.target.closest(".text");
     el.setPointerCapture(e.pointerId); el.classList.remove("back");
   });
   el.addEventListener("pointermove", (e) => {
     if (x0 === null) return;
     dx = e.clientX - x0;
+    moved = Math.max(moved, Math.abs(dx));
     el.style.transform = `translateX(${dx}px) rotate(${dx / 18}deg)`;
     el.querySelector(".keep").style.opacity = dx > 40 ? 1 : 0;
     el.querySelector(".drop").style.opacity = dx < -40 ? 1 : 0;
   });
-  const release = () => {
+  const release = (e) => {
     if (x0 === null) return;
     x0 = null;
-    if (Math.abs(dx) > 110) return decide(dx > 0);
+    const far = Math.abs(dx) > Math.min(110, el.offsetWidth * .28);
+    const flick = Math.abs(dx) > 45 && performance.now() - t0 < 260;   // a quick flick on a phone
+    if (e.type === "pointerup" && (far || flick)) return decide(dx > 0);
     el.classList.add("back"); el.style.transform = "";
     el.querySelectorAll(".stamp").forEach((s) => (s.style.opacity = 0));
-    if (Math.abs(dx) < 5 && onText) startEdit(el);   // a click, not a drag: edit the text
+    tap = e.type === "pointerup" && moved < 8 && onText;   // a tap, not a drag: edit (on the click, so a phone opens its keyboard)
   };
   el.addEventListener("pointerup", release);
   el.addEventListener("pointercancel", release);
+  el.addEventListener("click", () => { if (tap) { tap = false; startEdit(el); } });
+}
+let shownId = null, shownAt = 0;                    // the card on top, and since when
+function report(body) {                           // every swipe and undo, as it happens (for the logs)
+  fetch(`/api/sessions/${run.id}/swipe`, {method: "POST", headers: {"Content-Type": "application/json"},
+    body: JSON.stringify(body)}).catch(() => {});
 }
 function decide(keep) {
   if (editing || at >= cards.length) return;
   const el = $("deck").lastElementChild, id = cards[at].id;
+  report({card: id, keep, edited: keep ? (edits[id] ?? null) : null, index: at,
+          ms: shownId === id ? Math.round(performance.now() - shownAt) : null});
   el.classList.add("fly");
   el.querySelector(keep ? ".keep" : ".drop").style.opacity = 1;
   el.style.transform = `translateX(${keep ? 130 : -130}vw) rotate(${keep ? 24 : -24}deg)`;
@@ -294,7 +500,9 @@ function decide(keep) {
 }
 function undo() {
   if (editing || !history.length) return;
-  kept.delete(history.pop().id);
+  const last = history.pop();
+  kept.delete(last.id);
+  report({card: last.id, undo: true, keep: last.keep, index: at - 1});
   at--;
   drawDeck();
 }
@@ -329,7 +537,7 @@ function showChips() {
   $("chipTitle").textContent = closing ? "And how are you feeling now?" : "How are you feeling right now?";
   const box = $("chips");
   box.innerHTML = "";
-  for (const w of chipOrder) {                     // the same shuffled order all session
+  for (const w of chipOrder) {                     // the same order all session
     const b = chip(w, "button");
     b.setAttribute("aria-pressed", "false");
     b.onclick = () => { b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") === "true" ? "false" : "true"); label(); };
@@ -342,82 +550,237 @@ function showChips() {
 $("chipsDone").onclick = () => {
   const emotions = [...$("chips").querySelectorAll('[aria-pressed="true"]')].map((b) => b.textContent);
   if (closing) return close(emotions);             // after the last chapter
-  run ? submit(emotions) : begin(emotions);        // before the session: how the thought feels
+  if (!run) return;                                // BEGIN hasn't come back yet
+  if (run.arm === "B" && ctl?.done) return controlDone(emotions);   // control: after the content page
+  run.feeling_due ? feel(emotions) : submit(emotions);   // the first one: how the thought feels
 };
 async function submit(emotions) {
+  if (sent) return;
+  sent = true;
   const picked = [...kept];
+  const dropped = history.filter((h) => !h.keep).map((h) => h.id);
   const ed = Object.fromEntries(Object.entries(edits).filter(([id]) => kept.has(id)));
-  try { run = await api(`/api/sessions/${run.id}/step`, {picked, edits: ed, emotions}); render(); }
+  try { run = await api(`/api/sessions/${run.id}/step`, {picked, dropped, edits: ed, emotions, skip: skipping}); render(); }
   catch (e) { $("errText").textContent = e.message; show("err"); }
 }
 
-// ------------------------------------------------------------ look back
-function renderDone() {
-  const s = run.summary, el = $("done");
-  const human = (n) => (n || "").replaceAll("_", " ");
-  el.innerHTML = `<h1>Looking back</h1><p class="dim">You started with</p><div class="quote"></div>`;
-  el.querySelector(".quote").textContent = s.initial_thought;
+// ------------------------------------------------------------ intros: what comes next, before each check-in and stage
+const INTROS = {
+  "survey-pre": ["Before you start", ["A few questions about you and 11 short statements, about two minutes.",
+    "The statements are about how you relate to your thoughts and feelings. There are no right answers. The agent gets ready in the meantime."], "START"],
+  "storm": ["Step 1 · Spiral", ["The agent follows your thought the way a mind spirals. Keep the thoughts that sound like you.",
+    () => `You'll see up to ${cfg.spirals} spirals, one card each: different ways a mind can spiral, each one new.`,
+    "Drop the cards that don't sound like you. Click a card's text to put it in your own words. You can skip to Heal at any time."], "START SPIRAL"],
+  "clearing": ["Step 2 · Heal", ["The agent offers other ways to see what you kept. Keep the ones that land.",
+    "Drop the rest. Click a card's text to edit. You can skip to the look-back at any time."], "CONTINUE"],
+  "survey-post": ["Before you go", ["The same 11 statements as at the start, then 12 about the app you just used. Then you'll look back on the whole session.",
+    "Answer them fresh; it's fine if your answers change. About two minutes."], "START"],
+};
+function intro(key, next) {
+  const [title, paras, button] = INTROS[key];
+  noteKey = key;
+  $("noteTitle").textContent = title;
+  $("noteBody").innerHTML = "";
+  for (const t of paras) { const p = document.createElement("p"); p.className = "note-text"; p.textContent = touchy(typeof t === "function" ? t() : t); $("noteBody").appendChild(p); }
+  $("noteGo").textContent = button;
+  $("noteGo").onclick = () => { seen.add(key); next(); };
+  show("noteScreen");
+}
 
-  if (s.feelings.length) {
-    el.insertAdjacentHTML("beforeend", `<h2>How you felt, step by step</h2><div class="path" id="feelPath"></div>`);
-    s.feelings.forEach((f, i) => {
-      if (i) $("feelPath").insertAdjacentHTML("beforeend", `<span class="arrow">→</span>`);
-      const c = chip(f.feeling); c.title = `valence ${f.valence.toFixed(2)}`; $("feelPath").appendChild(c);
-    });
-  }
-  if (s.storms.length) {
-    el.insertAdjacentHTML("beforeend", `<h2>Your storms, by feeling</h2><div id="groups"></div>`);
-    for (const g of s.storms) {
-      const div = document.createElement("div"); div.className = "group";
-      div.appendChild(chip(g.feeling));
-      const others = g.words.filter((w) => w !== g.feeling);
-      if (others.length) div.insertAdjacentHTML("beforeend", ` <span class="dim">${others.join(", ")}</span>`);
-      const ul = document.createElement("ul");
-      g.thoughts.forEach((t) => { const li = document.createElement("li"); li.textContent = t; ul.appendChild(li); });
-      div.appendChild(ul); $("groups").appendChild(div);
+// ------------------------------------------------------------ arm B: the content page
+let ctl = null;                                     // {start, opened, done}: time on the page and the toggles opened
+function controlPage() {
+  if (ctl?.done) return;
+  if (!ctl) {
+    ctl = {start: performance.now(), opened: [], done: false};
+    $("ctlThought").textContent = $("thought").value.trim();
+    for (const [box, items] of [["ctlRumination", cfg.control.rumination], ["ctlReappraisal", cfg.control.reappraisal]]) {
+      $(box).innerHTML = "";
+      for (const it of items) {
+        const d = document.createElement("details");
+        d.innerHTML = `<summary></summary><div class="tbody"><div class="t"></div>${it.example ? '<div class="ex"></div>' : ""}<div class="src"></div></div>`;
+        d.querySelector("summary").textContent = it.title;
+        d.querySelector(".t").textContent = it.text;
+        if (it.example) d.querySelector(".ex").textContent = `It can sound like: “${it.example}”`;
+        d.querySelector(".src").textContent = it.source;
+        d.addEventListener("toggle", () => { if (d.open) ctl.opened.push(it.id); });
+        $(box).appendChild(d);
+      }
     }
+    $("ctlNext").hidden = true; $("ctlWait").hidden = false;
+    setTimeout(() => { $("ctlNext").hidden = false; $("ctlWait").hidden = true; }, 10000);   // next appears after 10 s
   }
-  const patterns = Object.entries(s.patterns).sort((a, b) => b[1].count - a[1].count);
-  if (patterns.length) {
-    el.insertAdjacentHTML("beforeend", `<h2>The patterns you ran on</h2><div id="pats"></div>`);
-    for (const [name, p] of patterns) {
-      const ops = Object.entries(p.operators).map(([o, n]) => `${human(o)} ×${n}`).join(", ");
-      $("pats").insertAdjacentHTML("beforeend", `<div class="group"><span class="t"></span> <span class="dim">×${p.count}${ops ? " · then " + ops : ""}</span></div>`);
-      $("pats").lastElementChild.querySelector(".t").textContent = `${p.name} (${human(name)})`;
-    }
-  }
-  if (s.threads.length) el.insertAdjacentHTML("beforeend", `<h2>Each thread, start to finish</h2>`);
-  for (const t of s.threads) {
-    const card = document.createElement("div"); card.className = "thread";
+  show("controlScreen");
+}
+$("ctlNext").onclick = () => { ctl.done = true; showChips(); };
+async function controlDone(emotions) {
+  try {
+    run = await api(`/api/sessions/${run.id}/control`, {emotions, seconds: Math.round((performance.now() - ctl.start) / 1000), opened: ctl.opened});
+    render();
+  } catch (e) { $("errText").textContent = e.message; show("err"); }
+}
+
+// ------------------------------------------------------------ the questionnaires (surveys.py), one item at a time
+function startSurvey(due) {
+  const x = cfg.surveys[due.instrument];
+  sv = {when: due.when, id: due.instrument, x, i: 0, answers: [], busy: false};
+  $("svTitle").textContent = x.title;
+  $("svLead").textContent = x.instructions;
+  drawSurvey();
+  show("surveyScreen");
+  scrollTo(0, 0);
+}
+function drawSurvey() {
+  const {x, i} = sv, it = x.items[i], rating = x.kind === "scale";
+  $("svCount").textContent = `${i + 1}/${x.items.length}`;
+  $("svSegs").innerHTML = x.items.map((_, k) => `<i class="${k === i ? "here" : sv.answers[k] ? "kept" : ""}"></i>`).join("");
+  $("svItem").textContent = it.text;
+  $("svFlag").hidden = !it.note; $("svFlag").textContent = it.note || "";   // a reverse-worded item
+  $("svItem").classList.toggle("long", it.text.length > 120);
+  const box = $("svOpts");
+  box.className = "scale " + (rating ? "likert" : "list");   // ratings in a row (stacked on a phone), choices in a list
+  box.style.setProperty("--n", it.options.length);
+  box.innerHTML = "";
+  it.options.forEach((label, k) => {
+    const b = document.createElement("button");
+    b.innerHTML = rating ? `<b>${k + 1}</b><span></span>` : `<span></span>`;
+    b.querySelector("span").textContent = label;
+    b.setAttribute("aria-pressed", String(sv.answers[i] === k + 1));
+    b.onclick = () => answer(k + 1);
+    box.appendChild(b);
+  });
+  $("svKeys").textContent = rating ? `tap or press 1–${it.options.length}` : "tap the one that fits";
+  $("svBack").disabled = i === 0;
+}
+function answer(v) {
+  if (!sv || sv.busy) return;
+  sv.answers[sv.i] = v;
+  sv.busy = true;
+  drawSurvey();
+  setTimeout(async () => {                          // a beat to see the choice, then the next item
+    if (sv.i < sv.x.items.length - 1) { sv.i++; sv.busy = false; drawSurvey(); return scrollTo(0, 0); }   // a long list scrolled: the next item from its top
+    try { run = await api(`/api/sessions/${run.id}/survey`, {when: sv.when, instrument: sv.id, answers: sv.answers}); sv = null; render(); }
+    catch (e) { $("errText").textContent = e.message; show("err"); }
+  }, 220);
+}
+$("svBack").onclick = () => { if (sv && !sv.busy && sv.i > 0) { sv.i--; drawSurvey(); } };
+
+// ------------------------------------------------------------ look back
+// what each pattern, operator and reframe is, on hover (or tap: the label takes focus)
+function tip(label, lines) {
+  const el = document.createElement("span");
+  el.textContent = label;
+  if (!lines) return el;
+  el.className = "tip"; el.tabIndex = 0;
+  const box = document.createElement("span"); box.className = "tipbox";
+  for (const l of lines) { const d = document.createElement("span"); d.textContent = l; box.appendChild(d); }
+  el.appendChild(box);
+  return el;
+}
+const human = (n) => (n || "").replaceAll("_", " ");
+function patternTip(name, label) {
+  const p = cfg.patterns[name];
+  return tip(label, p && [`${p.theory} · ${p.source}`, p.does, `“${p.sounds_like}”`]);
+}
+function operatorTip(name, label = human(name)) {
+  const o = cfg.operators[name];
+  return tip(label, o && [`Moves ${o.moves}.`, `“${o.sounds_like}”`]);
+}
+function strategyTip(name, label) {
+  const r = cfg.strategies[name];
+  return tip(label, r && [`${r.mechanism}, ${r.change}, ${r.level} · ${r.source}`, r.sounds_like]);
+}
+// The look-back: each spiral start to finish, the patterns, the spirals by feeling. Before the
+// post-survey only the first spiral shows ("finish the survey to see the rest"); after it, all of it.
+function lookback(el, full) {
+  const s = run.summary;
+  el.insertAdjacentHTML("beforeend", `<p class="dim">You started with</p><div class="quote"></div><nav class="toc"><div class="k">on this page</div><ol></ol></nav>`);
+  el.querySelector(".quote").textContent = s.initial_thought;
+  const section = (id, title) => el.insertAdjacentHTML("beforeend", `<h2 id="${id}">${title}</h2>`);
+
+  if (s.spirals.length) section(`${el.id}-spirals`, "Each spiral, start to finish");
+  for (const t of full ? s.spirals : s.spirals.slice(0, 1)) {
+    const card = document.createElement("div"); card.className = "arc";
     const half = (cls) => { const h = document.createElement("div"); h.className = "half " + cls; card.appendChild(h); return h; };
-    const add = (box, k, node) => { box.insertAdjacentHTML("beforeend", `<div class="k">${k}</div>`); box.appendChild(node); };
+    const add = (box, k, node) => { const d = document.createElement("div"); d.className = "k"; d.append(k); box.appendChild(d); box.appendChild(node); };
     const text = (str, cls = "t") => { const d = document.createElement("div"); d.className = cls; d.textContent = str; return d; };
     const storm = half("storm");
-    add(storm, "pattern", text(t.pattern_name ? `${t.pattern_name} (${human(t.pattern)})` : "your own thought", ""));
-    const start = text(`“${t.start}” `); start.appendChild(chip(t.start_feeling)); add(storm, "started", start);
-    for (const p of t.path) { const d = text(`↳ ${human(p.operator)}: “${p.text}” `, "step"); d.appendChild(chip(p.feeling)); storm.appendChild(d); }
+    const pat = document.createElement("div");
+    pat.appendChild(t.pattern_name ? patternTip(t.pattern, `${t.pattern_name} (${human(t.pattern)})`) : tip("your own thought"));
+    add(storm, "pattern", pat);
+    add(storm, "started", text(`“${t.start}”`));
+    for (const p of t.path) {
+      const d = text("", "step");
+      d.append("↳ "); d.appendChild(operatorTip(p.operator)); d.append(`: “${p.text}”`);
+      storm.appendChild(d);
+    }
     const clear = half("clearing");
     if (t.reappraisals.length) {
-      for (const r of t.reappraisals) add(clear, `reframe · ${human(r.strategy)} (${r.mechanism}, ${r.change}, ${r.level})`, text(`“${r.text}”`));
-      const last = t.reappraisals.at(-1), f = document.createElement("div"); f.className = "path";
-      f.appendChild(chip(t.feeling_before)); f.insertAdjacentHTML("beforeend", `<span>${t.valence_before.toFixed(2)}</span><span class="arrow">→</span>`);
-      f.appendChild(chip(last.feeling_after)); f.insertAdjacentHTML("beforeend", `<span>${last.valence_after.toFixed(2)}</span>`);
-      add(clear, "feeling", f);
+      for (const r of t.reappraisals) {
+        const k = document.createElement("span"); k.append("reframe · "); k.appendChild(strategyTip(r.strategy, human(r.strategy)));
+        add(clear, k, text(`“${r.text}”`));
+      }
     } else add(clear, "reframe", text("left for later", ""));
     el.appendChild(card);
   }
-  const more = run.groups.length > run.reflected;
-  el.insertAdjacentHTML("beforeend", `<h2>One more chapter</h2><p class="lead">${more
-    ? "Now it's your turn: look at each storm again and find your own way through it."
-    : "One last question before you go."}</p><div class="row"><button class="primary" id="onward">${more ? "YOUR TURN →" : "CONTINUE →"}</button></div>`);
-  $("onward").onclick = () => (more ? showReflect() : (closing = true, showChips()));
+  if (!full) {
+    if (s.spirals.length > 1) el.insertAdjacentHTML("beforeend", `<p class="lead">To see the rest, finish the survey.</p>`);
+  } else {
+    const patterns = Object.entries(s.patterns).sort((a, b) => b[1].count - a[1].count);
+    if (patterns.length) {
+      section(`${el.id}-patterns`, "The patterns you ran on");
+      el.insertAdjacentHTML("beforeend", `<p class="dim">Hover over a pattern or a move to see what it is.</p>`);
+      for (const [name, p] of patterns) {
+        const div = document.createElement("div"); div.className = "group";
+        div.appendChild(patternTip(name, `${p.name} (${human(name)})`));
+        const meta = document.createElement("span"); meta.className = "dim";
+        meta.append(` ×${p.count}`);
+        Object.entries(p.operators).forEach(([o, n], i) => { meta.append(i ? ", " : " · then "); meta.appendChild(operatorTip(o)); meta.append(` ×${n}`); });
+        div.appendChild(meta); el.appendChild(div);
+      }
+    }
+    if (s.storms.length) {
+      section(`${el.id}-spirals`, "Your spirals, by feeling");
+      for (const g of s.storms) {
+        const div = document.createElement("div"); div.className = "group";
+        div.appendChild(chip(g.feeling));
+        const others = g.words.filter((w) => w !== g.feeling);
+        if (others.length) div.insertAdjacentHTML("beforeend", ` <span class="dim">${others.join(", ")}</span>`);
+        const ul = document.createElement("ul");
+        g.thoughts.forEach((t) => { const li = document.createElement("li"); li.textContent = t; ul.appendChild(li); });
+        div.appendChild(ul); el.appendChild(div);
+      }
+    }
+  }
+  return el;
+}
+function toc(el) {                                   // the contents, from the sections drawn
+  const ol = el.querySelector(".toc ol");
+  for (const h of el.querySelectorAll("h2")) {
+    const li = document.createElement("li"), a = document.createElement("a");
+    a.href = "#" + h.id; a.textContent = h.textContent;
+    a.onclick = (e) => { e.preventDefault(); h.scrollIntoView({behavior: "smooth"}); };
+    li.appendChild(a); ol.appendChild(li);
+  }
+}
+function renderDone() {
+  const el = $("done");
+  el.innerHTML = `<h1>Looking back</h1><p class="lead">See how you spiraled and how you came out of it.</p>`;
+  lookback(el, false);
+  const more = cfg.your_turn && run.groups.length > run.reflected;   // "Your turn" is off unless the server turns it on
+  el.insertAdjacentHTML("beforeend", `<h2 id="done-next">${more ? "One more chapter" : "Before you go"}</h2><p class="lead">${more
+    ? "Now it's your turn: look at each spiral again and find your own way through it."
+    : "The 11 statements again and 12 about the app, about two minutes."}</p><div class="row"><button class="primary" id="onward">${more ? "YOUR TURN →" : "CONTINUE →"}</button></div>`);
+  $("onward").onclick = () => (more ? showReflect() : finishSession());
+  toc(el);
   show("done");
 }
+function finishSession() { closing = true; close([]); }   // no last feeling question: the one after Heal is the end point
 
 // ------------------------------------------------------------ your turn: the reflection chapter
 function showReflect() {
   const i = run.reflected, g = run.groups[i];
-  if (!g) { closing = true; return showChips(); }
+  if (!g) return finishSession();
   $("rCount").textContent = `${i + 1}/${run.groups.length}`;
   $("rSegs").innerHTML = run.groups.map((_, k) => `<i class="${k < i ? "done" : k === i ? "here" : ""}"></i>`).join("");
   const box = $("rGroup");
@@ -448,60 +811,88 @@ async function close(emotions) {
 
 // ------------------------------------------------------------ where you ended up
 function renderEnd() {
-  const m = run.metrics, f = m.feeling, r = m.reflection, ed = m.edits.all, el = $("end");
-  const human = (n) => (n || "").replaceAll("_", " ");
-  const signed = (x) => (x > 0 ? "+" : "") + x.toFixed(2);
-  const stat = (big, small) => `<div class="stat"><b>${big}</b><span>${small}</span></div>`;
-  el.innerHTML = `<h1>Where you ended up</h1><p class="lead">The aim is to end up pleasant and calm.</p><div class="path" id="feelEnds"></div><div class="stats" id="feelStats"></div>`;
-  const ends = $("feelEnds");
-  const words = (ws) => (ws.length ? ws.forEach((w) => ends.appendChild(chip(w))) : ends.insertAdjacentHTML("beforeend", `<span class="dim">(not named)</span>`));
-  words(f.start_words); ends.insertAdjacentHTML("beforeend", `<span class="arrow">→</span>`); words(f.end_words);
-  $("feelStats").innerHTML = f.delta_valence === null
-    ? stat("–", "name a feeling at the start and the end to see the change")
-    : stat(signed(f.delta_valence), f.delta_valence >= 0 ? "more pleasant (valence)" : "less pleasant (valence)")
-      + stat(signed(f.delta_arousal), f.delta_arousal <= 0 ? "calmer (arousal)" : "more wound up (arousal)");
-  if (r.groups) {
-    el.insertAdjacentHTML("beforeend", `<h2>Your own reappraisals</h2><div class="stats">${
-      stat(`${r.reappraisals}/${r.groups}`, "storms you reappraised")
-      + (r.reappraisals ? stat(`${Math.round(r.answers_rate * 100)}%`, "of them answered what the storm actually said") : "")
-      + stat(r.technique_count, r.technique_count === 1 ? "way of reappraising" : "different ways of reappraising")}</div><div class="chips" id="techs"></div>`);
-    for (const t of Object.keys(r.techniques)) $("techs").appendChild(chip(human(t)));
+  const el = $("end");
+  if (run.arm === "B") {
+    el.innerHTML = `<h1>Thank you</h1><p class="lead">Thank you for participating in our internal user study.</p><div class="row"><button class="primary" id="again">START AGAIN</button></div>`;
+    $("again").onclick = () => location.reload();
+    return show("end");
   }
-  el.insertAdjacentHTML("beforeend", `<h2>The session</h2><div class="stats">${
-    stat(`${ed.edited}/${ed.kept}`, "kept cards you rewrote")
-    + stat(signed(m.reward.total), `reward (storm ${signed(m.reward.storm)}, clearing ${signed(m.reward.clearing)})`)}</div>`);
-  el.insertAdjacentHTML("beforeend", `<div class="row"><button class="primary" id="again">START AGAIN</button>${run.saved ? `<span class="dim">saved ${run.saved}</span>` : ""}</div>`);
+  el.innerHTML = `<h1>Thank you</h1><p class="lead">Thank you for participating in our internal user study. Here is the whole look-back.</p>`;
+  lookback(el, true);
+  toc(el);
+  el.insertAdjacentHTML("beforeend", `<div class="row"><button class="primary" id="again">START AGAIN</button></div>`);
   $("again").onclick = () => location.reload();
   show("end");
+  scrollTo(0, 0);
 }
 
 // ------------------------------------------------------------ wiring
 $("keepBtn").onclick = () => decide(true);
 $("dropBtn").onclick = () => decide(false);
 $("undoBtn").onclick = undo;
-$("stopBtn").onclick = async () => { run = await api(`/api/sessions/${run.id}/finish`, {}); render(); };
+$("keepHealing").onclick = () => keepHealing(true);
+$("stopHealing").onclick = () => keepHealing(false);
+$("skipBtn").onclick = () => { if (editing || sent) return; skipping = true; drawDeck(); };   // what's decided so far counts, once the deck is all in
+$("stopBtn").onclick = async () => {
+  try { run = await api(`/api/sessions/${run.id}/finish`, {}); render(); }
+  catch (e) { $("errText").textContent = e.message; show("err"); }
+};
 $("restart").onclick = () => location.reload();
 document.addEventListener("keydown", (e) => {
+  if ($("surveyScreen").classList.contains("on") && sv?.x.kind === "scale" && /^[1-9]$/.test(e.key)
+      && Number(e.key) <= sv.x.items[sv.i].options.length) return answer(Number(e.key));
   if (!$("deckScreen").classList.contains("on") || e.target.tagName === "TEXTAREA") return;
   if (e.key === "ArrowRight") decide(true);
   else if (e.key === "ArrowLeft") decide(false);
   else if (e.key.toLowerCase() === "z") undo();
   else if (e.key.toLowerCase() === "e") { e.preventDefault(); const el = $("deck").lastElementChild; if (el) startEdit(el); }
 });
-$("begin").onclick = () => {
-  if (!$("thought").value.trim()) return $("thought").focus();
-  showChips();
-};
-async function begin(emotions) {
-  try { run = await api("/api/sessions", {persona: $("persona").value, thought: $("thought").value.trim(), emotions}); render(); }
+// BEGIN works once all three are in: the thought, the background, and what we may keep.
+const privacy = () => document.querySelector('input[name="privacy"]:checked')?.value;
+function missing() {
+  return [!$("thought").value.trim() && "your thought", !$("persona").value.trim() && "your background",
+          !privacy() && "what we may keep"].filter(Boolean);
+}
+function gate() {
+  const m = missing();
+  $("begin").disabled = m.length > 0;
+  $("beginNote").textContent = m.length ? "Still needed: " + m.join(", ") + "." : "";
+}
+["thought", "persona"].forEach((id) => $(id).addEventListener("input", gate));
+document.querySelectorAll('input[name="privacy"]').forEach((r) => r.addEventListener("change", gate));
+$("begin").onclick = () => { if (!missing().length) begin(); };
+// BEGIN starts the session at once, so the agent imagines the person's world while they name the
+// feeling and do the pre-survey; the feeling follows with /feeling.
+async function begin() {
+  $("begin").disabled = true;
+  try { run = await api("/api/sessions", {persona: $("persona").value.trim(), thought: $("thought").value.trim(), privacy: privacy(), invite: INVITE}); showChips(); }
   catch (e) { $("errText").textContent = e.message; show("err"); }
 }
+async function feel(emotions) {
+  try { run = await api(`/api/sessions/${run.id}/feeling`, {emotions}); render(); }
+  catch (e) { $("errText").textContent = e.message; show("err"); }
+}
+const INVITE = (new URLSearchParams(location.search).get("invite") || "").trim();
 (async () => {
   cfg = await api("/api/config");
-  chipOrder = Object.keys(cfg.words);              // shuffled once per session (Fisher–Yates)
-  for (let i = chipOrder.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [chipOrder[i], chipOrder[j]] = [chipOrder[j], chipOrder[i]]; }
+  let valid = !!INVITE;                              // an internal study: no link, no session
+  if (valid) { try { await api(`/api/invite/${encodeURIComponent(INVITE)}`); } catch { valid = false; } }
+  if (!valid) {
+    return show("gate");
+  }
+  chipOrder = Object.keys(cfg.words).sort((a, b) => a.localeCompare(b));   // alphabetical
   $("persona").placeholder = cfg.placeholder;
+  $("persona").addEventListener("keydown", (e) => {   // one sentence: Enter moves on to what we may keep
+    if (e.key === "Enter") { e.preventDefault(); (document.querySelector('input[name="privacy"]:checked') || document.querySelector('input[name="privacy"]')).focus(); }
+  });
+  const fit = () => { const el = $("persona"); el.style.height = "auto"; el.style.height = el.scrollHeight + 4 + "px"; };
+  $("persona").addEventListener("input", fit);       // as tall as the hint (or what's typed) needs: 1 line on
+  addEventListener("resize", fit);                    // a laptop, 2–3 on a phone
+  if (!cfg.your_turn) document.querySelectorAll("[data-your-turn]").forEach((el) => el.remove());
   show("start");
+  gate();
+  fit();                                             // measured once it's on screen
+  document.fonts?.ready.then(fit);                    // and again once the pixel font is in
 })();
 </script>
 </body>
