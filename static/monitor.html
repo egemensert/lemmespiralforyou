@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>lemmespiralforyou · monitor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@900&family=Share+Tech+Mono&family=VT323&display=swap" rel="stylesheet">
+<style>
+/* the storm palette from index.html */
+:root {
+  --sky-top: #07070c; --sky-bottom: #24202e; --line: #2a2733; --cloud: #3a3644;
+  --ink: #e8e2f0; --dim: #8d86a0; --faint: #5d5870;
+  --accent: #ffb000;            /* heart rate */
+  --hrv: #b9b3ff;               /* HRV */
+  --ok: #8ee6a8; --warn: #ffb000; --bad: #ff5c7a;
+  --panel: rgba(7, 7, 12, .55);
+}
+* { box-sizing: border-box; }
+html { background: #07070c; }
+body {
+  margin: 0; min-height: 100vh; color: var(--ink);
+  font: 15px/1.4 'Share Tech Mono', ui-monospace, monospace;
+  background: linear-gradient(to bottom, var(--sky-top), var(--sky-bottom)) fixed;
+}
+header {
+  display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; justify-content: space-between;
+  padding: 14px 20px; border-bottom: 1px solid var(--line);
+}
+.brand { font: 900 20px 'Orbitron', sans-serif; color: var(--accent); text-shadow: 0 0 12px rgba(255, 176, 0, .35); }
+.brand small { font: 13px 'Share Tech Mono', monospace; color: var(--dim); letter-spacing: 2px; text-transform: uppercase; margin-left: 10px; text-shadow: none; }
+.status { display: flex; align-items: center; gap: 8px; color: var(--dim); }
+.dot { width: 10px; height: 10px; border-radius: 50%; background: var(--faint); flex: none; }
+.dot.ok { background: var(--ok); box-shadow: 0 0 8px var(--ok); }
+.dot.wait { background: var(--warn); animation: pulse 1.2s infinite; }
+.dot.bad { background: var(--bad); }
+@keyframes pulse { 50% { opacity: .3; } }
+.controls { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+input {
+  font: inherit; color: var(--ink); background: rgba(0, 0, 0, .3);
+  border: 1px solid var(--cloud); border-radius: 999px; padding: 6px 12px; width: 110px;
+}
+input:focus { outline: none; border-color: var(--accent); }
+button {
+  font: 13px 'Share Tech Mono', monospace; letter-spacing: 1.5px; text-transform: uppercase;
+  background: transparent; color: var(--accent); border: 1px solid var(--accent);
+  border-radius: 999px; padding: 6px 12px; cursor: pointer;
+}
+button:hover { background: var(--accent); color: var(--sky-top); }
+button.quiet { color: var(--dim); border-color: var(--cloud); }
+button.quiet:hover, button.on { background: var(--cloud); color: var(--ink); border-color: var(--cloud); }
+
+main { padding: 20px; display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 20px; max-width: 1400px; margin: 0 auto; }
+.tiles { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+.tile, .card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; min-width: 0; }
+.tile { padding: 12px 14px; }
+.card { padding: 14px 16px; }
+.label { font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--dim); }
+.value { font: 46px/1 'VT323', monospace; margin-top: 6px; white-space: nowrap; }
+.value small { font-size: 20px; color: var(--dim); margin-left: 4px; }
+.sub { font-size: 13px; color: var(--dim); margin-top: 4px; min-height: 18px; }
+.hero .value { color: var(--accent); text-shadow: 0 0 12px rgba(255, 176, 0, .3); }
+.flag { color: var(--bad); }
+.col { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+.card h2 {
+  margin: 0 0 8px; display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  font: 12px 'Share Tech Mono', monospace; letter-spacing: 2px; text-transform: uppercase; color: var(--dim); font-weight: 400;
+}
+.range { display: flex; gap: 6px; }
+.range button { padding: 3px 9px; font-size: 12px; }
+.chart { position: relative; }
+.chart svg { display: block; width: 100%; height: auto; }
+.chart text { font-family: 'Share Tech Mono', monospace; font-size: 11px; }
+.tip {
+  position: absolute; pointer-events: none; display: none; white-space: nowrap;
+  background: #0d0c14; border: 1px solid var(--cloud); border-radius: 8px; padding: 5px 8px; font-size: 13px;
+  transform: translate(-50%, calc(-100% - 10px));
+}
+ul { list-style: none; margin: 0; padding: 0; }
+li { display: flex; justify-content: space-between; gap: 10px; padding: 7px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+li:last-child { border-bottom: 0; }
+li .t { color: var(--dim); white-space: nowrap; }
+.empty { color: var(--faint); font-size: 14px; padding: 4px 0; }
+.kv { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; font-size: 14px; }
+.kv dt { color: var(--dim); } .kv dd { margin: 0; word-break: break-all; }
+@media (max-width: 1000px) {
+  main { grid-template-columns: 1fr; padding: 16px; }
+  .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">lemmespiralforyou ❤︎<small>monitor</small></div>
+  <div class="status"><span class="dot" id="dot"></span><span id="status">connecting…</span></div>
+  <div class="controls">
+    <input id="pid" placeholder="Invite code" aria-label="Invite code" maxlength="32">
+    <button id="new">New session</button>
+    <button class="quiet" id="rebase">Reset baseline</button>
+  </div>
+</header>
+
+<main>
+  <section class="tiles">
+    <div class="tile hero"><div class="label">Heart rate</div><div class="value" id="bpm">—</div><div class="sub" id="bpmSub"></div></div>
+    <div class="tile"><div class="label">Baseline</div><div class="value" id="base">—</div><div class="sub" id="baseSub"></div></div>
+    <div class="tile"><div class="label">Change</div><div class="value" id="delta">—</div><div class="sub" id="deltaSub">spike at +15 bpm</div></div>
+    <div class="tile"><div class="label">HRV · 2 min</div><div class="value" id="hrv">—</div><div class="sub" id="hrvSub"></div></div>
+    <div class="tile"><div class="label">Beat signal</div><div class="value" id="sig">—</div><div class="sub" id="sigSub">beats received, last minute</div></div>
+  </section>
+
+  <div class="col">
+    <section class="card">
+      <h2><span>Heart rate · bpm</span>
+        <span class="range" id="range">
+          <button class="quiet" data-r="300">5 min</button>
+          <button class="quiet on" data-r="900">15 min</button>
+          <button class="quiet" data-r="3600">60 min</button>
+        </span>
+      </h2>
+      <div class="chart" id="hrChart"><svg></svg><div class="tip"></div></div>
+    </section>
+    <section class="card">
+      <h2><span>HRV · RMSSD ms</span></h2>
+      <div class="chart" id="hrvChart"><svg></svg><div class="tip"></div></div>
+    </section>
+  </div>
+
+  <div class="col">
+    <section class="card">
+      <h2><span>Session</span></h2>
+      <dl class="kv">
+        <dt>Invite code</dt><dd id="sPid">—</dd>
+        <dt>Started</dt><dd id="sStart">—</dd>
+        <dt>Recording</dt><dd id="sFile">—</dd>
+        <dt>Saved online</dt><dd id="sSync">—</dd>
+        <dt>Calendar</dt><dd id="sCal">—</dd>
+      </dl>
+    </section>
+    <section class="card">
+      <h2><span>Coming up</span></h2>
+      <ul id="up"></ul>
+    </section>
+    <section class="card">
+      <h2><span>Log</span></h2>
+      <ul id="log"></ul>
+    </section>
+  </div>
+</main>
+
+<script>
+const S = { samples: [], fired: [], upcoming: [], baseline: null, signal: null, status: "", range: 900, log: [] };
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const hms = ts => new Date(ts * 1000).toLocaleTimeString([], { hour: "numeric", minute: "2-digit", second: "2-digit" });
+const hm = ts => new Date(ts * 1000).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+const mmss = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
+const now = () => Date.now() / 1000;
+
+function recent(seconds) {
+  const t = now() - seconds;
+  return S.samples.filter(p => p.ts >= t);
+}
+const mean = xs => xs.reduce((a, b) => a + b, 0) / xs.length;
+
+// --- tiles, session, lists ---
+function renderTiles() {
+  const last = S.samples[S.samples.length - 1];
+  const age = last ? now() - last.ts : Infinity;
+  const ten = recent(10).map(p => p.bpm);
+  const cur = ten.length ? mean(ten) : null;
+  $("bpm").innerHTML = last && age < 15 ? `${last.bpm}<small>bpm</small>` : "—";
+  $("bpmSub").textContent = !last ? "waiting for the armband" : age >= 5 ? `no data for ${Math.round(age)} s` : `10-s mean ${cur.toFixed(1)}`;
+
+  const b = S.baseline;
+  $("base").innerHTML = b && b.bpm != null ? `${Math.round(b.bpm)}<small>bpm</small>` : "—";
+  $("baseSub").textContent = !b ? "" : b.done ? `median of 3 min from ${hm(b.from)}` : `setting… ${mmss(Math.max(0, b.until - now()))} left`;
+
+  if (cur != null && b && b.bpm != null && age < 15) {
+    const d = cur - b.bpm;
+    $("delta").innerHTML = `${d >= 0 ? "+" : "−"}${Math.abs(d).toFixed(0)}<small>bpm</small>`;
+    $("deltaSub").innerHTML = d >= 15 ? `<span class="flag">▲ above the spike line</span>` : "spike at +15 bpm";
+  } else { $("delta").textContent = "—"; $("deltaSub").textContent = "spike at +15 bpm"; }
+
+  const lastH = [...S.samples].reverse().find(p => p.rmssd != null);
+  $("hrv").innerHTML = lastH && now() - lastH.ts < 30 ? `${Math.round(lastH.rmssd)}<small>ms</small>` : "—";
+  $("hrvSub").textContent = b && b.rmssd != null ? `baseline ${Math.round(b.rmssd)} ms` : "needs 20 clean beats";
+
+  const sg = S.signal;
+  $("sig").innerHTML = sg && sg.pct != null ? `${sg.pct}<small>%</small>` : "—";
+  $("sigSub").textContent = sg ? `${sg.got} of ~${sg.expected} beats, last minute` : "beats received, last minute";
+
+  const st = S.status || "";
+  const fresh = age < 5;
+  $("dot").className = "dot " + (st.startsWith("connected") && fresh ? "ok" : st === "searching" || st === "starting" || st.startsWith("connected") ? "wait" : "bad");
+  $("status").textContent = st.startsWith("connected") ? `${st.slice(10)}${fresh ? "" : " · waiting for data"}`
+    : st === "searching" ? "looking for the armband…" : st === "disconnected" ? "armband disconnected" : st || "connecting…";
+}
+
+function renderSession() {
+  $("sPid").textContent = S.participant || "—";
+  $("sStart").textContent = S.started ? hms(S.started) : "—";
+  $("sFile").textContent = S.file || "—";
+  $("sCal").textContent = S.calendar || "—";
+  const y = S.sync || {};
+  $("sSync").textContent = !y.invite ? "no (test session: enter an invite code)"
+    : y.error ? `failed, retrying: ${y.error}`
+    : y.synced ? `${Math.max(0, Math.round(now() - y.synced))} s ago, under ${y.invite}` : "waiting for the first upload…";
+}
+
+function renderLists() {
+  const t = now();
+  const up = S.upcoming.filter(r => r.fires_at > t).sort((a, b) => a.fires_at - b.fires_at).slice(0, 6);
+  $("up").innerHTML = up.length ? up.map(r =>
+    `<li><span>${esc(r.title)}</span><span class="t">${hm(r.fires_at)} · in ${mmss(r.fires_at - t)}</span></li>`).join("")
+    : `<li class="empty">No reminders in the next 24 h.</li>`;
+  const rows = [
+    ...S.fired.map(r => ({ ts: r.ts, text: `⏰ ${r.title}` })),
+    ...S.log,
+  ].sort((a, b) => b.ts - a.ts).slice(0, 12);
+  $("log").innerHTML = rows.length ? rows.map(r => `<li><span>${esc(r.text)}</span><span class="t">${hms(r.ts)}</span></li>`).join("")
+    : `<li class="empty">Nothing yet.</li>`;
+}
+
+// --- charts: one series each, a shared time axis, reminders marked on both ---
+function draw(el, { key, color, height, refs, unit, minSpan }) {
+  const svg = el.querySelector("svg");
+  const W = Math.max(320, el.clientWidth), H = height, L = 40, R = 52, T = 18, B = 22;
+  const t1 = now(), t0 = t1 - S.range;
+  const pts = S.samples.filter(p => p.ts >= t0 - 2);
+  const vals = pts.map(p => p[key]).filter(v => v != null).concat(refs.map(r => r.v).filter(v => v != null));
+  let lo = vals.length ? Math.min(...vals) : 40, hi = vals.length ? Math.max(...vals) : 100;
+  lo = Math.floor((lo - 3) / 5) * 5; hi = Math.ceil((hi + 3) / 5) * 5;
+  if (hi - lo < minSpan) { const m = (hi + lo) / 2; lo = Math.floor((m - minSpan / 2) / 5) * 5; hi = lo + minSpan; }
+  const x = t => L + (t - t0) / (t1 - t0) * (W - L - R);
+  const y = v => T + (hi - v) / (hi - lo) * (H - T - B);
+  let g = "";
+
+  // grid and y labels
+  const step = (hi - lo) / 4;
+  for (let i = 0; i <= 4; i++) {
+    const v = lo + i * step, yy = y(v).toFixed(1);
+    g += `<line x1="${L}" x2="${W - R}" y1="${yy}" y2="${yy}" stroke="var(--line)" stroke-width="1"/>`;
+    g += `<text x="${L - 6}" y="${(+yy + 4).toFixed(1)}" fill="var(--faint)" text-anchor="end">${Math.round(v)}</text>`;
+  }
+  // x labels
+  const xstep = S.range <= 300 ? 60 : S.range <= 900 ? 180 : 600;
+  for (let t = Math.ceil(t0 / xstep) * xstep; t <= t1; t += xstep) {
+    g += `<text x="${x(t).toFixed(1)}" y="${H - 6}" fill="var(--faint)" text-anchor="middle">${hm(t)}</text>`;
+  }
+  // reminders
+  for (const r of S.fired) {
+    if (r.ts < t0 || r.ts > t1) continue;
+    const xx = x(r.ts).toFixed(1);
+    g += `<line x1="${xx}" x2="${xx}" y1="${T - 6}" y2="${H - B}" stroke="var(--dim)" stroke-width="1" stroke-dasharray="2 3"/>`;
+    g += `<text x="${(+xx + 4).toFixed(1)}" y="${T - 6}" fill="var(--ink)">⏰ ${esc(r.title.slice(0, 28))}</text>`;
+  }
+  // reference lines (baseline, spike line)
+  for (const r of refs) {
+    if (r.v == null) continue;
+    const yy = y(r.v).toFixed(1);
+    g += `<line x1="${L}" x2="${W - R}" y1="${yy}" y2="${yy}" stroke="${r.stroke}" stroke-width="1.25" stroke-dasharray="${r.dash}"/>`;
+    g += `<text x="${W - R + 6}" y="${(+yy + 4).toFixed(1)}" fill="var(--dim)">${r.label}</text>`;
+  }
+  // the series: break the line at gaps over 5 s
+  let d = "", prev = null;
+  for (const p of pts) {
+    const v = p[key];
+    if (v == null) { prev = null; continue; }
+    d += `${prev && p.ts - prev.ts <= 5 ? "L" : "M"}${x(Math.max(p.ts, t0)).toFixed(1)} ${y(v).toFixed(1)}`;
+    prev = p;
+  }
+  g += `<path d="${d}" fill="none" stroke="${color}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;
+  g += `<g class="hover" style="display:none"><line y1="${T}" y2="${H - B}" stroke="var(--dim)" stroke-width="1"/>` +
+       `<circle r="4.5" fill="${color}" stroke="var(--sky-top)" stroke-width="2"/></g>`;
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  svg.innerHTML = g;
+  el._scale = { x, y, t0, t1, W, L, R, key, unit, pts };
+}
+
+function hover(el) {
+  const tip = el.querySelector(".tip");
+  el.addEventListener("mousemove", ev => {
+    const s = el._scale; if (!s) return;
+    const box = el.getBoundingClientRect();
+    const px = (ev.clientX - box.left) * s.W / box.width;
+    const t = s.t0 + (px - s.L) / (s.W - s.L - s.R) * (s.t1 - s.t0);
+    let best = null;
+    for (const p of s.pts) if (p[s.key] != null && (!best || Math.abs(p.ts - t) < Math.abs(best.ts - t))) best = p;
+    const g = el.querySelector(".hover");
+    if (!best || Math.abs(best.ts - t) > 10) { g.style.display = "none"; tip.style.display = "none"; return; }
+    const xx = s.x(best.ts), yy = s.y(best[s.key]);
+    g.style.display = "";
+    g.querySelector("line").setAttribute("x1", xx); g.querySelector("line").setAttribute("x2", xx);
+    g.querySelector("circle").setAttribute("cx", xx); g.querySelector("circle").setAttribute("cy", yy);
+    tip.style.display = "block";
+    tip.style.left = `${xx / s.W * box.width}px`; tip.style.top = `${yy / s.W * box.width}px`;
+    tip.textContent = `${hms(best.ts)} · ${Math.round(best[s.key])} ${s.unit}`;
+  });
+  el.addEventListener("mouseleave", () => {
+    tip.style.display = "none";
+    const g = el.querySelector(".hover"); if (g) g.style.display = "none";
+  });
+}
+
+function drawCharts() {
+  const b = S.baseline || {};
+  draw($("hrChart"), { key: "bpm", color: "var(--accent)", height: 280, unit: "bpm", minSpan: 30,
+    refs: [{ v: b.bpm, label: "baseline", stroke: "var(--dim)", dash: "6 5" },
+           { v: b.bpm != null ? b.bpm + 15 : null, label: "+15", stroke: "var(--bad)", dash: "2 4" }] });
+  draw($("hrvChart"), { key: "rmssd", color: "var(--hrv)", height: 170, unit: "ms", minSpan: 40,
+    refs: [{ v: b.rmssd, label: "baseline", stroke: "var(--dim)", dash: "6 5" }] });
+}
+
+let queued = false;
+function render() {
+  if (queued) return;
+  queued = true;
+  requestAnimationFrame(() => { queued = false; renderTiles(); renderSession(); renderLists(); drawCharts(); });
+}
+
+// --- data ---
+async function load() {
+  const st = await (await fetch("/api/state")).json();
+  Object.assign(S, st);
+  render();
+}
+
+function connect() {
+  const es = new EventSource("/api/stream");
+  es.addEventListener("sample", e => {
+    const d = JSON.parse(e.data);
+    S.samples.push({ ts: d.ts, bpm: d.bpm, rmssd: d.rmssd, rr_n: d.rr_n });
+    const cut = now() - 3600;
+    while (S.samples.length && S.samples[0].ts < cut) S.samples.shift();
+    S.baseline = d.baseline; S.signal = d.signal;
+    render();
+  });
+  es.addEventListener("sync", e => { S.sync = JSON.parse(e.data); render(); });
+  es.addEventListener("reminder", e => { S.fired.push(JSON.parse(e.data)); render(); });
+  es.addEventListener("upcoming", e => { S.upcoming = JSON.parse(e.data); render(); });
+  es.addEventListener("calendar", e => { S.calendar = JSON.parse(e.data).calendar; render(); });
+  es.addEventListener("status", e => {
+    const s = JSON.parse(e.data).status;
+    if (s !== S.status) S.log.push({ ts: now(), text: s.startsWith("connected") ? `armband ${s.slice(10)}` : `armband ${s}` });
+    S.status = s; render();
+  });
+  es.addEventListener("reset", e => { Object.assign(S, JSON.parse(e.data)); S.log = []; render(); });
+  es.onopen = () => load();
+}
+
+$("range").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  S.range = +b.dataset.r;
+  document.querySelectorAll("#range button").forEach(x => x.classList.toggle("on", x === b));
+  render();
+});
+$("new").addEventListener("click", async () => {
+  const r = await fetch("/api/session", { method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ participant: $("pid").value }) });
+  if (!r.ok) { alert((await r.json()).detail || "Couldn't start a session."); return; }
+  $("pid").value = "";
+});
+$("rebase").addEventListener("click", () => fetch("/api/baseline", { method: "POST" }));
+hover($("hrChart")); hover($("hrvChart"));
+window.addEventListener("resize", render);
+setInterval(render, 1000);
+connect();
+</script>
+</body>
+</html>

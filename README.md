@@ -192,6 +192,32 @@ writer actually configured (`/api/config` → `writer`). The page never asks for
 `.env`, `runs/`, the Jev cache, predictor data and the NRC lexicon are git-ignored and stay out of
 the Docker image.
 
+## The heart-rate monitor (lab laptop)
+
+During a session the participant sits at the lab laptop wearing a COOSPO HW807 armband. The monitor
+runs on that laptop (Bluetooth reaches only a few metres), not on Cloudflare; the experience itself is
+the live site, opened in the laptop's browser.
+
+**Every session:** double-click **`Heart Rate Monitor.command`** in this folder. It opens
+http://localhost:8006: type the participant's invite code, press **New session**, and the 3-minute
+baseline starts. Live heart rate, HRV, the baseline and the calendar reminders are on the page. Every
+recording is kept on the laptop (`data/hr/`) and uploaded under the invite code (table `heartrate`)
+every 20 seconds; the admin panel shows it next to the person's pre-survey (**view** on their invite
+code, or inside their session). Close the Terminal window to stop it.
+
+**Setting up a laptop (once):**
+1. Clone the repo. Python 3.11+ must be installed (python.org); the first double-click sets up
+   `.venv` and installs `requirements-lab.txt` (a minute or two). macOS asks once to allow Terminal
+   to use Bluetooth: allow it.
+2. Copy `.env.example` to `.env` and fill in `SUPABASE_URL`, `DATABASE_PASSWORD`,
+   `HR_SOURCE=armband` (`HR_NAME=HW807` if other straps are nearby) and, for the reminders,
+   `CALENDAR_ID`.
+3. Calendar reminders (optional): the study calendar must be shared with your Google account. Put the
+   OAuth client file in `data/google/credentials.json` (ask whoever set it up; it is not in git), then
+   run `.venv/bin/python calendar_feed.py --calendars`: it signs you in once and lists calendar ids.
+   `study_ics.py` makes a session's reminder events as an .ics file to import into that calendar.
+4. No armband at hand: `HR_SOURCE=sim:60` in `.env` simulates a rise after 60 seconds.
+
 ## Deploying
 
 The app runs on **Cloudflare Containers**. A Worker (`worker/index.ts`) sends every request to one
@@ -257,4 +283,6 @@ to one always-on instance.
 | `experiments/` | Prompt optimization (`prompt_opt.py`) and the paper figures (`fig_*.py` → `images/`). |
 | `docs/` | Design notes (`agent_design.md`, `agent_spaces.md`, `affect_simple.md`), predictors, and the progress log. |
 | `Dockerfile`, `wrangler.jsonc`, `worker/`, `package.json` | The deployment. |
+| `monitor.py`, `static/monitor.html`, `Heart Rate Monitor.command` | The heart-rate monitor on the lab laptop: live view, recording, upload under the invite code. |
+| `hr.py`, `hrv.py`, `calendar_feed.py`, `study_ics.py` | The armband over Bluetooth, HRV (RMSSD), Google Calendar reminders, the study's reminder .ics files. |
 | `data/thornton_tamir_2017/` | The transition data (CC-BY 4.0). |

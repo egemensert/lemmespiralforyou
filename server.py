@@ -911,6 +911,17 @@ class DeleteRuns(BaseModel):
     deleted: bool = True             # false: restore
 
 
+@app.get("/api/admin/participants/{code}")
+def admin_participant(code: str, request: Request):
+    """Everything kept under one invite code outside its session: the pre-survey and the heart-rate
+    recordings from the lab laptop's monitor."""
+    admin_only(request)
+    code = code.strip().upper()
+    if not store.invite(code):
+        raise HTTPException(404, "No such invite.")
+    return {"code": code, "presurvey": store.presurvey(code), "heartrate": store.heartrate(code)}
+
+
 @app.post("/api/admin/invites/{code}/delete-results")
 def admin_delete_invite_runs(code: str, body: DeleteRuns, request: Request):
     """Soft delete (or restore) the saved sessions from one invite code."""

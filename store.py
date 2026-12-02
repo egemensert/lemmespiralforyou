@@ -1,4 +1,4 @@
-"""Where saved sessions, invite codes, pre-surveys and scenario logs live.
+"""Where saved sessions, invite codes, pre-surveys, heart-rate recordings and scenario logs live.
 
 Supabase Postgres when SUPABASE_URL and DATABASE_PASSWORD are set (or STORE=supabase), else files
 under runs/ as before (STORE=files forces that). The server connects as the database owner through
@@ -28,6 +28,7 @@ RUNS = HERE / "runs"
 INVITES_FILE = RUNS / "invites" / "invites.json"
 SCENARIOS_DIR = RUNS / "imagination"
 PRESURVEYS_DIR = RUNS / "presurveys"
+HEARTRATE_DIR = RUNS / "heartrate"
 NAME = re.compile(r"^[\w-]+$")
 
 _url, _password = os.environ.get("SUPABASE_URL", ""), os.environ.get("DATABASE_PASSWORD", "")
@@ -242,6 +243,32 @@ def save_presurvey(code, data):
         (PRESURVEYS_DIR / f"{code}.json").write_text(json.dumps(data, indent=2))
 
 
+# ---------------------------------------------------------------- heart-rate recordings
+# One per monitor session on the lab laptop (monitor.py), under the participant's invite code:
+# every beat the armband sent, the baseline, and the calendar reminders, rewritten as it records.
+
+def save_heartrate(rid, invite, data):
+    assert NAME.match(rid) and NAME.match(invite), (rid, invite)
+    if KIND == "supabase":
+        _q("insert into heartrate (id, invite, data) values (%s, %s, %s) "
+           "on conflict (id) do update set data = excluded.data, updated_at = now()", (rid, invite, _jsonb(data)))
+    else:
+        HEARTRATE_DIR.mkdir(parents=True, exist_ok=True)
+        (HEARTRATE_DIR / f"{rid}.json").write_text(json.dumps(data))
+
+
+def heartrate(invite):
+    """Every recording under an invite code, oldest first."""
+    if KIND == "supabase":
+        return [r["data"] for r in _q("select data from heartrate where invite = %s order by id", (invite,))]
+    out = []
+    for f in sorted(HEARTRATE_DIR.glob("*.json")):
+        d = json.loads(f.read_text())
+        if d.get("invite") == invite:
+            out.append(d)
+    return out
+
+
 # ---------------------------------------------------------------- scenario logs
 
 def save_scenarios(key, data):
@@ -267,7 +294,7 @@ if __name__ == "__main__":
     if cmd == "status":
         print(f"store: {KIND}")
         if KIND == "supabase":
-            for t in ("runs", "invites", "presurveys", "scenarios"):
+            for t in ("runs", "invites", "presurveys", "heartrate", "scenarios"):
                 print(f"  {t}: {_q(f'select count(*) as n from {t}')[0]['n']} rows")
         print(f"local runs/: {len(list(RUNS.glob('*.json')))} sessions, "
               f"{len(list(PRESURVEYS_DIR.glob('*.json')))} pre-surveys, "

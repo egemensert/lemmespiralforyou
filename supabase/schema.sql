@@ -35,6 +35,16 @@ create table if not exists presurveys (
     updated_at timestamptz not null default now()
 );
 
+-- The heart-rate monitor's recordings (monitor.py on the lab laptop), one per monitor session, under
+-- the participant's invite code: every beat, the baseline and the calendar reminders.
+create table if not exists heartrate (
+    id         text primary key,                          -- e.g. 2026-12-03_101500_72TGF8
+    invite     text not null references invites (code),
+    data       jsonb not null,
+    updated_at timestamptz not null default now()
+);
+create index if not exists heartrate_invite on heartrate (invite);
+
 -- The imagination tool's scenarios per session, rewritten as they are kept or dropped ("full" only).
 create table if not exists scenarios (
     id         text primary key,                          -- the session id
@@ -46,6 +56,7 @@ alter table runs      enable row level security;
 alter table invites   enable row level security;
 alter table scenarios enable row level security;
 alter table presurveys enable row level security;
+alter table heartrate  enable row level security;
 
 -- And no table privileges at all for the API roles, so the tables aren't reachable through the REST API.
-revoke all on runs, invites, scenarios, presurveys from anon, authenticated;
+revoke all on runs, invites, scenarios, presurveys, heartrate from anon, authenticated;

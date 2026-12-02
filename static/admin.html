@@ -59,6 +59,10 @@ form.inv input { flex: 1 1 200px; }
 button { cursor: pointer; white-space: nowrap; } button.main { background: var(--ink); color: var(--card); border-color: var(--ink); }
 td code { font: 15px 'Share Tech Mono', monospace; letter-spacing: 1px; }
 tr.off td { color: var(--dim); } tr.off code { text-decoration: line-through; }
+tr.who > td { background: var(--bg); padding: 4px 12px 14px; }
+.hr { width: 100%; height: auto; display: block; margin: 6px 0 2px; color: var(--ink); }
+.hr text { font: 11px system-ui, sans-serif; fill: var(--dim); }
+.quote { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; margin: 4px 0; white-space: pre-wrap; }
 @media (max-width: 560px) { .stat b { font-size: 18px; } details.s > summary, .body { padding-left: 12px; padding-right: 12px; } }
 </style>
 </head>
@@ -186,6 +190,7 @@ async function breakdown(el, s) {
     <dt>Δ arousal</dt><dd class="${tone(f.delta_arousal, -1)}">${signed(f.delta_arousal)}</dd>
     <dt>session</dt><dd>${esc(d.id || "–")} · ${esc(s.file)} · ${esc(d.privacy || "no consent recorded")}${d.trace ? ` · <a href="${esc(d.trace)}" target="_blank" rel="noopener">trace</a>` : ""} · <a href="/api/admin/sessions/${encodeURIComponent(s.file)}${q}" target="_blank" rel="noopener">raw JSON</a></dd></dl>`;
 
+  if (d.invite) h += `<div data-participant="${esc(d.invite)}"><p class="note">Loading the pre-survey and heart rate…</p></div>`;
   const ses = answers("pre", "ses");
   if (ses) {
     const x = cfg.surveys.ses;
@@ -245,6 +250,62 @@ async function breakdown(el, s) {
       ${d.backfilled ? `<dt>note</dt><dd>${esc(d.backfilled.fields.join(", "))}: ${esc(d.backfilled.note)}</dd>` : ""}</dl>`;
   }
   body.innerHTML = h;
+  const slot = body.querySelector("[data-participant]");
+  if (slot) slot.innerHTML = await participant(slot.dataset.participant);
+}
+
+// ------------------------------------------------------------ a participant: their pre-survey and heart rate
+const clock = (t) => new Date(t * 1000).toLocaleTimeString([], {hour: "numeric", minute: "2-digit"});
+function hrChart(r) {
+  const beats = r.beats || [];
+  if (beats.length < 2) return `<p class="note">No heart-rate samples in this recording.</p>`;
+  const step = Math.ceil(beats.length / 1500), pts = beats.filter((_, i) => i % step === 0);
+  const T = Math.max(60, beats[beats.length - 1][0]), base = r.baseline?.bpm;
+  const ys = pts.map((b) => b[1]).concat(base ? [base, base + 15] : []);
+  const lo = Math.floor(Math.min(...ys) - 4), hi = Math.ceil(Math.max(...ys) + 4);
+  const W = 900, H = 190, L = 34, R = 8, Tp = 8, B = 22;
+  const x = (t) => L + (t / T) * (W - L - R), y = (v) => Tp + (1 - (v - lo) / (hi - lo)) * (H - Tp - B);
+  const line = pts.map((b) => `${x(b[0]).toFixed(1)},${y(b[1]).toFixed(1)}`).join(" ");
+  const evs = (r.events || []).filter((e) => e.kind === "reminder" || e.kind === "checkin");
+  const marks = evs.map((e) => { const t = e.ts - r.started; if (t < 0 || t > T) return "";
+    return `<line x1="${x(t)}" x2="${x(t)}" y1="${Tp}" y2="${H - B}" stroke="currentColor" stroke-opacity=".35" stroke-dasharray="2 3"/>
+      <text x="${x(t) + 3}" y="${Tp + 10}">${esc(e.kind === "reminder" ? e.title : "check-in " + e.event)}</text>`; }).join("");
+  const ticks = []; for (let m = 0; m * 60 <= T; m += Math.max(1, Math.ceil(T / 60 / 10))) ticks.push(m);
+  const baseLines = base ? `<line x1="${L}" x2="${W - R}" y1="${y(base)}" y2="${y(base)}" stroke="currentColor" stroke-dasharray="6 4" stroke-opacity=".6"/>
+      <text x="${L + 4}" y="${y(base) - 3}">baseline ${Math.round(base)}</text>
+      <line x1="${L}" x2="${W - R}" y1="${y(base + 15)}" y2="${y(base + 15)}" stroke="var(--down)" stroke-dasharray="2 4" stroke-opacity=".7"/>
+      <text x="${W - R}" y="${y(base + 15) - 3}" text-anchor="end">+15</text>` : "";
+  return `<svg class="hr" viewBox="0 0 ${W} ${H}" role="img" aria-label="Heart rate over the recording, with the baseline and calendar reminders">
+    <line x1="${L}" x2="${L}" y1="${Tp}" y2="${H - B}" stroke="var(--line)"/><line x1="${L}" x2="${W - R}" y1="${H - B}" y2="${H - B}" stroke="var(--line)"/>
+    <text x="${L - 4}" y="${y(hi) + 10}" text-anchor="end">${hi}</text><text x="${L - 4}" y="${y(lo)}" text-anchor="end">${lo}</text>
+    ${ticks.map((m) => `<text x="${x(m * 60)}" y="${H - 6}" text-anchor="middle">${m}m</text>`).join("")}
+    ${baseLines}${marks}
+    <polyline points="${line}" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>`;
+}
+function hrSummary(r) {
+  const beats = r.beats || [], base = r.baseline?.bpm, first = (r.events || []).find((e) => e.kind === "reminder");
+  const avg = (xs) => (xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : null);
+  const t0 = first ? first.ts - r.started : null;
+  const after = t0 == null ? [] : beats.filter((b) => b[0] >= t0 && b[0] < t0 + 300).map((b) => b[1]);
+  const a = avg(after), peak = after.length ? Math.max(...after) : null;
+  const mins = beats.length ? Math.round(beats[beats.length - 1][0] / 60) : 0;
+  return `<dl class="meta"><dt>recorded</dt><dd>${new Date(r.started * 1000).toLocaleString()} · ${mins} min · ${beats.length} samples</dd>
+    <dt>baseline</dt><dd>${base != null ? `${Math.round(base)} bpm${r.baseline.done === false ? " (still being set)" : ""}` : "–"}${r.baseline?.rmssd != null ? ` · HRV ${Math.round(r.baseline.rmssd)} ms` : ""}</dd>
+    <dt>5 min after the first reminder</dt><dd>${a != null ? `${Math.round(a)} bpm (${signed(a - (base ?? a), 0)} vs baseline), peak ${peak}` : "–"}</dd>
+    <dt>reminders</dt><dd>${(r.events || []).filter((e) => e.kind === "reminder").map((e) => `${clock(e.ts)} ${esc(e.title)}`).join(" · ") || "–"}</dd></dl>`;
+}
+async function participant(code) {
+  let d;
+  try { d = await get(`/api/admin/participants/${encodeURIComponent(code)}${q}`); }
+  catch (e) { return `<p class="err">${esc(e.message)}</p>`; }
+  const ps = d.presurvey;
+  let h = `<h3>Pre-survey</h3>` + (ps ? `<dl class="meta"><dt>what makes them spiral</dt><dd><div class="quote">${esc(ps.spiral || "–")}</div></dd>
+      <dt>feeling when they spiral</dt><dd>${ps.feeling?.length ? ps.feeling.map((w) => `<span class="chip">${esc(w)}</span>`).join("") : '<span class="note">(none picked)</span>'}</dd>
+      <dt>status</dt><dd>${ps.done_at ? `done ${esc(ps.done_at.replace("T", " "))}` : `started ${esc((ps.started || "").replace("T", " "))}, not finished`}${ps.session ? ` · session started ${esc(ps.session.started.replace("T", " "))}` : " · no session yet"}</dd></dl>`
+    : `<p class="note">Not taken yet.</p>`);
+  h += `<h3>Heart rate</h3>` + (d.heartrate.length ? d.heartrate.map((r) => hrSummary(r) + hrChart(r)).join("")
+    : `<p class="note">No recordings. Start the monitor (Heart Rate Monitor.command) and enter this code under New session.</p>`);
+  return h;
 }
 
 let invites = [];
@@ -270,13 +331,14 @@ async function copy(text) {
 }
 function drawInvites() {
   const arm = {random: "random", A: "A only", B: "B only"};
-  $("invites").innerHTML = invites.length ? `<tr><th>code</th><th>label</th><th>arm</th><th>link</th><th class="n">started</th><th class="n">saved (A / B)</th><th></th><th>results</th></tr>`
+  $("invites").innerHTML = invites.length ? `<tr><th>code</th><th>label</th><th>arm</th><th>link</th><th class="n">started</th><th class="n">saved (A / B)</th><th></th><th>results</th><th>participant</th></tr>`
     + invites.map((v) => `<tr class="${v.active ? "" : "off"}"><td><code>${esc(v.code)}</code></td><td>${esc(v.label) || '<span class="note">–</span>'}</td><td>${arm[v.arm] || esc(v.arm)}</td>
       <td><button data-copy="${esc(v.code)}">copy link</button></td><td class="n">${v.uses}</td>
       <td class="n">${v.saved?.saved ?? 0} (${v.saved?.A ?? 0} / ${v.saved?.B ?? 0})</td>
       <td><button data-toggle="${esc(v.code)}">${v.active ? "deactivate" : "activate"}</button></td>
       <td>${v.saved?.saved ? `<button data-delete="${esc(v.code)}" data-n="${v.saved.saved}">delete ${v.saved.saved}</button> ` : ""}${v.saved?.deleted
-        ? `<button data-restore="${esc(v.code)}">restore ${v.saved.deleted}</button>` : ""}${!v.saved?.saved && !v.saved?.deleted ? '<span class="note">–</span>' : ""}</td></tr>`).join("")
+        ? `<button data-restore="${esc(v.code)}">restore ${v.saved.deleted}</button>` : ""}${!v.saved?.saved && !v.saved?.deleted ? '<span class="note">–</span>' : ""}</td>
+      <td><button data-view="${esc(v.code)}">view</button></td></tr>`).join("")
     : `<tr><td class="note">No invite links yet. Create one above.</td></tr>`;
   $("invites").querySelectorAll("[data-copy]").forEach((b) => b.onclick = async () => {
     const url = link(b.dataset.copy);
@@ -294,6 +356,14 @@ function drawInvites() {
       && results(b.dataset.delete, true).catch((e) => alert(e.message)));
   $("invites").querySelectorAll("[data-restore]").forEach((b) => b.onclick = () =>
     results(b.dataset.restore, false).catch((e) => alert(e.message)));
+  $("invites").querySelectorAll("[data-view]").forEach((b) => b.onclick = async () => {
+    const row = b.closest("tr"), open = row.nextElementSibling?.classList.contains("who");
+    if (open) { row.nextElementSibling.remove(); b.textContent = "view"; return; }
+    const who = Object.assign(document.createElement("tr"), {className: "who"});
+    who.innerHTML = `<td colspan="9"><p class="note">Loading…</p></td>`;
+    row.after(who); b.textContent = "hide";
+    who.firstElementChild.innerHTML = await participant(b.dataset.view);
+  });
   $("invites").querySelectorAll("[data-toggle]").forEach((b) => b.onclick = async () => {
     await send(`/api/admin/invites/${b.dataset.toggle}/toggle`);
     invites = await get(`/api/admin/invites${q}`); drawInvites();

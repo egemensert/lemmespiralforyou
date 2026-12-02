@@ -12,3 +12,6 @@ node_modules/
 .wrangler/
 .dev.vars
 data/claude_writer_test/
+data/hr/
+data/google/
+studies/

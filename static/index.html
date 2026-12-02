@@ -242,9 +242,10 @@ h2[id] { scroll-margin-top: 16px; }
       <legend class="label">What may we keep?</legend>
       <label class="opt"><input type="radio" name="privacy" value="full"><span><b>Full</b> Your background sentence, your thought, your survey answers, the cards you kept and the session's logs.</span></label>
       <label class="opt"><input type="radio" name="privacy" value="limited"><span><b>Limited</b> Your background sentence, your thought and your survey answers. No cards, no logs.</span></label>
-      <label class="opt"><input type="radio" name="privacy" value="none"><span><b>Don't share</b> Nothing is kept once the session ends.</span></label>
+      <label class="opt"><input type="radio" name="privacy" value="none"><span><b>Don't share</b> Nothing from the app is kept once the session ends.</span></label>
       <div class="hint">Your background is only the one sentence you write above. We never ask for your name or email, and we don't link that sentence to you.</div>
       <div class="hint">Whatever you choose, what you write is sent to <span id="writerNote">an AI model</span> so it can write the cards.</div>
+      <div class="hint">Whatever you choose, your heart rate, recorded by the armband during the session, is kept under your invite code, never with your name.</div>
     </fieldset>
     <div class="row"><button class="primary" id="begin">BEGIN</button><span class="dim" id="beginNote"></span></div>
   </section>
@@ -599,7 +600,8 @@ async function submit(emotions) {
 // ------------------------------------------------------------ intros: what comes next, before each check-in and stage
 const INTROS = {
   "survey-pre": ["Before you start", ["What makes you spiral and how it feels, a few questions about you, and 11 short statements. About four minutes.",
-    "Your responses will not be associated with any personally identifiable information."], "START"],
+    "At your session, an armband will record your heart rate.",
+    "Your responses and your heart-rate recording will not be associated with any personally identifiable information."], "START"],
   "pre-ses": ["About you", ["Next, 5 questions about your background.",
     "Any of them can be answered “Prefer not to say”."], "CONTINUE"],
   "pre-eq_decentering": ["How you relate to your thoughts", ["Last, 11 short statements about how you relate to your thoughts and feelings.",
