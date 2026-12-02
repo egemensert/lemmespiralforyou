@@ -1,4 +1,4 @@
-"""Where saved sessions, invite codes and scenario logs live.
+"""Where saved sessions, invite codes, pre-surveys and scenario logs live.
 
 Supabase Postgres when SUPABASE_URL and DATABASE_PASSWORD are set (or STORE=supabase), else files
 under runs/ as before (STORE=files forces that). The server connects as the database owner through
@@ -27,6 +27,7 @@ load_dotenv(HERE / ".env")
 RUNS = HERE / "runs"
 INVITES_FILE = RUNS / "invites" / "invites.json"
 SCENARIOS_DIR = RUNS / "imagination"
+PRESURVEYS_DIR = RUNS / "presurveys"
 NAME = re.compile(r"^[\w-]+$")
 
 _url, _password = os.environ.get("SUPABASE_URL", ""), os.environ.get("DATABASE_PASSWORD", "")
@@ -219,6 +220,28 @@ def toggle_invite(code):
         return inv[code]
 
 
+# ---------------------------------------------------------------- pre-surveys
+# One per invite code (the code is the participant's id): how they felt and the pre questionnaires,
+# taken once on their own page before any session. Kept as each answer comes in.
+
+def presurvey(code):
+    if KIND == "supabase":
+        rows = _q("select data from presurveys where code = %s", (code,))
+        return rows[0]["data"] if rows else None
+    f = PRESURVEYS_DIR / f"{code}.json"
+    return json.loads(f.read_text()) if NAME.match(code) and f.is_file() else None
+
+
+def save_presurvey(code, data):
+    assert NAME.match(code), code
+    if KIND == "supabase":
+        _q("insert into presurveys (code, data) values (%s, %s) "
+           "on conflict (code) do update set data = excluded.data, updated_at = now()", (code, _jsonb(data)))
+    else:
+        PRESURVEYS_DIR.mkdir(parents=True, exist_ok=True)
+        (PRESURVEYS_DIR / f"{code}.json").write_text(json.dumps(data, indent=2))
+
+
 # ---------------------------------------------------------------- scenario logs
 
 def save_scenarios(key, data):
@@ -244,9 +267,10 @@ if __name__ == "__main__":
     if cmd == "status":
         print(f"store: {KIND}")
         if KIND == "supabase":
-            for t in ("runs", "invites", "scenarios"):
+            for t in ("runs", "invites", "presurveys", "scenarios"):
                 print(f"  {t}: {_q(f'select count(*) as n from {t}')[0]['n']} rows")
         print(f"local runs/: {len(list(RUNS.glob('*.json')))} sessions, "
+              f"{len(list(PRESURVEYS_DIR.glob('*.json')))} pre-surveys, "
               f"{len(list(SCENARIOS_DIR.glob('*.json')))} scenario logs")
     elif cmd == "init":
         _need_supabase()
@@ -261,6 +285,8 @@ if __name__ == "__main__":
         for f in sorted(SCENARIOS_DIR.glob("*.json")):
             save_scenarios(f.stem, json.loads(f.read_text()))
             s += 1
+        for f in sorted(PRESURVEYS_DIR.glob("*.json")):
+            save_presurvey(f.stem, json.loads(f.read_text()))
         if INVITES_FILE.exists():
             for x in _invites_file().values():
                 _q("insert into invites (code, label, arm, active, created, uses) values (%s, %s, %s, %s, %s, %s) "
@@ -277,6 +303,9 @@ if __name__ == "__main__":
         sc = _q("select id, data from scenarios")
         for r in sc:
             (SCENARIOS_DIR / f"{r['id']}.json").write_text(json.dumps(r["data"], indent=2))
+        PRESURVEYS_DIR.mkdir(parents=True, exist_ok=True)
+        for r in _q("select code, data from presurveys"):
+            (PRESURVEYS_DIR / f"{r['code']}.json").write_text(json.dumps(r["data"], indent=2))
         print(f"pulled {len(rows)} sessions, {len(sc)} scenario logs into runs/")
     else:
         sys.exit(__doc__)

@@ -27,6 +27,14 @@ create table if not exists invites (
     uses    integer not null default 0
 );
 
+-- The pre-survey, one per invite code (the participant's id): the first feeling and the pre
+-- questionnaires, taken once on their own page (/presurvey) before any session.
+create table if not exists presurveys (
+    code       text primary key references invites (code),
+    data       jsonb not null,
+    updated_at timestamptz not null default now()
+);
+
 -- The imagination tool's scenarios per session, rewritten as they are kept or dropped ("full" only).
 create table if not exists scenarios (
     id         text primary key,                          -- the session id
@@ -37,6 +45,7 @@ create table if not exists scenarios (
 alter table runs      enable row level security;
 alter table invites   enable row level security;
 alter table scenarios enable row level security;
+alter table presurveys enable row level security;
 
 -- And no table privileges at all for the API roles, so the tables aren't reachable through the REST API.
-revoke all on runs, invites, scenarios from anon, authenticated;
+revoke all on runs, invites, scenarios, presurveys from anon, authenticated;
