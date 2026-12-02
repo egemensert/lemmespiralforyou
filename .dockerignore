@@ -5,6 +5,11 @@
 runs/
 .jev_cache.jsonl
 .dev.vars
+# the lab's local data (heart rate, the Google Calendar sign-in, study calendar files): never in the image
+data/hr/
+data/google/
+studies/
+.claude/
 # not needed to serve the study
 .git/
 .venv/
