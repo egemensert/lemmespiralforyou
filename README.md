@@ -16,26 +16,36 @@ a static page of psychological content (B). It is measured with pre/post surveys
 ## The study
 
 ```
-invite link ─► start ─► feeling ─► pre-survey ─┬─ A: spiral ─► heal ─► post-survey ─► look back ─► thank you
-                                               └─ B: content page ─► feeling ─► post-survey ─► thank you
+booking (Calendly) ─► /join ─► pre-survey ─► "all set"            (once, on its own)
+invite link ─► start ─┬─ A: spiral ─► heal ─► post-survey ─► look back ─► thank you
+                      └─ B: content page ─► feeling ─► post-survey ─► thank you
 ```
 
-**Invite links.** The page only works from a link made in the admin panel (`/?invite=CODE`).
-Without one, it says "This is an internal study" and asks for a sign-in link. One link serves any
-number of people. When someone presses BEGIN, the server assigns them A or B at random. A link can
-also be fixed to one arm for testing. The arm never appears in the URL. The stage names (spiral ·
+**Invite codes are participant ids.** Each person has their own code (`/?invite=CODE`), and their
+pre-survey, their one session, its post-survey (and, in the lab, their heart-rate file) are all kept
+under it. Codes come from the admin panel, or automatically from a booking: Calendly's confirmation
+page redirects to `/join?k=JOIN_KEY`, which makes a code (arm at random) and opens its pre-survey;
+the "all set" screen shows the code and the person's link for the session. The redirect must not
+pass event details, so no name or email reaches the app. Without a code the page says "This is an
+internal study". When someone presses BEGIN, the server assigns them A or B at random (unless the
+code is fixed to one arm, for testing). The arm never appears in the URL. The stage names (spiral ·
 heal · look back) appear only after BEGIN, and only in A.
+
+**Pre-survey (its own page, once per code).** `/presurvey?invite=CODE`; the invite link sends
+people there first if it isn't done. It asks what makes them spiral (in their own words), how they
+feel when their thoughts spiral (46 feeling words), a few SES questions (education, parents'
+education, occupation, household income, the MacArthur ladder) and the EQ decentering subscale,
+with a divider before each section. Each answer is kept as it comes in (table `presurveys`). Every
+session started with the code begins from it: its feeling words are the session's first feeling,
+and its answers are the session's pre-survey. A session can't start without it, and each code
+starts one session only.
 
 **Start.** The person enters three things, and BEGIN unlocks only when all three are given:
 - the thought;
 - their background in one sentence: `[Role] at [where], [age] years old, [relationship status], [gender]`;
 - what may be kept: full, limited, or don't share (see [Privacy](#privacy)).
 
-**Feeling and pre-survey.** The person names how they feel, picking from 46 feeling words. Then the
-pre-survey:
-- a few SES questions (education, parents' education, occupation, household income, the MacArthur
-  ladder);
-- the EQ decentering subscale.
+The session is saved as soon as it starts and again after each questionnaire, not only at the end.
 
 **A · treatment (the agent).**
 - **Spiral.** One deck of cards, one per rumination pattern, written into the person's own
@@ -51,9 +61,11 @@ shared." The page shows the thought and lists the rumination and reappraisal pat
 The Next button appears after 10 seconds. Then a feeling check and the post-survey. B makes no model
 calls. The server records time on the page and which toggles were opened.
 
-**Post-survey.** EQ decentering again, R2T2 (reflection, rumination, self-focused thinking), and
-TSRI insight. Rumination items are worded negatively, and the page warns that a high score means
-"more" on those. Items, scoring and references are in `surveys.py`. The surveys use a neutral grey
+**Post-survey.** EQ decentering again (each item shows the answer they gave in the pre-survey,
+marked "before"), R2T2 (reflection, rumination, self-focused thinking), and TSRI insight. The app
+questionnaires say "the app" throughout (the published items say "this technology" / "the
+system"). Scores are kept as means and as sums. Rumination items are worded negatively, and the page
+warns that a high score means "more" on those. Items, scoring and references are in `surveys.py`. The surveys use a neutral grey
 palette, so neither stage's colours sway the answers.
 
 **Outcomes** (`metrics.py`, shown in the admin panel):
@@ -116,6 +128,7 @@ an invite link, and open it.
 | `OPENROUTER_API_KEY` | Jev, and the Qwen writer (the fallback, or the writer when `MODEL_ID` isn't Claude) |
 | `ANTHROPIC_API_KEY`, `MODEL_ID=claude-opus-5-5` | Claude as the writer; `WRITER_EFFORT` (default `low`), `FALLBACK_MODEL` (default `qwen/qwen4-max`) |
 | `ADMIN_TOKEN` | opens `/admin?token=…` from other machines (and on the deployment); without it, localhost only |
+| `JOIN_KEY` | turns on `/join?k=…`, the Calendly booking redirect that makes a code per person; without it, `/join` is off |
 | `SUPABASE_URL`, `DATABASE_PASSWORD` | storage in Supabase Postgres; without them, files under `runs/` |
 | `LANGFUSE_PUBLIC_KEY`, `LANGFUSE_SECRET_KEY`, `LANGFUSE_BASE_URL` | tracing (full-disclosure sessions only); `TRACE=0` turns it off |
 | optional | `PROVIDER` (`any` = zero-data-retention routing for Qwen), `EFFORT` (Qwen's), `JEV_MODEL`, `SUPABASE_POOLER`, `STORE=files`, `YOUR_TURN=1` (an extra reflection chapter, off) |
@@ -135,6 +148,7 @@ table privileges, so the publishable key can read nothing.
 |---|---|
 | `runs` | one saved session (`data` jsonb, as much as the person agreed to keep), with `arm`, `invite`, `privacy` and `internal` as columns |
 | `invites` | code, label, arm (`random` / `A` / `B`), active, uses |
+| `presurveys` | one per invite code: what makes them spiral, the feeling words, SES and EQ answers, and the session it started (`data` jsonb) |
 | `scenarios` | the imagination tool's scenarios per session (full disclosure only) |
 
 ```bash
@@ -202,7 +216,7 @@ Storage is Supabase, so the container itself holds nothing that must survive.
 npm install                                   # wrangler and @cloudflare/containers
 npx wrangler login                            # opens the browser
 # secrets: each prompts for the value (or pipe it in)
-for k in OPENROUTER_API_KEY ANTHROPIC_API_KEY ADMIN_TOKEN SUPABASE_URL DATABASE_PASSWORD \
+for k in OPENROUTER_API_KEY ANTHROPIC_API_KEY ADMIN_TOKEN JOIN_KEY SUPABASE_URL DATABASE_PASSWORD \
          LANGFUSE_PUBLIC_KEY LANGFUSE_SECRET_KEY LANGFUSE_BASE_URL; do npx wrangler secret put $k; done
 ```
 

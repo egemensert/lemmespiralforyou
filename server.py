@@ -13,11 +13,14 @@ the agent: spiral, heal, look-back. B (control) has the same start, feeling and 
 page that lists the rumination patterns and reappraisal strategies (no model calls), a feeling check,
 and the post-survey.
 
-The questionnaires (surveys.py) come before and after: the pre-survey (SES, EQ decentering) once
-the thought and its feeling are in, while the first deck is being written; the post-survey (EQ
-decentering again, R2T2, TSRI insight) when the session ends (before the look-back). The page asks for
-whichever instrument is due (`survey_due`). During the storm and the clearing the person can skip
-to the next stage.
+The pre-survey is its own page, taken once per invite code before any session (/presurvey?invite=CODE):
+what makes them spiral (their own words), how they feel when they spiral (the chips), then SES and EQ
+decentering. It is kept under the code (store.py),
+and every session started with that code begins from it: its feeling words are the session's first
+feeling, and its answers are copied in as the session's pre-survey. A session can't start without it.
+The post-survey (EQ decentering again, R2T2, TSRI insight) comes when the session ends (before the
+look-back); the page asks for whichever instrument is due (`survey_due`). During the storm and the
+clearing the person can skip to the next stage.
 
     .venv/bin/uvicorn server:app --port 8005
 """
@@ -26,6 +29,7 @@ import os
 import html
 import random
 import re
+import secrets
 import threading
 import time
 import traceback
@@ -34,7 +38,7 @@ from pathlib import Path
 import llm
 import meter
 from fastapi import FastAPI, HTTPException, Request
-from fastapi.responses import FileResponse, HTMLResponse
+from fastapi.responses import FileResponse, HTMLResponse, RedirectResponse
 from pydantic import BaseModel
 
 import actions as ac
@@ -58,8 +62,8 @@ WORKING = {"start": "Reading your thought…", "imagine": "Picturing your world�
 
 
 class Run:
-    def __init__(self, persona, thought, emotions, privacy="full", arm="A", invite=None):
-        self.id = random.Random().randbytes(5).hex()
+    def __init__(self, persona, thought, emotions, privacy="full", arm="A", invite=None, id=None):
+        self.id = id or random.Random().randbytes(5).hex()
         self.privacy = privacy                                # what the person agreed to share (run.save)
         self.arm = arm                                        # A: the agent (treatment); B: the content page (control)
         self.invite = invite                                  # the invite code the session started with
@@ -78,6 +82,7 @@ class Run:
         self.felt = threading.Event()                         # the first feeling is in (imagining starts before it)
         self.meter, self.started, self.imagine_seconds = meter.new(), time.time(), None   # usage and timing (mechanics)
         self.stop_requested = False                           # "end session" while a deck was being written
+        self.save_due = False                                 # a save asked for while a deck was being written
 
     def act(self):
         """Write the next deck. Cards show up on the page as they arrive (a pattern that's quick to
@@ -117,6 +122,15 @@ class Run:
         return {"usage": meter.snapshot(self.meter), "imagine_seconds": self.imagine_seconds,
                 "session_seconds": round(time.time() - self.started), "decks": metrics.decks(self.agent.log)}
 
+    def save_soon(self):
+        """Save now, or as soon as the deck being written is done (the agent can't be copied mid-step).
+        So the invite code, the start and each survey are kept as they happen, not only at the end."""
+        with lock:
+            if self.busy:
+                self.save_due = True
+                return
+            self.save()
+
     def save(self):
         self.saved = save(self.env, self.agent, self.total, self.saved or f"{new_id()}-{self.id}",
                     privacy=self.privacy, source="web", sid=self.id, mechanics=self.mechanics(), arm=self.arm,
@@ -149,7 +163,14 @@ def in_background(run, label, fn):
             if run.stop_requested:                            # ended mid-deck: end now that the work is done
                 run.stop_requested = False
                 end(run)
-            run.busy = None
+            with lock:
+                if run.save_due:
+                    run.save_due = False
+                    try:
+                        run.save()
+                    except Exception:
+                        traceback.print_exc()
+                run.busy = None
 
     threading.Thread(target=go, daemon=True).start()
 
@@ -193,7 +214,10 @@ def survey_due(run):
     taken = {(d["when"], d["instrument"]) for d in run.env.psyche.surveys}
     for when in ("pre", "post") if run.closed else ("pre",):
         if (i := sv.due(taken, when)):
-            return {"when": when, "instrument": i, "first": i == sv.SCHEDULE[when][0]}
+            before = next((d["answers"] for d in run.env.psyche.surveys
+                           if when == "post" and d["when"] == "pre" and d["instrument"] == i), None)
+            return {"when": when, "instrument": i, "first": i == sv.SCHEDULE[when][0],
+                    "before": before}             # a repeated questionnaire: their earlier answers, shown marked
     return None
 
 
@@ -202,7 +226,7 @@ def survey_due(run):
 class Start(BaseModel):
     persona: str = ""
     thought: str
-    emotions: list[str] | None = None   # None: named next, with /feeling (imagining starts meanwhile)
+    emotions: list[str] | None = None   # unused: the first feeling comes from the pre-survey
     privacy: str = ""            # full | limited | none: what may be kept (asked on the first screen)
     invite: str = ""             # the invite code from the link
 
@@ -231,6 +255,7 @@ class Close(BaseModel):
 
 
 @app.api_route("/", methods=["GET", "HEAD"])
+@app.api_route("/presurvey", methods=["GET", "HEAD"])          # the same page, in its pre-survey mode
 def index(request: Request):
     """The page, with its link-preview tags pointing at this server's public address: behind the
     Cloudflare Worker that is the x-forwarded-host / -proto it sets, else the address asked for."""
@@ -282,11 +307,146 @@ def use_invite(code):
 
 @app.get("/api/invite/{code}")
 def check_invite(code: str):
-    """Whether a link's code works (nothing else about it is shown)."""
-    inv = store.invite(code.strip().upper())
+    """Whether a link's code works, and whether its pre-survey is done (nothing else about it is shown)."""
+    code = code.strip().upper()
+    inv = store.invite(code)
     if not inv or not inv.get("active", True):
         raise HTTPException(404, "No such invite.")
-    return {"ok": True}
+    pre = store.presurvey(code) or {}
+    return {"ok": True, "presurvey": bool(pre.get("done_at")), "taken": bool(pre.get("session"))}
+
+
+# ---------------------------------------------------------------- the pre-survey: its own page, once per code
+# Kept under the invite code as each answer comes in: {invite, started, spiral, feeling, surveys, done_at, session}.
+# spiral: what makes them spiral, in their own words (the study's question: which experiences set it off).
+# Each person takes the experience once: `session` is the one their code started ({id, started}).
+
+PRE_STEPS = ["spiral", "feeling", *sv.SCHEDULE["pre"]]
+WORDS = {w for ws in CARD.values() for w in ws}
+pre_lock = threading.Lock()
+
+
+def pre_code(code):
+    code = code.strip().upper()
+    inv = store.invite(code)
+    if not inv or not inv.get("active", True):
+        raise HTTPException(404, "No such invite.")
+    return code
+
+
+def pre_due(d):
+    """The next step of the pre-survey (the feeling, then each questionnaire), or None when it's done."""
+    taken = {x["instrument"] for x in d["surveys"]}
+    return next((s for s in PRE_STEPS if (d.get(s) is None if s in ("spiral", "feeling") else s not in taken)), None)
+
+
+def pre_view(d):
+    due = pre_due(d)
+    return {"due": due, "first": due == PRE_STEPS[0] and not d["surveys"], "done": due is None}
+
+
+def pre_load(code):
+    return store.presurvey(code) or {"invite": code, "started": time.strftime("%Y-%m-%dT%H:%M:%S"),
+                                     "spiral": None, "feeling": None, "surveys": [], "done_at": None}
+
+
+def pre_save(code, d):
+    if pre_due(d) is None and not d["done_at"]:
+        d["done_at"] = time.strftime("%Y-%m-%dT%H:%M:%S")
+    store.save_presurvey(code, d)
+    return pre_view(d)
+
+
+# ---------------------------------------------------------------- /join: a code of their own, from the booking
+# Calendly's booking redirect (Confirmation page → Redirect to an external site) sends each person to
+# /join?k=JOIN_KEY: a new invite code (arm at random), then straight to its pre-survey. Nothing about
+# them comes along: the redirect must not pass event details, and anything it does pass is dropped
+# here. The same browser coming back gets its code again, until its session has been taken.
+
+JOIN_KEY = os.getenv("JOIN_KEY", "")
+JOIN_COOKIE = "lsfy_code"
+
+
+def new_code(label, arm="random"):
+    while True:                                               # a new random code; retry on the rare clash
+        code = "".join(random.SystemRandom().choice(CODE_CHARS) for _ in range(6))
+        inv = store.new_invite(code, label.strip()[:80], arm)
+        if inv:
+            return inv
+
+
+@app.get("/join")
+def join(request: Request, k: str = ""):
+    if not JOIN_KEY or not secrets.compare_digest(k.encode(), JOIN_KEY.encode()):
+        return RedirectResponse("./", status_code=303)       # the invite gate: "you need a sign-in link"
+    code = request.cookies.get(JOIN_COOKIE, "")
+    inv = store.invite(code) if re.fullmatch(r"[A-Z0-9]{6}", code) else None
+    if not inv or not inv.get("active", True) or (store.presurvey(code) or {}).get("session"):
+        code = new_code(f"booked {time.strftime('%Y-%m-%d %H:%M')}")["code"]
+    out = RedirectResponse(f"presurvey?invite={code}", status_code=303)
+    out.set_cookie(JOIN_COOKIE, code, max_age=60 * 24 * 3600, httponly=True, samesite="lax",
+                   secure=request.headers.get("x-forwarded-proto", request.url.scheme) == "https")
+    return out
+
+
+@app.get("/api/presurvey/{code}")
+def presurvey_state(code: str):
+    return pre_view(pre_load(pre_code(code)))
+
+
+class PreSpiral(BaseModel):
+    text: str
+
+
+class PreFeeling(BaseModel):
+    emotions: list[str] = []
+
+
+class PreSurvey(BaseModel):
+    instrument: str
+    answers: list[int]
+
+
+@app.post("/api/presurvey/{code}/spiral")
+def presurvey_spiral(code: str, body: PreSpiral):
+    """What makes them spiral, in their own words."""
+    code, text = pre_code(code), body.text.strip()
+    if not text:
+        raise HTTPException(400, "Write a few words first.")
+    with pre_lock:
+        d = pre_load(code)
+        if pre_due(d) != "spiral":
+            raise HTTPException(409, "That's already in.")
+        d["spiral"] = text[:2000]
+        return pre_save(code, d)
+
+
+@app.post("/api/presurvey/{code}/feeling")
+def presurvey_feeling(code: str, body: PreFeeling):
+    """How they feel right now (they may pick nothing): the first feeling of every session they start."""
+    code = pre_code(code)
+    with pre_lock:
+        d = pre_load(code)
+        if pre_due(d) != "feeling":
+            raise HTTPException(409, "The feeling is already in.")
+        d["feeling"] = [w for w in dict.fromkeys(body.emotions) if w in WORDS]
+        return pre_save(code, d)
+
+
+@app.post("/api/presurvey/{code}/survey")
+def presurvey_survey(code: str, body: PreSurvey):
+    """One questionnaire, answered whole. Only the one that's due is taken."""
+    code = pre_code(code)
+    with pre_lock:
+        d = pre_load(code)
+        if pre_due(d) != body.instrument:
+            raise HTTPException(409, "That questionnaire isn't due.")
+        if not sv.valid(body.instrument, body.answers):
+            raise HTTPException(400, "Answer every question.")
+        d["surveys"].append({"instrument": body.instrument, "answers": body.answers,
+                             "score": sv.score(body.instrument, body.answers),
+                             "at": time.strftime("%Y-%m-%dT%H:%M:%S")})
+        return pre_save(code, d)
 
 
 @app.get("/api/config")
@@ -322,13 +482,25 @@ def start(body: Start):
         raise HTTPException(400, "Share your background first.")
     if body.privacy not in PRIVACY:
         raise HTTPException(400, "Choose what you'd like to share.")
-    invite = use_invite(body.invite)                      # 403 without a valid code
+    code = (body.invite or "").strip().upper()
+    with pre_lock:                                        # one experience per person: claimed here, once
+        pre = store.presurvey(code) or {}
+        if not pre.get("done_at"):
+            raise HTTPException(409, "Please do the pre-survey first.")
+        if pre.get("session"):
+            raise HTTPException(409, "You've already taken part. Each person takes the experience once.")
+        invite = use_invite(body.invite)                  # 403 without a valid code
+        sid = random.Random().randbytes(5).hex()
+        pre["session"] = {"id": sid, "started": time.strftime("%Y-%m-%dT%H:%M:%S")}
+        store.save_presurvey(code, pre)
     arm = invite["arm"] if invite["arm"] in ("A", "B") else random.choice("AB")
-    run = Run(body.persona.strip() or PERSONA_PLACEHOLDER, body.thought.strip(), body.emotions or [], body.privacy, arm,
-              invite["code"])
+    run = Run(body.persona.strip() or PERSONA_PLACEHOLDER, body.thought.strip(), pre["feeling"], body.privacy, arm,
+              invite["code"], sid)
+    run.env.psyche.surveys = [{"when": "pre", "instrument": x["instrument"], "answers": x["answers"],
+                               "score": x["score"], "at": x["at"]} for x in pre["surveys"]]   # taken on its own page
     runs[run.id] = run
-    if body.emotions is not None:
-        run.felt.set()
+    run.felt.set()                                        # the first feeling is the pre-survey's
+    run.save()                                            # the start, under its invite code, before anything can go wrong
 
     if arm == "B":                                        # control: no agent, just the person's starting state
         def control():
@@ -557,8 +729,7 @@ def survey(sid: str, body: Survey):
         run.metrics = metrics.compute(run.env.psyche, run.total)
         if not survey_due(run):
             tracing.score_session(run.id, {"surveys": run.metrics["surveys"]})
-    if run.saved and not run.busy:              # already written once: write it again
-        run.save()
+    run.save_soon()                                           # each questionnaire is kept as soon as it's in
     return view(run)
 
 
@@ -733,11 +904,7 @@ def admin_new_invite(body: NewInvite, request: Request):
     admin_only(request)
     if body.arm not in ("random", "A", "B"):
         raise HTTPException(400, "arm is random, A or B")
-    while True:                                               # a new random code; retry on the rare clash
-        code = "".join(random.SystemRandom().choice(CODE_CHARS) for _ in range(6))
-        inv = store.new_invite(code, body.label.strip()[:80], body.arm)
-        if inv:
-            return inv
+    return new_code(body.label, body.arm)
 
 
 class DeleteRuns(BaseModel):

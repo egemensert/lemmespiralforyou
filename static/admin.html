@@ -71,7 +71,7 @@ tr.off td { color: var(--dim); } tr.off code { text-decoration: line-through; }
     <select id="invArm"><option value="random">random A or B</option><option value="A">always A · treatment</option><option value="B">always B · control</option></select>
     <button class="main" type="submit">Create invite link</button>
   </form>
-  <p class="note">Anyone with a link can take part, as many people as you share it with. Each person who starts gets A or B at random (unless the link is fixed to one arm). Without a link the page says this is an internal study.</p>
+  <p class="note">Each link is one person: their code is their id, for their pre-survey and their one session. Codes made by a booking (/join) show up here labelled “booked …”. Each person who starts gets A or B at random (unless the link is fixed to one arm). Without a link the page says this is an internal study.</p>
   <div class="scroll"><table id="invites"></table></div>
   <h2>All sessions</h2>
   <div class="stats" id="agg"></div>
@@ -207,8 +207,10 @@ async function breakdown(el, s) {
       x.items.map((it, i) => `<tr><td><span class="k">${esc(it.id)}</span> ${esc(it.text)}${it.negative ? ` <span class="badge limited">negative: high = worse</span>` : ""}</td><td class="n" title="${esc(it.options[a[i] - 1])}">${a[i]}</td></tr>`).join("")}</table></div>`;
   };
   const r2 = m.surveys?.r2t2;
-  h += scale("r2t2", `R2T2 (1–5)${r2 ? ` · reflection ${num(r2.reflection)}, rumination ${num(r2.rumination)}, self-focused thinking ${num(r2.thinking)}` : ""}`);
-  h += scale("tsri_insight", `TSRI insight (1–7)${m.surveys?.tsri_insight != null ? ` · mean ${num(m.surveys.tsri_insight)}` : ""}`);
+  const sums = r2?.sums ? ` · sums ${r2.sums.reflection}, ${r2.sums.rumination}, ${r2.sums.thinking} (total ${r2.sums.total}/45)` : "";
+  h += scale("r2t2", `R2T2 (1–5)${r2 ? ` · reflection ${num(r2.reflection)}, rumination ${num(r2.rumination)}, self-focused thinking ${num(r2.thinking)}${sums}` : ""}`);
+  const tsum = m.surveys?.tsri_insight_sum != null ? `, sum ${m.surveys.tsri_insight_sum}/21` : "";
+  h += scale("tsri_insight", `TSRI insight (1–7)${m.surveys?.tsri_insight != null ? ` · mean ${num(m.surveys.tsri_insight)}${tsum}` : ""}`);
   if (!ses && !pre && !post) h += `<p class="note">No survey answers in this run.</p>`;
 
   if (d.agent) {                                       // full disclosure: the cards and the logs

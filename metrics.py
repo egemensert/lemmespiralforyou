@@ -54,6 +54,8 @@ def reported(emotions, selected=(), log=()):
 
 
 def feeling(psyche):
+    if not psyche.felt:                                     # saved at the start, before the first feeling
+        return reported(psyche.emotions, psyche.selected)
     first, last = psyche.felt[0], psyche.felt[-1]          # the hidden state: start → end (or last step)
     return {**reported(psyche.emotions, psyche.selected),
             "hidden_delta_valence": last["valence"] - first["valence"],
@@ -65,8 +67,10 @@ def surveys(psyche):
     eq = {w: by[(w, "eq_decentering")]["total"] if (w, "eq_decentering") in by else None for w in ("pre", "post")}
     r2t2, tsri = by.get(("post", "r2t2")), by.get(("post", "tsri_insight"))
     return {"decentering": {**eq, "delta": eq["post"] - eq["pre"] if None not in eq.values() else None},
-            "r2t2": r2t2 and {k: r2t2[k] for k in ("reflection", "rumination", "thinking")},
+            "r2t2": r2t2 and {**{k: r2t2[k] for k in ("reflection", "rumination", "thinking")},
+                              "sums": r2t2.get("sums")},          # sums: sessions from 2 Dec 2026 on
             "tsri_insight": tsri and tsri["mean"],
+            "tsri_insight_sum": tsri and tsri.get("sum"),
             "ses": by.get(("pre", "ses"))}
 
 

@@ -67,6 +67,9 @@ p.lead { color: var(--dim); margin: 0 0 20px; }
 input, textarea { width: 100%; background: rgba(0, 0, 0, .25); color: var(--ink); border: 2px solid var(--cloud);
   font: 22px/1.1 'VT323', monospace; padding: 10px 14px; border-radius: 18px; }
 body.clear input, body.clear textarea { background: rgba(255, 255, 255, .6); }
+.mycode { font: 900 34px 'Orbitron', sans-serif; letter-spacing: 6px; margin: 4px 0 22px; }
+#myLink { color: var(--ink); word-break: break-all; }
+body.survey textarea { background: var(--cloud); border-color: var(--cloud-edge); margin-bottom: 8px; }
 input::placeholder, textarea::placeholder { color: var(--dim); }
 textarea { min-height: 120px; resize: vertical; }
 textarea.oneline { min-height: 96px; resize: none; overflow: hidden; }   /* "Your background": one sentence, room for
@@ -186,6 +189,9 @@ span.chip { display: inline-block; font-size: 18px; padding: 1px 10px; vertical-
   border-radius: 18px; color: var(--ink); border-color: var(--line, var(--cloud)); background: var(--panel); letter-spacing: 1px; }
 .scale button b { font: 900 20px 'Orbitron', sans-serif; }
 .scale button span { font-size: 12px; }
+.scale button.before { border-style: dashed; }                    /* the post-survey: what they answered before */
+.scale button em { font: 12px 'VT323', monospace; font-style: normal; color: var(--dim); }
+.scale button[aria-pressed="true"] em { color: inherit; }
 .scale.list button { flex-direction: row; justify-content: flex-start; text-align: left; padding: 11px 18px; }
 .scale.list button span { font: 21px/1.1 'VT323', monospace; letter-spacing: 0; }
 @media (hover: hover) { .scale button:hover:not(:disabled) { background: var(--panel); color: var(--ink); border-color: var(--ink); } }
@@ -314,6 +320,27 @@ h2[id] { scroll-margin-top: 16px; }
     <div class="row"><button class="ghost" id="stopHealing">END SESSION</button><button class="primary" id="keepHealing">KEEP HEALING</button></div>
   </section>
 
+  <section class="screen" id="spiralScreen">
+    <h1>What makes you spiral?</h1>
+    <p class="lead">Think of the moments your thoughts start to spiral. What sets them off?</p>
+    <textarea id="spiralText" maxlength="2000" placeholder="For example: Slack messages from my PI, thinking about the job market, random thoughts I can't put into words…"></textarea>
+    <div class="hint">Please leave out anyone's name.</div>
+    <div class="row"><button class="primary" id="spiralDone" disabled>CONTINUE</button></div>
+  </section>
+
+  <section class="screen" id="taken">
+    <h1>You've already taken part</h1>
+    <p class="lead">Each person takes the experience once. Thank you.</p>
+  </section>
+
+  <section class="screen" id="preDone">
+    <h1>You're all set</h1>
+    <p class="lead">Thank you. Bring this code to your session:</p>
+    <div class="mycode" id="myCode"></div>
+    <p class="lead">Your link for the session: <a id="myLink"></a></p>
+    <p class="lead">You can close this page now.</p>
+  </section>
+
   <section class="screen" id="done"></section>
   <section class="screen" id="end"></section>
   <section class="screen" id="err"><div class="error" id="errText"></div><button id="restart">Start over</button></section>
@@ -321,6 +348,9 @@ h2[id] { scroll-margin-top: 16px; }
 
 <script>
 const $ = (id) => document.getElementById(id);
+// /presurvey?invite=CODE: the pre-survey on its own (the feeling, then the questionnaires), once per code
+const PRE = location.pathname.replace(/\/+$/, "").endsWith("/presurvey");
+let pre = null;                                     // its state: {due, first, done}
 let cfg, run, chipOrder, cards = [], at = 0, kept = new Set(), edits = {}, history = [], editing = false, closing = false;
 let skipping = false, sent = false, sv = null, seen = new Set(), noteKey = null, deckKey = null;   // skip to the next stage after this deck; this deck is sent; the questionnaire being asked; the step the deck on screen belongs to
 
@@ -329,7 +359,7 @@ function show(id) {
   // same neutral start page, and B never sees them
   document.querySelector(".stages").style.visibility = run?.arm === "A" ? "" : "hidden";
   document.querySelectorAll(".screen").forEach((s) => s.classList.toggle("on", s.id === id));
-  const survey = id === "surveyScreen" || id === "controlScreen" || (id === "noteScreen" && noteKey?.startsWith("survey-"))
+  const survey = PRE || id === "surveyScreen" || id === "controlScreen" || (id === "noteScreen" && noteKey?.startsWith("survey-"))
     || (run?.arm === "B" && id === "chipScreen" && run.id);
   const stage = survey ? null : closing || run?.closed || id === "reflectScreen" ? (cfg?.your_turn ? "yours" : "done") : run?.stage;
   document.querySelectorAll(".stages span").forEach((s) => s.classList.toggle("on", s.dataset.s === stage));
@@ -534,7 +564,8 @@ function afterDeck() {
 
 // ------------------------------------------------------------ chips
 function showChips() {
-  $("chipTitle").textContent = closing ? "And how are you feeling now?" : "How are you feeling right now?";
+  $("chipTitle").textContent = PRE ? "How do you feel when your thoughts spiral?"
+    : closing ? "And how are you feeling now?" : "How are you feeling right now?";
   const box = $("chips");
   box.innerHTML = "";
   for (const w of chipOrder) {                     // the same order all session
@@ -549,6 +580,7 @@ function showChips() {
 }
 $("chipsDone").onclick = () => {
   const emotions = [...$("chips").querySelectorAll('[aria-pressed="true"]')].map((b) => b.textContent);
+  if (PRE) return preSend("feeling", {emotions});
   if (closing) return close(emotions);             // after the last chapter
   if (!run) return;                                // BEGIN hasn't come back yet
   if (run.arm === "B" && ctl?.done) return controlDone(emotions);   // control: after the content page
@@ -566,14 +598,18 @@ async function submit(emotions) {
 
 // ------------------------------------------------------------ intros: what comes next, before each check-in and stage
 const INTROS = {
-  "survey-pre": ["Before you start", ["A few questions about you and 11 short statements, about two minutes.",
-    "The statements are about how you relate to your thoughts and feelings. There are no right answers. The agent gets ready in the meantime."], "START"],
+  "survey-pre": ["Before you start", ["What makes you spiral and how it feels, a few questions about you, and 11 short statements. About four minutes.",
+    "Your responses will not be associated with any personally identifiable information."], "START"],
+  "pre-ses": ["About you", ["Next, 5 questions about your background.",
+    "Any of them can be answered “Prefer not to say”."], "CONTINUE"],
+  "pre-eq_decentering": ["How you relate to your thoughts", ["Last, 11 short statements about how you relate to your thoughts and feelings.",
+    "Rate how often each one happens for you. There are no right answers."], "CONTINUE"],
   "storm": ["Step 1 · Spiral", ["The agent follows your thought the way a mind spirals. Keep the thoughts that sound like you.",
     () => `You'll see up to ${cfg.spirals} spirals, one card each: different ways a mind can spiral, each one new.`,
     "Drop the cards that don't sound like you. Click a card's text to put it in your own words. You can skip to Heal at any time."], "START SPIRAL"],
   "clearing": ["Step 2 · Heal", ["The agent offers other ways to see what you kept. Keep the ones that land.",
     "Drop the rest. Click a card's text to edit. You can skip to the look-back at any time."], "CONTINUE"],
-  "survey-post": ["Before you go", ["The same 11 statements as at the start, then 12 about the app you just used. Then you'll look back on the whole session.",
+  "survey-post": ["Before you go", ["The same 11 statements you answered before you started, with your earlier answers marked, then 12 about the app you just used. Then you'll look back on the whole session.",
     "Answer them fresh; it's fine if your answers change. About two minutes."], "START"],
 };
 function intro(key, next) {
@@ -623,7 +659,7 @@ async function controlDone(emotions) {
 // ------------------------------------------------------------ the questionnaires (surveys.py), one item at a time
 function startSurvey(due) {
   const x = cfg.surveys[due.instrument];
-  sv = {when: due.when, id: due.instrument, x, i: 0, answers: [], busy: false};
+  sv = {when: due.when, id: due.instrument, x, i: 0, answers: [], busy: false, before: due.before};   // before: their pre-survey answers
   $("svTitle").textContent = x.title;
   $("svLead").textContent = x.instructions;
   drawSurvey();
@@ -645,6 +681,7 @@ function drawSurvey() {
     const b = document.createElement("button");
     b.innerHTML = rating ? `<b>${k + 1}</b><span></span>` : `<span></span>`;
     b.querySelector("span").textContent = label;
+    if (sv.before?.[i] === k + 1) { b.classList.add("before"); b.insertAdjacentHTML("beforeend", "<em>before</em>"); }
     b.setAttribute("aria-pressed", String(sv.answers[i] === k + 1));
     b.onclick = () => answer(k + 1);
     box.appendChild(b);
@@ -659,6 +696,7 @@ function answer(v) {
   drawSurvey();
   setTimeout(async () => {                          // a beat to see the choice, then the next item
     if (sv.i < sv.x.items.length - 1) { sv.i++; sv.busy = false; drawSurvey(); return scrollTo(0, 0); }   // a long list scrolled: the next item from its top
+    if (PRE) return preSend("survey", {instrument: sv.id, answers: sv.answers});
     try { run = await api(`/api/sessions/${run.id}/survey`, {when: sv.when, instrument: sv.id, answers: sv.answers}); sv = null; render(); }
     catch (e) { $("errText").textContent = e.message; show("err"); }
   }, 220);
@@ -865,22 +903,51 @@ $("begin").onclick = () => { if (!missing().length) begin(); };
 // feeling and do the pre-survey; the feeling follows with /feeling.
 async function begin() {
   $("begin").disabled = true;
-  try { run = await api("/api/sessions", {persona: $("persona").value.trim(), thought: $("thought").value.trim(), privacy: privacy(), invite: INVITE}); showChips(); }
+  try { run = await api("/api/sessions", {persona: $("persona").value.trim(), thought: $("thought").value.trim(), privacy: privacy(), invite: INVITE}); render(); }
   catch (e) { $("errText").textContent = e.message; show("err"); }
 }
 async function feel(emotions) {
   try { run = await api(`/api/sessions/${run.id}/feeling`, {emotions}); render(); }
   catch (e) { $("errText").textContent = e.message; show("err"); }
 }
+// ------------------------------------------------------------ the pre-survey page
+function renderPre() {
+  if (pre.done) {                                  // their code and link, for the session
+    const link = new URL(`./?invite=${encodeURIComponent(INVITE.toUpperCase())}`, location.href).href;
+    $("myCode").textContent = INVITE.toUpperCase();
+    Object.assign($("myLink"), {href: link, textContent: link});
+    return show("preDone");
+  }
+  if (pre.first && !seen.has("survey-pre")) return intro("survey-pre", renderPre);
+  if (pre.due === "spiral") { show("spiralScreen"); return $("spiralText").focus(); }
+  if (pre.due === "feeling") return showChips();
+  const divider = "pre-" + pre.due;                 // a divider before each section of questions
+  if (INTROS[divider] && !seen.has(divider)) return intro(divider, renderPre);
+  startSurvey({when: "pre", instrument: pre.due});
+}
+$("spiralText").addEventListener("input", () => { $("spiralDone").disabled = !$("spiralText").value.trim(); });
+$("spiralDone").onclick = () => { $("spiralDone").disabled = true; preSend("spiral", {text: $("spiralText").value.trim()}); };
+async function preSend(what, body) {
+  try { pre = await api(`/api/presurvey/${encodeURIComponent(INVITE)}/${what}`, body); sv = null; renderPre(); }
+  catch (e) { $("errText").textContent = e.message; show("err"); }
+}
+
 const INVITE = (new URLSearchParams(location.search).get("invite") || "").trim();
 (async () => {
   cfg = await api("/api/config");
-  let valid = !!INVITE;                              // an internal study: no link, no session
-  if (valid) { try { await api(`/api/invite/${encodeURIComponent(INVITE)}`); } catch { valid = false; } }
-  if (!valid) {
+  let inv = null;                                    // an internal study: no link, no session
+  if (INVITE) { try { inv = await api(`/api/invite/${encodeURIComponent(INVITE)}`); } catch { inv = null; } }
+  if (!inv) {
     return show("gate");
   }
   chipOrder = Object.keys(cfg.words).sort((a, b) => a.localeCompare(b));   // alphabetical
+  if (PRE) {                                         // the pre-survey on its own; picks up where it was left
+    try { pre = await api(`/api/presurvey/${encodeURIComponent(INVITE)}`); renderPre(); }
+    catch (e) { $("errText").textContent = e.message; show("err"); }
+    return;
+  }
+  if (inv.taken) return show("taken");               // one experience per person
+  if (!inv.presurvey) return location.replace(`presurvey?invite=${encodeURIComponent(INVITE)}`);   // the pre-survey comes first
   $("persona").placeholder = cfg.placeholder;
   if (cfg.writer) $("writerNote").textContent = cfg.writer;   // which model(s) the cards are written by
   $("persona").addEventListener("keydown", (e) => {   // one sentence: Enter moves on to what we may keep
