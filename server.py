@@ -307,13 +307,16 @@ def use_invite(code):
 
 @app.get("/api/invite/{code}")
 def check_invite(code: str):
-    """Whether a link's code works, and whether its pre-survey is done (nothing else about it is shown)."""
+    """Whether a link's code works, whether its pre-survey is done, and (until the session is taken)
+    what they wrote makes them spiral, shown back on the start page as a reminder. Nothing else."""
     code = code.strip().upper()
     inv = store.invite(code)
     if not inv or not inv.get("active", True):
         raise HTTPException(404, "No such invite.")
     pre = store.presurvey(code) or {}
-    return {"ok": True, "presurvey": bool(pre.get("done_at")), "taken": bool(pre.get("session"))}
+    taken = bool(pre.get("session"))
+    return {"ok": True, "presurvey": bool(pre.get("done_at")), "taken": taken,
+            "spiral": None if taken else pre.get("spiral")}
 
 
 # ---------------------------------------------------------------- the pre-survey: its own page, once per code
