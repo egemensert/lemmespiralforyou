@@ -94,6 +94,9 @@ button:disabled { opacity: .35; cursor: default; }
 .privacy .opt b { color: var(--accent); font-weight: normal; margin-right: 6px; }
 .privacy input { width: 18px; height: 18px; flex: none; margin: 1px 0 0; padding: 0; border: none; background: none; accent-color: var(--accent); }
 .privacy .hint { margin-top: 4px; }
+#recallScreen { padding-top: 28px; }
+.recall { border-left: 2px solid var(--accent); padding: 2px 0 2px 14px; margin: 0 0 20px; font-size: 24px;   /* the pre-survey's answer */
+  white-space: pre-wrap; overflow-wrap: anywhere; }
 .row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-top: 22px; }
 .ghost { border: none; color: var(--dim); padding: 4px 8px; font-size: 12px; }
 @media (hover: hover) { .ghost:hover:not(:disabled) { background: none; color: var(--accent); } }
@@ -248,6 +251,13 @@ h2[id] { scroll-margin-top: 16px; }
       <div class="hint">Whatever you choose, your heart rate, recorded by the armband during the session, is kept under your invite code, never with your name.</div>
     </fieldset>
     <div class="row"><button class="primary" id="begin">BEGIN</button><span class="dim" id="beginNote"></span></div>
+  </section>
+
+  <section class="screen" id="recallScreen">   <!-- before the start page: what they wrote in the pre-survey -->
+    <p class="lead">In the pre-survey, you shared that this experience makes you spiral:</p>
+    <p class="recall" id="recallText"></p>
+    <p class="lead">The following experience is unique to what makes you spiral. Click okay to continue.</p>
+    <div class="row"><button class="primary" id="recallOk">OKAY</button></div>
   </section>
 
   <section class="screen" id="gate">
@@ -959,10 +969,16 @@ const INVITE = (new URLSearchParams(location.search).get("invite") || "").trim()
   $("persona").addEventListener("input", fit);       // as tall as the hint (or what's typed) needs: 1 line on
   addEventListener("resize", fit);                    // a laptop, 2–3 on a phone
   if (!cfg.your_turn) document.querySelectorAll("[data-your-turn]").forEach((el) => el.remove());
-  show("start");
-  gate();
-  fit();                                             // measured once it's on screen
-  document.fonts?.ready.then(fit);                    // and again once the pixel font is in
+  const start = () => {
+    show("start");
+    gate();
+    fit();                                           // measured once it's on screen
+    document.fonts?.ready.then(fit);                  // and again once the pixel font is in
+  };
+  if (!inv.spiral) return start();
+  $("recallText").textContent = inv.spiral;          // first, what they wrote makes them spiral
+  $("recallOk").addEventListener("click", start, { once: true });
+  show("recallScreen");
 })();
 </script>
 </body>
