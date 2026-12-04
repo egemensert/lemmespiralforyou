@@ -171,12 +171,15 @@ function renderTiles() {
   const age = last ? now() - last.ts : Infinity;
   const ten = recent(10).map(p => p.bpm);
   const cur = ten.length ? mean(ten) : null;
-  $("bpm").innerHTML = last && age < 15 ? `${last.bpm}<small>bpm</small>` : "—";
-  $("bpmSub").textContent = !last ? "waiting for the armband" : age >= 5 ? `no data for ${Math.round(age)} s` : `10-s mean ${cur.toFixed(1)}`;
+  const contact = last && last.bpm >= 45;            // the armband sends 0 when it can't read a pulse
+  $("bpm").innerHTML = last && age < 15 && contact ? `${last.bpm}<small>bpm</small>` : "—";
+  $("bpmSub").innerHTML = !last ? "waiting for the armband" : age >= 5 ? `no data for ${Math.round(age)} s`
+    : !contact ? `<span class="flag">no pulse: tighten the band on bare skin</span>` : `10-s mean ${cur.toFixed(1)}`;
 
   const b = S.baseline;
   $("base").innerHTML = b && b.bpm != null ? `${Math.round(b.bpm)}<small>bpm</small>` : "—";
-  $("baseSub").textContent = !b ? "" : b.done ? `median of 3 min from ${hm(b.from)}` : `setting… ${mmss(Math.max(0, b.until - now()))} left`;
+  $("baseSub").textContent = !b ? "" : b.from == null ? "starts at the first steady pulse"
+    : b.done ? `median of 3 min from ${hm(b.from)}` : `setting… ${mmss(Math.max(0, b.until - now()))} left`;
 
   if (cur != null && b && b.bpm != null && age < 15) {
     const d = cur - b.bpm;

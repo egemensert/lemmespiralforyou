@@ -39,7 +39,10 @@ import hr  # noqa: E402
 import hrv  # noqa: E402
 import store  # noqa: E402  (the invite codes)
 
-BASELINE_S = 180      # baseline = median heart rate over the first 3 minutes
+BASELINE_S = 180      # baseline = median heart rate over the first 3 minutes of real pulse
+BASELINE_RR_S = 600   # the HRV baseline keeps collecting past 3 min, up to 10, until it has enough clean beats
+PULSE_MIN = 45        # below this the armband isn't reading a pulse: it sends 0, or 39–41 on a loose fit
+STEADY_N = 10         # the baseline starts after 10 samples (~10 s) of pulse in a row, not at a flicker
 KEEP_S = 3600         # the page can show up to the last hour
 HRV_S = 120           # HRV over 2 minutes: the armband's beat timing comes in patches
 SYNC_S = 20           # upload the recording this often
@@ -71,7 +74,9 @@ class Session:
         self.out.close()
 
     def reset_baseline(self, now):
-        self.baseline_from, self.baseline_rr, self.baseline_logged = now, [], False
+        """Start over: the baseline begins at the next sample with a real pulse."""
+        self.baseline_from, self.baseline_rr, self.pulse_run = None, [], 0
+        self.baseline_logged = self.baseline_rmssd_logged = False
 
     def event(self, row):
         self.events.append(row)
@@ -93,24 +98,35 @@ class Session:
         self.write({"kind": "hr", **asdict(s)})
         self.beats.append([round(s.ts - self.started, 1), s.bpm, s.rr_ms])
         self.dirty = True
-        if s.ts < self.baseline_from + BASELINE_S:
-            self.baseline_rr.extend(s.rr_ms)
+        pulse = s.bpm >= PULSE_MIN
+        self.pulse_run = self.pulse_run + 1 if pulse else 0
+        if self.baseline_from is None and self.pulse_run >= STEADY_N:
+            self.baseline_from = s.ts                   # a steady pulse starts the baseline
+        if pulse and self.baseline_from is not None and s.ts < self.baseline_from + BASELINE_RR_S and (
+                s.ts < self.baseline_from + BASELINE_S or hrv.rmssd(hrv.clean(self.baseline_rr)) is None):
+            self.baseline_rr.extend(s.rr_ms)            # past 3 min only while HRV still lacks 20 clean beats
         b = self.baseline(s.ts)
         if b["done"] and not self.baseline_logged and b["bpm"] is not None:
             self.write({"kind": "baseline", "ts": s.ts, "bpm": b["bpm"], "rmssd": b["rmssd"]})
-            self.baseline_logged = True
+            self.baseline_logged, self.baseline_rmssd_logged = True, b["rmssd"] is not None
+        elif self.baseline_logged and not self.baseline_rmssd_logged and b["rmssd"] is not None:
+            self.write({"kind": "baseline", "ts": s.ts, "bpm": b["bpm"], "rmssd": b["rmssd"]})   # HRV came later
+            self.baseline_rmssd_logged = True
         return point
 
     def baseline(self, now):
-        xs = [p["bpm"] for p in self.samples if self.baseline_from <= p["ts"] < self.baseline_from + BASELINE_S]
+        if self.baseline_from is None:                  # no pulse yet: the band isn't reading
+            return {"bpm": None, "rmssd": None, "done": False, "from": None, "until": None}
+        until = self.baseline_from + BASELINE_S
+        xs = [p["bpm"] for p in self.samples if self.baseline_from <= p["ts"] < until and p["bpm"] >= PULSE_MIN]
         return {"bpm": statistics.median(xs) if xs else None,
                 "rmssd": hrv.rmssd(hrv.clean(self.baseline_rr)),
-                "done": now >= self.baseline_from + BASELINE_S,
-                "from": self.baseline_from, "until": self.baseline_from + BASELINE_S}
+                "done": now >= until,
+                "from": self.baseline_from, "until": until}
 
     def signal(self, now):
         """Beats with timing received in the last minute, against the beats there should have been."""
-        xs = [p for p in self.samples if p["ts"] >= now - 60]
+        xs = [p for p in self.samples if p["ts"] >= now - 60 and p["bpm"] >= PULSE_MIN]
         if len(xs) < 5:
             return None
         expected = statistics.mean(p["bpm"] for p in xs) * (xs[-1]["ts"] - xs[0]["ts"] + 1) / 60
