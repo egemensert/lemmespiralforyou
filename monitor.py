@@ -103,8 +103,8 @@ class Session:
         if self.baseline_from is None and self.pulse_run >= STEADY_N:
             self.baseline_from = s.ts                   # a steady pulse starts the baseline
         if pulse and self.baseline_from is not None and s.ts < self.baseline_from + BASELINE_RR_S and (
-                s.ts < self.baseline_from + BASELINE_S or hrv.rmssd(hrv.clean(self.baseline_rr)) is None):
-            self.baseline_rr.extend(s.rr_ms)            # past 3 min only while HRV still lacks 20 clean beats
+                s.ts < self.baseline_from + BASELINE_S or hrv.rmssd(self.baseline_rr) is None):
+            self.baseline_rr.append((s.ts, s.rr_ms))    # past 3 min only while HRV still lacks 20 clean beats
         b = self.baseline(s.ts)
         if b["done"] and not self.baseline_logged and b["bpm"] is not None:
             self.write({"kind": "baseline", "ts": s.ts, "bpm": b["bpm"], "rmssd": b["rmssd"]})
@@ -120,7 +120,7 @@ class Session:
         until = self.baseline_from + BASELINE_S
         xs = [p["bpm"] for p in self.samples if self.baseline_from <= p["ts"] < until and p["bpm"] >= PULSE_MIN]
         return {"bpm": statistics.median(xs) if xs else None,
-                "rmssd": hrv.rmssd(hrv.clean(self.baseline_rr)),
+                "rmssd": hrv.rmssd(self.baseline_rr),
                 "done": now >= until,
                 "from": self.baseline_from, "until": until}
 

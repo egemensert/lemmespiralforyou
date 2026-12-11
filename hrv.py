@@ -8,42 +8,52 @@ import math
 from collections import deque
 
 
-def clean(rr: list[float], jump=0.2) -> list[float]:
-    """Drop impossible beats (outside 300–2000 ms, i.e. 30–200 bpm) and beats that jump more than 20%
-    from the last good one (a missed or doubled beat, common on optical sensors). After three
-    rejections in a row the reference resets, so a real change in rate isn't thrown away."""
-    out, misses = [], 0
-    for x in rr:
-        if not 300 <= x <= 2000:
+GAP_S = 0.75          # more time than this between packets, beyond the beats received: some were missed
+BURST = 3             # a packet this big isn't live: after a dropout the HW807 sends 4-5 near-identical values
+
+
+def differences(packets) -> list[float]:
+    """Differences (ms) between beats that really followed one another. `packets` is [(ts, [rr_ms, ...]), ...],
+    about one a second. Nothing is compared across a dropout, a burst of filler, an impossible beat (outside
+    300-2000 ms, i.e. 30-200 bpm) or a jump of more than 20% (a missed or doubled beat)."""
+    out, prev, last_ts = [], None, None
+    for ts, rr in packets:
+        if not rr:
             continue
-        if out and abs(x - out[-1]) > jump * out[-1] and misses < 3:
-            misses += 1
+        if last_ts is None or (ts - last_ts) - sum(rr) / 1000 > GAP_S:
+            prev = None
+        last_ts = ts
+        if len(rr) >= BURST:
+            prev = None
             continue
-        out.append(x)
-        misses = 0
+        for x in rr:
+            if not 300 <= x <= 2000:
+                prev = None
+                continue
+            if prev is not None and abs(x - prev) <= 0.2 * prev:
+                out.append(x - prev)
+            prev = x
     return out
 
 
-def rmssd(rr: list[float], min_beats=20) -> float | None:
-    """RMSSD in ms, or None with fewer than `min_beats` beats."""
-    if len(rr) < min_beats:
-        return None
-    d = [b - a for a, b in zip(rr, rr[1:])]
-    return math.sqrt(sum(x * x for x in d) / len(d))
+def rmssd(packets, min_diffs=20) -> float | None:
+    """RMSSD in ms, or None with fewer than `min_diffs` usable differences."""
+    d = differences(packets)
+    return math.sqrt(sum(x * x for x in d) / len(d)) if len(d) >= min_diffs else None
 
 
 class Window:
-    """The last `seconds` of beats; .rmssd() on demand."""
+    """The last `seconds` of packets; .rmssd() on demand."""
 
     def __init__(self, seconds=60):
         self.seconds = seconds
-        self.beats = deque()                          # (ts, rr_ms)
+        self.packets = deque()                        # (ts, [rr_ms, ...])
 
     def add(self, ts: float, rr: list[float]):
-        for x in rr:
-            self.beats.append((ts, x))
-        while self.beats and self.beats[0][0] < ts - self.seconds:
-            self.beats.popleft()
+        if rr:
+            self.packets.append((ts, rr))
+        while self.packets and self.packets[0][0] < ts - self.seconds:
+            self.packets.popleft()
 
     def rmssd(self) -> float | None:
-        return rmssd(clean([x for _, x in self.beats]))
+        return rmssd(self.packets)
