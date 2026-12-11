@@ -178,8 +178,9 @@ function renderTiles() {
 
   const b = S.baseline;
   $("base").innerHTML = b && b.bpm != null ? `${Math.round(b.bpm)}<small>bpm</small>` : "—";
-  $("baseSub").textContent = !b ? "" : b.from == null ? "starts at the first steady pulse"
-    : b.done ? `median of 3 min from ${hm(b.from)}` : `setting… ${mmss(Math.max(0, b.until - now()))} left`;
+  $("baseSub").textContent = !b ? "" : b.from == null ? "waiting for clear heartbeats"
+    : b.done ? `${b.confirmed} clear readings from ${hm(b.from)}`
+    : b.until > now() ? `setting… ${mmss(b.until - now())} left` : `needs ${Math.max(1, b.needed - b.confirmed)} more clear readings`;
 
   if (cur != null && b && b.bpm != null && age < 15) {
     const d = cur - b.bpm;

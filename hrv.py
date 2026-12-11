@@ -5,6 +5,7 @@ works on a minute of beats and mostly reflects the parasympathetic ("rest") syst
 drops while heart rate rises.
 """
 import math
+import statistics
 from collections import deque
 
 
@@ -34,6 +35,13 @@ def differences(packets) -> list[float]:
                 out.append(x - prev)
             prev = x
     return out
+
+
+def agrees(bpm, near, within=10) -> bool:
+    """Whether a heart-rate reading is backed by the beats (RR intervals, ms) received around it. Without
+    beats the HW807 keeps reporting a rate, often 90-120 bpm, that drops to the 60s or 70s once they arrive."""
+    rr = [x for x in near if 300 <= x <= 2000]
+    return bool(rr) and abs(bpm - 60000 / statistics.median(rr)) <= within
 
 
 def rmssd(packets, min_diffs=20) -> float | None:

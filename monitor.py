@@ -39,10 +39,11 @@ import hr  # noqa: E402
 import hrv  # noqa: E402
 import store  # noqa: E402  (the invite codes)
 
-BASELINE_S = 180      # baseline = median heart rate over the first 3 minutes of real pulse
+BASELINE_S = 180      # baseline = median heart rate over 3 minutes, from the first confirmed reading
+BASELINE_N = 60       # and at least this many confirmed readings: it keeps collecting until it has them
 BASELINE_RR_S = 600   # the HRV baseline keeps collecting past 3 min, up to 10, until it has enough clean beats
 PULSE_MIN = 45        # below this the armband isn't reading a pulse: it sends 0, or 39–41 on a loose fit
-STEADY_N = 10         # the baseline starts after 10 samples (~10 s) of pulse in a row, not at a flicker
+CONFIRM_S = 5         # a reading is confirmed if it agrees with the beats received this close to it (hrv.agrees)
 KEEP_S = 3600         # the page can show up to the last hour
 HRV_S = 120           # HRV over 2 minutes: the armband's beat timing comes in patches
 SYNC_S = 20           # upload the recording this often
@@ -74,9 +75,10 @@ class Session:
         self.out.close()
 
     def reset_baseline(self, now):
-        """Start over: the baseline begins at the next sample with a real pulse."""
-        self.baseline_from, self.baseline_rr, self.pulse_run = None, [], 0
-        self.baseline_logged = self.baseline_rmssd_logged = False
+        """Start over: the baseline begins at the next confirmed reading."""
+        self.baseline_from, self.baseline_rr, self.baseline_bpm = None, [], []
+        self.baseline_done = self.baseline_logged = self.baseline_rmssd_logged = False
+        self.pending, self.near = deque(), deque()      # samples waiting for the beats after them; recent (ts, rr_ms)
 
     def event(self, row):
         self.events.append(row)
@@ -86,7 +88,8 @@ class Session:
         """The recording as uploaded: compact, one document per monitor session."""
         b = self.baseline(time.time())
         return {"id": self.id, "invite": self.invite, "started": self.started, "updated": time.time(),
-                "baseline": {"bpm": b["bpm"], "rmssd": b["rmssd"], "from": b["from"], "until": b["until"], "done": b["done"]},
+                "baseline": {"bpm": b["bpm"], "rmssd": b["rmssd"], "from": b["from"], "until": b["until"], "done": b["done"],
+                             "confirmed": b["confirmed"]},
                 "beats": list(self.beats), "events": list(self.events)}
 
     def add(self, s: hr.Sample):
@@ -98,13 +101,9 @@ class Session:
         self.write({"kind": "hr", **asdict(s)})
         self.beats.append([round(s.ts - self.started, 1), s.bpm, s.rr_ms])
         self.dirty = True
-        pulse = s.bpm >= PULSE_MIN
-        self.pulse_run = self.pulse_run + 1 if pulse else 0
-        if self.baseline_from is None and self.pulse_run >= STEADY_N:
-            self.baseline_from = s.ts                   # a steady pulse starts the baseline
-        if pulse and self.baseline_from is not None and s.ts < self.baseline_from + BASELINE_RR_S and (
-                s.ts < self.baseline_from + BASELINE_S or hrv.rmssd(self.baseline_rr) is None):
-            self.baseline_rr.append((s.ts, s.rr_ms))    # past 3 min only while HRV still lacks 20 clean beats
+        self.pending.append(s)
+        self.near.extend((s.ts, x) for x in s.rr_ms)
+        self.settle(s.ts - CONFIRM_S)
         b = self.baseline(s.ts)
         if b["done"] and not self.baseline_logged and b["bpm"] is not None:
             self.write({"kind": "baseline", "ts": s.ts, "bpm": b["bpm"], "rmssd": b["rmssd"]})
@@ -114,15 +113,31 @@ class Session:
             self.baseline_rmssd_logged = True
         return point
 
+    def settle(self, until):
+        """Take the samples up to `until` into the baseline: by then the beats around them have arrived."""
+        while self.pending and self.pending[0].ts <= until:
+            x = self.pending.popleft()
+            while self.near and self.near[0][0] < x.ts - CONFIRM_S:
+                self.near.popleft()
+            ok = x.bpm >= PULSE_MIN and hrv.agrees(x.bpm, [v for ts, v in self.near if ts <= x.ts + CONFIRM_S])
+            if ok and self.baseline_from is None:
+                self.baseline_from = x.ts
+            if self.baseline_from is None:
+                continue
+            age = x.ts - self.baseline_from
+            if not self.baseline_done and age >= BASELINE_S and len(self.baseline_bpm) >= BASELINE_N:
+                self.baseline_done = True
+            if ok and not self.baseline_done:
+                self.baseline_bpm.append(x.bpm)
+            if x.bpm >= PULSE_MIN and age < BASELINE_RR_S and (age < BASELINE_S or hrv.rmssd(self.baseline_rr) is None):
+                self.baseline_rr.append((x.ts, x.rr_ms))    # past 3 min only while HRV still lacks enough beats
+
     def baseline(self, now):
-        if self.baseline_from is None:                  # no pulse yet: the band isn't reading
-            return {"bpm": None, "rmssd": None, "done": False, "from": None, "until": None}
-        until = self.baseline_from + BASELINE_S
-        xs = [p["bpm"] for p in self.samples if self.baseline_from <= p["ts"] < until and p["bpm"] >= PULSE_MIN]
-        return {"bpm": statistics.median(xs) if xs else None,
-                "rmssd": hrv.rmssd(self.baseline_rr),
-                "done": now >= until,
-                "from": self.baseline_from, "until": until}
+        start = self.baseline_from
+        return {"bpm": statistics.median(self.baseline_bpm) if self.baseline_bpm else None,
+                "rmssd": hrv.rmssd(self.baseline_rr), "done": self.baseline_done,
+                "confirmed": len(self.baseline_bpm), "needed": BASELINE_N,
+                "from": start, "until": start + BASELINE_S if start else None}
 
     def signal(self, now):
         """Beats with timing received in the last minute, against the beats there should have been."""

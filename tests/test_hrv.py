@@ -1,6 +1,6 @@
 import pytest
 
-from hrv import Window, differences, rmssd
+from hrv import Window, agrees, differences, rmssd
 
 
 def live(rr, start=0.0):
@@ -46,3 +46,10 @@ def test_window_forgets_old_beats():
     assert w.rmssd() == pytest.approx(10.0)
     w.add(100, [800])
     assert len(w.packets) == 1 and w.rmssd() is None
+
+
+def test_a_reading_needs_beats_that_agree_with_it():
+    assert agrees(70, [850, 860, 870])
+    assert not agrees(110, [850, 860, 870])       # a made-up rate just before the beats arrive
+    assert not agrees(95, [])
+    assert not agrees(40, [5000, 9000])           # impossible intervals from a loose band
