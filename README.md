@@ -12,6 +12,9 @@ a static page of psychological content (B). It is measured with pre/post surveys
 - **Admin panel:** `/admin?token=…`, with invite links, results, A vs B, and agent mechanics.
 - **Progress log:** `docs/card_quality_log.md`, a dated entry for every change to cards, filters
   and the study.
+- **Paper:** [`report.pdf`](report.pdf), [`supplementary_materials.pdf`](supplementary_materials.pdf).
+  In-lab study, n = 9 (6 A, 3 B): decentering rose 1.5 points in A (exact p = .063), no clear
+  difference from B. Main failure: spiral cards that invent context.
 
 ## The study
 
