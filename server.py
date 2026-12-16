@@ -83,6 +83,8 @@ class Run:
         self.meter, self.started, self.imagine_seconds = meter.new(), time.time(), None   # usage and timing (mechanics)
         self.stop_requested = False                           # "end session" while a deck was being written
         self.save_due = False                                 # a save asked for while a deck was being written
+        self.timeline = []                                    # [{screen, at}]: when each screen came up (mechanics)
+        self.ended = None                                     # when the last questionnaire came in
 
     def act(self):
         """Write the next deck. Cards show up on the page as they arrive (a pattern that's quick to
@@ -120,7 +122,8 @@ class Run:
     def mechanics(self):
         """Numbers only, so kept at every privacy level that saves: usage, cost and timing."""
         return {"usage": meter.snapshot(self.meter), "imagine_seconds": self.imagine_seconds,
-                "session_seconds": round(time.time() - self.started), "decks": metrics.decks(self.agent.log)}
+                "session_seconds": round((self.ended or time.time()) - self.started), "decks": metrics.decks(self.agent.log),
+                "timeline": list(self.timeline)}
 
     def save_soon(self):
         """Save now, or as soon as the deck being written is done (the agent can't be copied mid-step).
@@ -624,6 +627,26 @@ def step(sid: str, body: Step):
     return view(run)
 
 
+class Screen(BaseModel):
+    screen: str
+
+
+@app.post("/api/sessions/{sid}/screen")
+def screen(sid: str, body: Screen):
+    """A new screen came up (spiral, heal, a questionnaire, the look-back…): its name and the time, so
+    the heart-rate recording can be read by stage. Timing only, nothing they wrote."""
+    run = runs.get(sid)
+    if not run:
+        raise HTTPException(404, "No such session.")
+    if not re.fullmatch(r"[a-z0-9_ :-]{1,40}", body.screen):
+        raise HTTPException(400, "Not a screen name.")
+    if len(run.timeline) < 500:
+        run.timeline.append({"screen": body.screen, "at": round(time.time(), 1)})
+    if run.closed and not survey_due(run):                    # past the last questionnaire nothing else saves
+        run.save_soon()
+    return {"ok": True}
+
+
 class Swipe(BaseModel):
     card: str
     keep: bool = False
@@ -731,6 +754,7 @@ def survey(sid: str, body: Survey):
     if run.closed:                                            # the post-survey: the metrics again, with it
         run.metrics = metrics.compute(run.env.psyche, run.total)
         if not survey_due(run):
+            run.ended = run.ended or time.time()
             tracing.score_session(run.id, {"surveys": run.metrics["surveys"]})
     run.save_soon()                                           # each questionnaire is kept as soon as it's in
     return view(run)

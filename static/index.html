@@ -377,6 +377,21 @@ function show(id) {
   document.querySelectorAll(".stages span").forEach((s) => s.classList.toggle("on", s.dataset.s === stage));
   document.body.classList.toggle("clear", !survey && (run?.stage === "clearing" || run?.stage === "done"));   // the sky clears
   document.body.classList.toggle("survey", survey);   // the questionnaires have their own plain look, so no sky steers the answers
+  track(id);
+}
+// Tell the server when each screen comes up (its name only), so heart rate can be read by stage.
+let tracked = null;
+function track(id) {
+  if (PRE || !run?.id) return;
+  const name = id === "deckScreen" ? (run.phase === "reappraise" ? "heal" : "spiral")
+    : id === "surveyScreen" ? `questions: ${sv?.id}`
+    : id === "noteScreen" ? `intro: ${{storm: "spiral", clearing: "heal"}[noteKey] || "questions"}`
+    : id === "end" ? (run.arm === "B" ? "thank you" : "look back")
+    : {wait: "waiting", chipScreen: "feeling", continueScreen: "continue", controlScreen: "content page",
+       done: "look back", reflectScreen: "your turn", err: "error"}[id];
+  if (!name || name === tracked) return;
+  tracked = name;
+  api(`/api/sessions/${run.id}/screen`, {screen: name}).catch(() => {});
 }
 const TOUCH = matchMedia("(pointer: coarse)").matches;
 const touchy = (t) => (TOUCH ? t.replaceAll("Click", "Tap").replaceAll("click", "tap") : t);   // a phone taps

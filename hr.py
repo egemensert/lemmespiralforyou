@@ -203,7 +203,7 @@ def report(samples):
     # Some optical sensors don't time real beats: they send 60000/bpm back as the "interval".
     derived = sum(abs(x - 60000 / s.bpm) < 5 for s in with_rr for x in s.rr_ms) / len(rr)
     print(f"RR intervals: in {len(with_rr) / len(samples):.0%} of samples, {len(rr)} beats. "
-          f"HRV (RMSSD) over the whole recording: {hrv.rmssd(hrv.clean(rr)) or 0:.0f} ms.")
+          f"HRV (RMSSD) over the whole recording: {hrv.rmssd([(s.ts, s.rr_ms) for s in samples]) or 0:.0f} ms.")
     print(f"Intervals that are just 60000/bpm: {derived:.0%}. "
           + ("Looks like real beat timing." if derived < 0.5 else
              "Mostly computed from the rate, not measured: treat this HRV with suspicion."))
