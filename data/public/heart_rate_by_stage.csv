@@ -1,0 +1,49 @@
+participant,group,linked_by,stage,timing,start_s,end_s,samples,confirmed_samples,mean_bpm,mean_bpm_low,mean_bpm_high,change_from_before,mean_bpm_unfiltered,rmssd_ms_exploratory,rmssd_differences
+P1,treatment,code,Before,exact,-180,0,180,173,70.0,,,0.0,69.9,55.3,87
+P1,treatment,code,Whole session,exact,0,450,449,422,68.5,,,-1.5,69.0,52.8,301
+P1,treatment,code,Waiting,estimated,0,57,57,54,69.9,69.9,70.5,-0.0,70.3,42.6,35
+P1,treatment,code,Spiral,estimated,57,169,112,91,70.3,69.7,70.5,0.3,71.7,50.5,55
+P1,treatment,code,Heal,estimated,184,240,55,55,67.9,67.9,71.3,-2.1,67.9,54.3,32
+P1,treatment,code,Questions,estimated,240,450,210,207,67.4,66.3,67.5,-2.6,67.4,55.4,165
+P2,treatment,time,Before,exact,-180,0,180,20,,,,,72.6,,1
+P2,treatment,time,Whole session,exact,0,427,426,244,69.2,,,,69.6,43.9,89
+P2,treatment,time,Waiting,estimated,0,56,56,37,71.0,70.1,71.2,,71.3,,3
+P2,treatment,time,Spiral,estimated,56,174,118,111,68.2,68.1,68.5,,68.1,45.3,56
+P2,treatment,time,Heal,estimated,184,228,45,45,69,68.7,69.8,,69,31.3,24
+P2,treatment,time,Questions,estimated,228,427,198,42,,,,,70.3,,5
+P3,treatment,code,Before,exact,-180,0,179,64,66.8,,,0.0,82.6,49.3,46
+P3,treatment,code,Whole session,exact,0,281,281,243,66.3,,,-0.5,67.1,49.8,230
+P3,treatment,code,Waiting,estimated,0,42,42,33,66.7,63.9,69.3,-0.1,68,46.6,29
+P3,treatment,code,Spiral,estimated,42,83,41,41,62.0,61.0,65.3,-4.8,62.0,40.5,42
+P3,treatment,code,Heal,estimated,93,157,64,35,71.3,68.2,71.3,4.5,71.7,45.3,20
+P3,treatment,code,Questions,estimated,157,281,124,124,66.3,65.9,66.7,-0.5,66.3,54.5,128
+P4,treatment,code,Before,exact,-180,0,179,76,70.8,,,0.0,87.0,38.8,42
+P4,treatment,code,Whole session,exact,0,524,524,495,70.7,,,-0.0,70.8,56.8,324
+P4,treatment,code,Waiting,estimated,0,57,57,49,73.4,73.4,74.3,2.7,73.2,30.6,38
+P4,treatment,code,Spiral,estimated,57,153,96,85,70.8,69.9,70.8,0.1,70.7,76.9,36
+P4,treatment,code,Heal,estimated,164,341,177,176,68.9,68.9,70.7,-1.9,68.9,47.7,137
+P4,treatment,code,Questions,estimated,341,524,183,174,71.5,70.5,71.5,0.7,71.7,66.3,110
+P5,treatment,code,Before,exact,-180,0,180,73,74.4,,,0.0,75.7,,8
+P5,treatment,code,Whole session,exact,0,527,527,331,72.2,,,-2.2,73.7,56.3,126
+P5,treatment,code,Waiting,estimated,0,45,45,2,,,,,81.3,,0
+P5,treatment,code,Spiral,estimated,45,122,77,52,75.8,75.4,75.8,1.4,75.9,,10
+P5,treatment,code,Heal,estimated,134,334,200,166,70.9,70.9,71.3,-3.5,72.1,54.0,79
+P5,treatment,code,Questions,estimated,334,527,193,106,72.5,72.1,72.5,-1.9,72.8,57.3,37
+P6,treatment,time,Before,exact,-180,0,180,101,90.4,,,0.0,90.5,28.0,30
+P6,treatment,time,Whole session,exact,0,379,379,378,82.1,,,-8.3,82.1,32.0,507
+P6,treatment,time,Waiting,estimated,0,39,39,38,83.9,82.5,85.7,-6.5,84.0,35.4,39
+P6,treatment,time,Spiral,estimated,39,91,52,52,81.4,80.8,82.8,-9.0,81.4,33.2,71
+P6,treatment,time,Heal,estimated,105,234,128,128,82.7,81.8,83.0,-7.7,82.7,30.5,176
+P6,treatment,time,Questions,estimated,234,379,145,145,81.2,81.1,81.4,-9.2,81.2,32.2,197
+P7,control,time,Before,exact,-180,0,179,123,76.5,,,0.0,77.8,61.0,79
+P7,control,time,Whole session,exact,0,256,256,224,76.1,,,-0.4,76.7,53.4,203
+P7,control,time,Content page,estimated,5,54,49,49,73.7,73.0,74.1,-2.8,73.7,59.7,54
+P7,control,time,Questions,estimated,54,256,202,170,76.8,76.7,77,0.3,77.4,51.2,142
+P8,control,time,Before,exact,-180,0,180,122,73.8,,,0.0,73.5,34.9,27
+P8,control,time,Whole session,exact,0,346,346,309,71.2,,,-2.6,71.2,70.6,122
+P8,control,time,Content page,estimated,5,185,180,151,71.4,71.2,71.4,-2.4,71.4,76.9,40
+P8,control,time,Questions,estimated,185,346,161,158,71.1,71.0,71.1,-2.7,71.0,67.3,82
+P9,control,time,Before,exact,-180,0,180,22,,,,,92.1,,1
+P9,control,time,Whole session,exact,0,400,400,198,82.9,,,,87.4,53.5,22
+P9,control,time,Content page,estimated,5,254,249,146,81.7,81.7,81.7,,85.1,,12
+P9,control,time,Questions,estimated,254,400,146,52,,,,,91.4,,10
